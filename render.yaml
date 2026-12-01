@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: propdesk-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # ONE worker on purpose: the demo SQLite DB is rebuilt from seed data at startup.
+    startCommand: gunicorn wsgi:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3   # keep this the same 3.12.x you use locally
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AS_OF_DATE
+        value: "2026-12-01"
+      - key: AUTO_SEED
+        value: "1"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false

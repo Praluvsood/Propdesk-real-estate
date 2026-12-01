@@ -31,10 +31,7 @@ def create_app(config_object=None):
     def health():
         return {"status": "ok", "application": "PropDesk"}
 
-    pages = {
-        "/ai-assistant": "AI Assistant",
-        "/about": "About",
-    }
+    pages = {"/about": "About"}
     for path, title in pages.items():
         endpoint = "page_" + title.lower().replace(" ", "_").replace("-", "_")
 
@@ -49,11 +46,16 @@ def create_app(config_object=None):
     from .routes.rentals import rentals_bp
     from .routes.dashboard import dashboard_bp
     from .routes.pricing import pricing_bp
+    from .routes.ai import ai_bp
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(listings_bp)
     app.register_blueprint(requirements_bp)
     app.register_blueprint(enquiries_bp)
     app.register_blueprint(rentals_bp)
     app.register_blueprint(pricing_bp)
+    app.register_blueprint(ai_bp)
+
+    from .seed import LOCALITIES
+    app.context_processor(lambda: {"localities": list(LOCALITIES)})
 
     return app

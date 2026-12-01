@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<h1>AI Assistant</h1>
+<form method="post" class="mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if searched %}<input type="hidden" name="filters_ready" value="1">{% endif %}
+  <label class="form-label" for="search_text">Describe the property you are looking for</label>
+  <div class="input-group"><input id="search_text" name="search_text" class="form-control" value="{{ text }}" placeholder="2BHK flats under 25000 rent vacant this month"><button class="btn btn-primary">Search</button></div>
+  <h2 class="h5 mt-4">Understood filters</h2>
+  <div class="row g-2">
+    <div class="col-md-2"><label class="form-label">Transaction</label><select class="form-select" name="transaction_type"><option value="">Any</option>{% for v in ['rent','sale'] %}<option value="{{ v }}" {{ 'selected' if filters.get('transaction_type')==v }}>{{ v|title }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Property type</label><select class="form-select" name="property_type"><option value="">Any</option>{% for v in ['Apartment','Builder Floor','House'] %}<option {{ 'selected' if filters.get('property_type')==v }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-md-1"><label class="form-label">Bedrooms</label><input class="form-control" type="number" min="1" max="10" name="bedrooms" value="{{ filters.get('bedrooms','') }}"></div>
+    <div class="col-md-2"><label class="form-label">Locality</label><select class="form-select" name="locality"><option value="">Any</option>{% for v in localities %}<option {{ 'selected' if filters.get('locality')==v }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Minimum amount</label><input class="form-control" type="number" min="1" name="min_amount" value="{{ filters.get('min_amount','') }}"></div>
+    <div class="col-md-2"><label class="form-label">Maximum amount</label><input class="form-control" type="number" min="1" name="max_amount" value="{{ filters.get('max_amount','') }}"></div>
+    <div class="col-md-3 form-check ms-2 mt-4"><input class="form-check-input" type="checkbox" name="vacant_this_month" id="vacant" {{ 'checked' if filters.get('vacant_this_month') }}><label class="form-check-label" for="vacant">Vacant this month</label></div>
+  </div>
+</form>
+{% if message %}<div class="alert alert-info">{{ message }}</div>{% endif %}
+{% if searched %}<h2 class="h4">Matching properties</h2>{% if properties %}<div class="table-responsive"><table class="table"><thead><tr><th>Property</th><th>Type</th><th>Locality</th><th>Beds</th><th>Amount</th><th>Status</th></tr></thead><tbody>{% for p in properties %}<tr><td>{{ p.code }}</td><td>{{ p.transaction_type|title }} {{ p.property_type }}</td><td>{{ p.locality }}</td><td>{{ p.bedrooms }}</td><td>₹{{ '{:,}'.format(p.asking_rent if p.transaction_type=='rent' else p.asking_price) }}</td><td>{{ p.status }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No matching available properties.</p>{% endif %}{% endif %}
+{% endblock %}

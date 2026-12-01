@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>New enquiry</h1>
+{% if errors %}<div class="alert alert-danger"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" class="row g-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col-md-4"><label class="form-label">Property (optional)</label><select class="form-select" name="property_code"><option value="">None</option>{% for p in properties %}<option value="{{ p.code }}">{{ p.code }} · {{ p.transaction_type }} · {{ p.locality }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Requirement (optional)</label><select class="form-select" name="requirement_code"><option value="">None</option>{% for r in requirements %}<option value="{{ r.code }}">{{ r.code }} · {{ r.transaction_type }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Source</label><select required class="form-select" name="source"><option value="">Choose</option>{% for s in sources %}<option>{{ s }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Budget (₹, optional)</label><input class="form-control" type="number" min="1" step="1" name="budget"></div>
+<div class="col-12"><button class="btn btn-primary">Create enquiry</button> <a class="btn btn-outline-secondary" href="{{ url_for('enquiries.index') }}">Cancel</a></div></form>{% endblock %}

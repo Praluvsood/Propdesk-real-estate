@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center"><h1>Enquiries</h1><a class="btn btn-primary" href="{{ url_for('enquiries.new') }}">New enquiry</a></div>
+<div class="row g-3 my-2">
+{% for label,value in [('Total',total),('Open',open_count),('Won',won_count),('Lost',lost_count),('Conversion', ('%.1f%%'|format(conversion)) if conversion is not none else '—'),('Average days to close', ('%.1f'|format(avg_days)) if avg_days is not none else '—')] %}<div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><div class="text-muted">{{ label }}</div><strong>{{ value }}</strong></div></div></div>{% endfor %}
+</div>
+<form method="get" class="row g-2 my-3">
+<div class="col-md-2"><select name="stage" class="form-select"><option value="">All stages</option>{% for v in ['Enquiry','Visit','Offer','Agreement','Closed'] %}<option {{ 'selected' if filters.get('stage')==v }}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select name="outcome" class="form-select"><option value="">All outcomes</option>{% for v in ['Open','Won','Lost'] %}<option {{ 'selected' if filters.get('outcome')==v }}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select name="source" class="form-select"><option value="">All sources</option>{% for v in ['Walk-in','Referral','Website','Social Media','Newspaper'] %}<option {{ 'selected' if filters.get('source')==v }}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input class="form-control" name="q" placeholder="Search lead code" value="{{ filters.get('q','') }}"></div><div class="col-auto"><button class="btn btn-outline-primary">Filter</button> <a class="btn btn-outline-secondary" href="{{ url_for('enquiries.index') }}">Clear</a></div>
+</form>
+{% if enquiries %}<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Code</th><th>Created</th><th>Stage</th><th>Outcome</th><th>Source</th><th>Budget</th></tr></thead><tbody>{% for e in enquiries %}<tr><td><a href="{{ url_for('enquiries.detail',code=e.code) }}">{{ e.code }}</a></td><td>{{ e.created_at.strftime('%Y-%m-%d') }}</td><td>{{ e.stage }}</td><td>{{ e.outcome }}</td><td>{{ e.source }}</td><td>{{ '₹{:,.0f}'.format(e.budget) if e.budget is not none else '—' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="text-muted">No enquiries match these filters.</p>{% endif %}{% endblock %}

@@ -55,6 +55,22 @@ def create_app(config_object=None):
     app.register_blueprint(pricing_bp)
     app.register_blueprint(ai_bp)
 
+    if app.config.get("AUTO_SEED"):
+        with app.app_context():
+            db.create_all()
+            from .models import Property
+            if db.session.query(Property.id).first() is None:
+                from .seed import seed_database
+                seed_database(app=app)
+
+    @app.errorhandler(404)
+    def not_found(_error):
+        return render_template("error.html", title="Page not found", active="", message="The page you requested could not be found."), 404
+
+    @app.errorhandler(500)
+    def server_error(_error):
+        return render_template("error.html", title="Server error", active="", message="PropDesk could not complete that request."), 500
+
     from .seed import LOCALITIES
     app.context_processor(lambda: {"localities": list(LOCALITIES)})
 

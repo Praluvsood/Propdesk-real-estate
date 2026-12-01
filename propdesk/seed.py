@@ -317,8 +317,8 @@ def _rent_rows(property_rows):
     return tenants, leases, charges, payments
 
 
-def seed_database():
-    app = create_app()
+def seed_database(app=None):
+    app = app or create_app()
     rows = _transaction_rows()
     property_rows, photo_rows, requirement_rows = _property_and_requirement_rows()
     enquiry_rows, stage_event_rows = _enquiry_rows(property_rows, requirement_rows)

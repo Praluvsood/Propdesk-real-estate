@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>About PropDesk</h1>
+<p>PropDesk is a real-estate management and analytics demo for small brokerages and property managers. It brings listings, requirements, enquiries, rental operations and transparent market analysis into one Flask app.</p>
+
+<section class="card card-body mb-4">
+  <h2 class="h4">Synthetic data notice</h2>
+  <p class="mb-0">All data in this demo is synthetic. It contains no real clients, tenants or transactions. A fixed seed (42) generates repeatable records from fictional localities, simulated property attributes, pricing rules, time trends and random variation. This makes workflows and evaluation reproducible while protecting real people and ensuring the sample does not claim to represent a live market.</p>
+</section>
+
+<section class="mb-4">
+  <h2 class="h4">How indicative pricing works</h2>
+  <p>Sale and rent deals are evaluated separately. For each type, transactions are sorted by deal date and ID and split chronologically: the first 80% train the models and the final 20% test them. The official baseline multiplies area by the training-set locality median Rs/sqft (using the global median when a locality has fewer than five training rows). The primary model is Ridge regression (alpha 1.0), using property features and a training-residual smearing correction.</p>
+  <p>Saved evaluation results from <code>docs/model_results.json</code> (320 training and 80 test rows per type):</p>
+  <div class="table-responsive"><table class="table table-sm table-bordered align-middle">
+    <thead><tr><th>Type</th><th>Test split starts</th><th>Baseline MAE (Rs)</th><th>Ridge MAE (Rs)</th><th>Ridge improvement</th></tr></thead>
+    <tbody>{% for kind in ['sale', 'rent'] %}{% set result = pricing_results[kind] %}
+      <tr><td>{{ kind|title }}</td><td>{{ result.split_date }}</td><td>{{ '%.2f'|format(result.mae.baseline) }}</td><td>{{ '%.2f'|format(result.mae.ridge) }}</td><td>{{ '%.2f'|format(result.improvement_pct) }}%</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <p class="mb-0">These results on synthetic data check the method against simulated rules; they do not establish real-market accuracy.</p>
+</section>
+
+<section class="mb-4">
+  <h2 class="h4">Main KPIs</h2>
+  <ul>
+    <li><strong>Sale or rent Rs/sqft:</strong> completed amount divided by area, summarized as the locality median.</li>
+    <li><strong>Gross rental yield:</strong> annual asking rent divided by estimated market value, as a percentage; locality median.</li>
+    <li><strong>Lead conversion:</strong> Won enquiries as a share of enquiries created in the selected cohort.</li>
+    <li><strong>Days to close:</strong> elapsed days from enquiry creation to close for Won enquiries; mean and median.</li>
+    <li><strong>Days on market:</strong> days between listing and deal; mean and median overall or by locality.</li>
+    <li><strong>Enquiry funnel:</strong> enquiries with a recorded event at each stage and the share progressing to the next stage.</li>
+    <li><strong>Rent collection:</strong> payments received against charges due in a month as a share of amounts due.</li>
+    <li><strong>Overdue rent and ageing:</strong> outstanding past-due charges grouped into 1–30, 31–60, 61–90 and 90+ days.</li>
+    <li><strong>Vacancy and occupancy:</strong> Available or Under Offer, and Let, rent properties as shares of eligible properties.</li>
+  </ul>
+</section>
+
+<section class="mb-4">
+  <h2 class="h4">Limitations and future work</h2>
+  <p>Simulated prices, outcomes and locality patterns cannot capture the full variation or recording issues of a real market. The app is a portfolio demo without production access controls or durable hosted records. Future work should validate the pricing method on real, anonymised deals using a genuinely later holdout period, with careful privacy review.</p>
+</section>
+
+<section>
+  <h2 class="h4">Technology</h2>
+  <p class="mb-0">Python 3.12, Flask, Flask-SQLAlchemy, SQLAlchemy, SQLite, Flask-WTF, pandas, NumPy, scikit-learn, statsmodels, Plotly and Bootstrap 5. Gemini integration is optional.</p>
+</section>
+{% endblock %}

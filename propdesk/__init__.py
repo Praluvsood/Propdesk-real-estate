@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from flask import Flask, render_template
 from sqlalchemy import event
 
@@ -31,14 +34,12 @@ def create_app(config_object=None):
     def health():
         return {"status": "ok", "application": "PropDesk"}
 
-    pages = {"/about": "About"}
-    for path, title in pages.items():
-        endpoint = "page_" + title.lower().replace(" ", "_").replace("-", "_")
-
-        def coming_soon(page_title=title):
-            return render_template("page.html", title=page_title, active=page_title)
-
-        app.add_url_rule(path, endpoint, coming_soon)
+    @app.get("/about")
+    def about():
+        results_path = Path(app.root_path).parent / "docs" / "model_results.json"
+        with results_path.open(encoding="utf-8") as results_file:
+            pricing_results = json.load(results_file)
+        return render_template("about.html", title="About", active="About", pricing_results=pricing_results)
 
     from .routes.listings import listings_bp
     from .routes.requirements import requirements_bp

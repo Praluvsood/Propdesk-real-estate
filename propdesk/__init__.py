@@ -1,0 +1,43 @@
+from flask import Flask, render_template
+
+from .config import Config
+from .extensions import csrf, db
+
+
+def create_app(config_object=None):
+    app = Flask(__name__, instance_relative_config=True)
+    app.config.from_object(Config)
+    if config_object:
+        if isinstance(config_object, dict):
+            app.config.from_mapping(config_object)
+        else:
+            app.config.from_object(config_object)
+    db.init_app(app)
+    csrf.init_app(app)
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "application": "PropDesk"}
+
+    @app.get("/")
+    def home():
+        return render_template("page.html", title="Dashboard", active="Dashboard")
+
+    pages = {
+        "/properties": "Properties",
+        "/requirements": "Requirements",
+        "/enquiries": "Enquiries",
+        "/rent": "Rent",
+        "/pricing": "Pricing",
+        "/ai-assistant": "AI Assistant",
+        "/about": "About",
+    }
+    for path, title in pages.items():
+        endpoint = "page_" + title.lower().replace(" ", "_").replace("-", "_")
+
+        def coming_soon(page_title=title):
+            return render_template("page.html", title=page_title, active=page_title)
+
+        app.add_url_rule(path, endpoint, coming_soon)
+
+    return app

@@ -52,3 +52,16 @@ def test_missing_optional_budget_bounds_are_allowed(client, app):
         req = Requirement.query.one()
         assert req.budget_min is None
         assert req.budget_max is None
+
+
+def test_requirements_page_returns_200_with_seeded_requirements(client, app):
+    from propdesk.seed import _property_and_requirement_rows
+
+    _, _, seeded_rows = _property_and_requirement_rows()
+    with app.app_context():
+        db.session.add_all(Requirement(**row) for row in seeded_rows)
+        db.session.commit()
+
+    response = client.get("/requirements")
+    assert response.status_code == 200
+    assert b"REQ-001" in response.data

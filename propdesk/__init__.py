@@ -32,7 +32,6 @@ def create_app(config_object=None):
         return {"status": "ok", "application": "PropDesk"}
 
     pages = {
-        "/pricing": "Pricing",
         "/ai-assistant": "AI Assistant",
         "/about": "About",
     }
@@ -49,10 +48,12 @@ def create_app(config_object=None):
     from .routes.enquiries import enquiries_bp
     from .routes.rentals import rentals_bp
     from .routes.dashboard import dashboard_bp
+    from .routes.pricing import pricing_bp
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(listings_bp)
     app.register_blueprint(requirements_bp)
     app.register_blueprint(enquiries_bp)
     app.register_blueprint(rentals_bp)
+    app.register_blueprint(pricing_bp)
 
     return app

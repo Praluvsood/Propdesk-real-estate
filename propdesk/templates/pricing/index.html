@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pricing</h1>
+<p class="text-muted">Evaluation uses synthetic completed transaction data only. Asking prices are not used as labels.</p>
+
+<section class="card card-body mb-4">
+  <h2 class="h4">Indicative estimate</h2>
+  <p>Choose an existing property or enter its fields. The estimates are for guidance only.</p>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" class="row g-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-5"><label class="form-label" for="property_code">Existing property (optional)</label>
+      <select class="form-select" name="property_code" id="property_code"><option value="">Enter fields below</option>
+        {% for p in properties %}<option value="{{ p.code }}" {% if selected.property_code|default('') == p.code %}selected{% endif %}>{{ p.code }} · {{ p.transaction_type }} · {{ p.locality }}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-3"><label class="form-label">Transaction</label><select class="form-select" name="transaction_type"><option value="sale" {% if selected.transaction_type|default('sale') == 'sale' %}selected{% endif %}>Sale</option><option value="rent" {% if selected.transaction_type|default('sale') == 'rent' %}selected{% endif %}>Rent</option></select></div>
+    <div class="col-md-2"><label class="form-label">Area (sq ft)</label><input class="form-control" type="number" min="1" name="area_sqft" value="{{ selected.area_sqft|default('') }}"></div>
+    <div class="col-md-1"><label class="form-label">Beds</label><input class="form-control" type="number" min="1" name="bedrooms" value="{{ selected.bedrooms|default('') }}"></div>
+    <div class="col-md-1"><label class="form-label">Baths</label><input class="form-control" type="number" min="1" name="bathrooms" value="{{ selected.bathrooms|default('') }}"></div>
+    <div class="col-md-2"><label class="form-label">Age (years, optional)</label><input class="form-control" type="number" min="0" name="age_years" value="{{ selected.age_years|default('') if selected.age_years is not none else '' }}"></div>
+    <div class="col-md-4"><label class="form-label">Locality</label><input class="form-control" name="locality" value="{{ selected.locality|default('') }}"></div>
+    <div class="col-md-3"><label class="form-label">Property type</label><select class="form-select" name="property_type"><option value="">Choose…</option>{% for x in ['Apartment','Builder Floor','House'] %}<option {% if selected.property_type|default('') == x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Furnishing</label><select class="form-select" name="furnishing"><option value="">Choose…</option>{% for x in ['Unfurnished','Semi-furnished','Furnished'] %}<option {% if selected.furnishing|default('') == x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Estimate</button></div>
+  </form>
+  {% if prediction %}<div class="alert alert-secondary mt-3 mb-0"><strong>{{ prediction.label }}</strong>
+    {% if prediction.ridge_estimate is not none %}<div class="row mt-2"><div class="col-md-4">Ridge estimate: ₹{{ '{:,.0f}'.format(prediction.ridge_estimate) }}</div><div class="col-md-4">Baseline estimate: ₹{{ '{:,.0f}'.format(prediction.baseline_estimate) }}{% if prediction.fallback %} (global fallback){% endif %}</div><div class="col-md-4">Training sample: {{ prediction.n_train }} rows</div></div>
+    <div class="mt-2">Relevant test MAE — Ridge: ₹{{ '{:,.0f}'.format(prediction.mae.ridge) }}; baseline: ₹{{ '{:,.0f}'.format(prediction.mae.baseline) }}.</div>
+    {% else %}<div>Insufficient training data ({{ prediction.n_train }} rows). No estimates or evaluation metrics are available.</div>{% endif %}
+  </div>{% endif %}
+</section>
+
+{% for kind in ['sale','rent'] %}{% set r = results[kind] %}
+<section class="mb-5">
+  <h2>{{ kind|title }} model evaluation</h2>
+  <p>Training rows: {{ r.n_train|default(0) }} · Test rows: {{ r.n_test|default(0) }} · Split date: {{ r.split_date|default('—', true) }}</p>
+  {% if r.status == 'insufficient_data' %}<div class="alert alert-warning">Insufficient data: {{ r.get('n_train', 0) + r.get('n_test', 0) }} total rows; at least 60 are required. Evaluation metrics are not shown.</div>
+  {% else %}
+  <p><span class="badge {{ 'text-bg-success' if r.beats_baseline else 'text-bg-danger' }}">{{ 'Ridge beats the baseline' if r.beats_baseline else 'Ridge does NOT beat the baseline' }}</span>
+  &nbsp; Improvement: {{ '{:+.2f}'.format(r.improvement_pct) }}%</p>
+  <div class="table-responsive"><table class="table table-sm table-striped"><thead><tr><th>Metric</th><th>Baseline</th><th>Ridge</th><th>Random forest</th></tr></thead><tbody>
+    {% for metric, label, unit in [('mae','MAE','₹'),('rmse','RMSE','₹'),('mape','MAPE','%')] %}<tr><th>{{ label }}</th>{% for model in ['baseline','ridge','forest'] %}<td>{{ unit }}{{ '{:,.2f}'.format(r[metric][model]) }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table></div>
+  <h3 class="h5">Test error by locality (MAE)</h3>
+  <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Locality</th><th>Baseline</th><th>Ridge</th><th>Random forest</th><th>Baseline rate</th></tr></thead><tbody>
+  {% for row in r.locality_rows %}<tr><td>{{ row.locality }}</td><td>₹{{ '{:,.0f}'.format(row.baseline) }}</td><td>₹{{ '{:,.0f}'.format(row.ridge) }}</td><td>₹{{ '{:,.0f}'.format(row.forest) }}</td><td>{% if row.fallback %}<span class="badge text-bg-warning">Global fallback used</span>{% else %}Locality median{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="row"><div class="col-lg-8"><h3 class="h5">Actual vs predicted (test rows)</h3><div id="actual-{{ kind }}" role="img" aria-label="Actual and predicted values chart"></div></div><div class="col-lg-4"><h3 class="h5">Ridge error histogram</h3><div id="hist-{{ kind }}" role="img" aria-label="Ridge error histogram"></div></div></div>
+  <details class="mt-3"><summary>Statsmodels coefficients — for interpretation only</summary><p class="small text-muted mt-2">OLS coefficients and p-values fitted on training rows; they are descriptive, not causal.</p><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Term</th><th>Coefficient</th><th>p-value</th></tr></thead><tbody>{% for c in r.get('ols', {}).get('coefficients', []) %}<tr><td>{{ c.name }}</td><td>{{ '{:.6g}'.format(c.coefficient) }}</td><td>{{ '{:.6g}'.format(c.p_value) }}</td></tr>{% endfor %}</tbody></table></div></details>
+  {% endif %}
+</section>{% endfor %}
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+const chartData = {{ charts|tojson }};
+for (const kind of ['sale','rent']) {
+  const d = chartData[kind];
+  if (d.actual.length) {
+    Plotly.newPlot(`actual-${kind}`, [
+      {x:d.actual,y:d.actual,mode:'markers',name:'Actual',type:'scatter'},
+      {x:d.actual,y:d.ridge,mode:'markers',name:'Ridge predicted',type:'scatter'}
+    ], {xaxis:{title:'Actual amount (₹)'},yaxis:{title:'Amount (₹)'},margin:{t:20}});
+    Plotly.newPlot(`hist-${kind}`, [{x:d.errors,type:'histogram',name:'Ridge error'}],
+      {xaxis:{title:'Predicted − actual (₹)'},yaxis:{title:'Test rows'},margin:{t:20}});
+  }
+}
+</script>
+{% endblock %}

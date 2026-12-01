@@ -1,0 +1,2870 @@
+{
+  "sale": {
+    "status": "ok",
+    "n_train": 320,
+    "n_test": 80,
+    "split_date": "2026-05-04",
+    "mae": {
+      "baseline": 932432.9927391022,
+      "ridge": 592046.0636039911,
+      "forest": 973178.6736041608
+    },
+    "rmse": {
+      "baseline": 1193569.823230001,
+      "ridge": 757965.383267246,
+      "forest": 1328250.0681379575
+    },
+    "mape": {
+      "baseline": 9.604565182245883,
+      "ridge": 6.49762355962927,
+      "forest": 10.237259079534947
+    },
+    "improvement_pct": 36.505242927451036,
+    "beats_baseline": true,
+    "per_locality": {
+      "Canal View": {
+        "baseline": 1212393.4426229505,
+        "ridge": 1187998.5197105731,
+        "forest": 1690015.8650163512
+      },
+      "Lotus Gardens": {
+        "baseline": 1055656.6788937894,
+        "ridge": 580934.6386732043,
+        "forest": 1189761.3461158294
+      },
+      "Metro Heights": {
+        "baseline": 1135347.7636485766,
+        "ridge": 713817.3529919356,
+        "forest": 979933.1297601006
+      },
+      "Orchid Park": {
+        "baseline": 700673.3360010673,
+        "ridge": 509553.08784852043,
+        "forest": 406683.3967905364
+      },
+      "Rose Enclave": {
+        "baseline": 897414.0609033309,
+        "ridge": 567840.993088644,
+        "forest": 965385.948018387
+      },
+      "Royal Avenue": {
+        "baseline": 1256070.899867974,
+        "ridge": 661139.4978608021,
+        "forest": 1308631.3463378688
+      },
+      "Silver Oaks": {
+        "baseline": 672796.7279099093,
+        "ridge": 489714.67073137686,
+        "forest": 591234.4526728118
+      },
+      "Sunrise Colony": {
+        "baseline": 380395.91798868706,
+        "ridge": 403281.3520601395,
+        "forest": 677414.0231906495
+      }
+    },
+    "test_predictions": [
+      {
+        "id": 283,
+        "actual": 19265000.0,
+        "ridge": 19437530.986479037,
+        "forest": 15729978.597337507,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 220,
+        "actual": 5756000.0,
+        "ridge": 5871810.32271449,
+        "forest": 6425200.6438888125,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 383,
+        "actual": 5493000.0,
+        "ridge": 5621498.472855731,
+        "forest": 6274830.527878801,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 347,
+        "actual": 10397000.0,
+        "ridge": 10906145.322701579,
+        "forest": 9252602.484686518,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 159,
+        "actual": 5651000.0,
+        "ridge": 5518494.775923843,
+        "forest": 6158764.097337757,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 124,
+        "actual": 3588000.0,
+        "ridge": 3427045.833571666,
+        "forest": 4657553.890135044,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 230,
+        "actual": 6883000.0,
+        "ridge": 6387753.255366026,
+        "forest": 5081058.1011887835,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 178,
+        "actual": 9864000.0,
+        "ridge": 11132397.783753207,
+        "forest": 10739225.040076364,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 189,
+        "actual": 5218000.0,
+        "ridge": 5272010.528245137,
+        "forest": 5217040.135388712,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 35,
+        "actual": 8755000.0,
+        "ridge": 8441507.277400848,
+        "forest": 8984407.151536275,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 173,
+        "actual": 7399000.0,
+        "ridge": 7603112.507743156,
+        "forest": 8252799.942736556,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 163,
+        "actual": 8504000.0,
+        "ridge": 8989890.319937505,
+        "forest": 8614849.405507237,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 391,
+        "actual": 10405000.0,
+        "ridge": 9146044.755887782,
+        "forest": 9264025.050354686,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 91,
+        "actual": 6677000.0,
+        "ridge": 6942613.225616494,
+        "forest": 5939782.8365874365,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 334,
+        "actual": 9370000.0,
+        "ridge": 9778023.328479806,
+        "forest": 8943089.120260606,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 268,
+        "actual": 6653000.0,
+        "ridge": 6486521.622688387,
+        "forest": 6814742.987042789,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 204,
+        "actual": 8363000.0,
+        "ridge": 7874817.770825937,
+        "forest": 8032653.633589556,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 286,
+        "actual": 11865000.0,
+        "ridge": 13176659.887476543,
+        "forest": 12152811.814599782,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 295,
+        "actual": 13662000.0,
+        "ridge": 13433175.40398563,
+        "forest": 13813595.946487885,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 368,
+        "actual": 5279000.0,
+        "ridge": 5966833.1253564935,
+        "forest": 6307060.808585774,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 379,
+        "actual": 6892000.0,
+        "ridge": 7714978.099174822,
+        "forest": 8187998.7517340155,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 117,
+        "actual": 9365000.0,
+        "ridge": 9249488.66923643,
+        "forest": 8972611.038371928,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 93,
+        "actual": 12032000.0,
+        "ridge": 12222141.171498662,
+        "forest": 11437856.69542535,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 259,
+        "actual": 6368000.0,
+        "ridge": 6159710.08357991,
+        "forest": 5565244.450346914,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 175,
+        "actual": 5549000.0,
+        "ridge": 5979898.221614696,
+        "forest": 5704534.321828342,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 339,
+        "actual": 7376000.0,
+        "ridge": 7926388.463690967,
+        "forest": 7510821.66805138,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 2,
+        "actual": 17773000.0,
+        "ridge": 17896742.027850937,
+        "forest": 15652422.12110775,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 226,
+        "actual": 8037000.0,
+        "ridge": 8124281.4319216395,
+        "forest": 7679619.482519736,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 12,
+        "actual": 8959000.0,
+        "ridge": 7722981.199067679,
+        "forest": 8309013.311889528,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 202,
+        "actual": 18837000.0,
+        "ridge": 17064781.282964133,
+        "forest": 13270671.077288397,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 247,
+        "actual": 4815000.0,
+        "ridge": 4775998.958646437,
+        "forest": 5469758.169988925,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 372,
+        "actual": 7653000.0,
+        "ridge": 8106835.907145752,
+        "forest": 7329662.293337955,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 172,
+        "actual": 12607000.0,
+        "ridge": 12071121.617660088,
+        "forest": 11069990.691913096,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 158,
+        "actual": 10438000.0,
+        "ridge": 10287823.955055479,
+        "forest": 9951918.223347582,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 279,
+        "actual": 13254000.0,
+        "ridge": 13016736.80712177,
+        "forest": 10869707.520412402,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 318,
+        "actual": 6518000.0,
+        "ridge": 7256821.052007022,
+        "forest": 7079734.168391394,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 238,
+        "actual": 7706000.0,
+        "ridge": 8506905.520132339,
+        "forest": 7975288.033573484,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 85,
+        "actual": 12196000.0,
+        "ridge": 11730101.052484695,
+        "forest": 12780956.949012032,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 21,
+        "actual": 8701000.0,
+        "ridge": 8896997.418935446,
+        "forest": 8432403.759112103,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 194,
+        "actual": 6242000.0,
+        "ridge": 6875818.147027094,
+        "forest": 7740153.635895183,
+        "locality": "Canal View"
+      },
+      {
+        "id": 179,
+        "actual": 11199000.0,
+        "ridge": 11050430.323726492,
+        "forest": 10649219.402028713,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 323,
+        "actual": 17972000.0,
+        "ridge": 18765504.494332884,
+        "forest": 15247296.737379609,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 109,
+        "actual": 15193000.0,
+        "ridge": 16608109.690978803,
+        "forest": 15650696.059383731,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 192,
+        "actual": 8107000.0,
+        "ridge": 8138865.748642592,
+        "forest": 7200116.232822027,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 70,
+        "actual": 9317000.0,
+        "ridge": 9253831.565891357,
+        "forest": 8936743.260668846,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 86,
+        "actual": 5048000.0,
+        "ridge": 4374733.723460712,
+        "forest": 4720906.547502249,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 29,
+        "actual": 11779000.0,
+        "ridge": 13383968.910734668,
+        "forest": 11256355.014984997,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 223,
+        "actual": 10495000.0,
+        "ridge": 11715635.798365861,
+        "forest": 11423784.004016785,
+        "locality": "Canal View"
+      },
+      {
+        "id": 108,
+        "actual": 15594000.0,
+        "ridge": 13689071.235919146,
+        "forest": 14195838.615411574,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 235,
+        "actual": 5619000.0,
+        "ridge": 7328541.613738764,
+        "forest": 8262109.955137085,
+        "locality": "Canal View"
+      },
+      {
+        "id": 28,
+        "actual": 6408000.0,
+        "ridge": 6153319.09637095,
+        "forest": 6115254.962069705,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 155,
+        "actual": 10825000.0,
+        "ridge": 9810883.395055236,
+        "forest": 9229641.531488445,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 149,
+        "actual": 6534000.0,
+        "ridge": 6184921.360879156,
+        "forest": 5164172.689766605,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 237,
+        "actual": 5125000.0,
+        "ridge": 5526192.4908259185,
+        "forest": 5196931.182960377,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 210,
+        "actual": 5536000.0,
+        "ridge": 5450195.191658424,
+        "forest": 4862646.523893598,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 317,
+        "actual": 6843000.0,
+        "ridge": 7413534.332929173,
+        "forest": 6831243.562015102,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 276,
+        "actual": 6563000.0,
+        "ridge": 7376734.211012355,
+        "forest": 6933849.780603874,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 140,
+        "actual": 10226000.0,
+        "ridge": 10035234.422268461,
+        "forest": 9491554.684193537,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 357,
+        "actual": 6696000.0,
+        "ridge": 5998057.499146882,
+        "forest": 6641124.871086592,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 84,
+        "actual": 8971000.0,
+        "ridge": 9926128.050666163,
+        "forest": 9284722.38891892,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 161,
+        "actual": 14527000.0,
+        "ridge": 14972580.328174125,
+        "forest": 13928471.018091878,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 382,
+        "actual": 8325000.0,
+        "ridge": 7791906.681408173,
+        "forest": 7097472.998920374,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 58,
+        "actual": 13995000.0,
+        "ridge": 12885067.480318235,
+        "forest": 12447381.130980233,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 133,
+        "actual": 8982000.0,
+        "ridge": 7976005.281698656,
+        "forest": 7816078.634198043,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 167,
+        "actual": 4734000.0,
+        "ridge": 4839637.326980562,
+        "forest": 4839901.814199569,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 378,
+        "actual": 10961000.0,
+        "ridge": 10316467.822708458,
+        "forest": 9109568.188477915,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 242,
+        "actual": 4940000.0,
+        "ridge": 4347201.755933662,
+        "forest": 4920112.272947636,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 39,
+        "actual": 7014000.0,
+        "ridge": 7081059.741185434,
+        "forest": 5739558.838627587,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 289,
+        "actual": 13777000.0,
+        "ridge": 12821304.93286198,
+        "forest": 11433484.966175368,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 68,
+        "actual": 13901000.0,
+        "ridge": 14503837.327350207,
+        "forest": 14576954.535293814,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 300,
+        "actual": 13125000.0,
+        "ridge": 12336386.950934427,
+        "forest": 11253382.831010256,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 171,
+        "actual": 8622000.0,
+        "ridge": 7397993.034123678,
+        "forest": 6970957.7270768015,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 248,
+        "actual": 17192000.0,
+        "ridge": 16219499.454318943,
+        "forest": 15817141.840446094,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 69,
+        "actual": 12579000.0,
+        "ridge": 12114188.546074968,
+        "forest": 11057292.360599093,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 18,
+        "actual": 9910000.0,
+        "ridge": 9695970.36423653,
+        "forest": 9375182.19749907,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 307,
+        "actual": 4908000.0,
+        "ridge": 5684376.193589236,
+        "forest": 5655126.193287831,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 266,
+        "actual": 7958000.0,
+        "ridge": 8277187.083512106,
+        "forest": 6341567.705278278,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 340,
+        "actual": 12907000.0,
+        "ridge": 11750285.672144314,
+        "forest": 10284660.66032756,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 374,
+        "actual": 5011000.0,
+        "ridge": 5132320.355988092,
+        "forest": 5411713.728043091,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 311,
+        "actual": 14595000.0,
+        "ridge": 12875801.770440629,
+        "forest": 12702805.077365717,
+        "locality": "Royal Avenue"
+      }
+    ],
+    "baseline_predictions": [
+      {
+        "id": 283,
+        "prediction": 16600607.23368772,
+        "fallback": false
+      },
+      {
+        "id": 220,
+        "prediction": 6031276.153502335,
+        "fallback": false
+      },
+      {
+        "id": 383,
+        "prediction": 5871311.068880957,
+        "fallback": false
+      },
+      {
+        "id": 347,
+        "prediction": 8916015.787538806,
+        "fallback": false
+      },
+      {
+        "id": 159,
+        "prediction": 5444737.509890615,
+        "fallback": false
+      },
+      {
+        "id": 124,
+        "prediction": 3075998.0801699255,
+        "fallback": false
+      },
+      {
+        "id": 230,
+        "prediction": 5586195.771339076,
+        "fallback": false
+      },
+      {
+        "id": 178,
+        "prediction": 10346632.33190272,
+        "fallback": false
+      },
+      {
+        "id": 189,
+        "prediction": 5555405.785360275,
+        "fallback": false
+      },
+      {
+        "id": 35,
+        "prediction": 8256749.64234621,
+        "fallback": false
+      },
+      {
+        "id": 173,
+        "prediction": 9014848.864526233,
+        "fallback": false
+      },
+      {
+        "id": 163,
+        "prediction": 7956781.801722628,
+        "fallback": false
+      },
+      {
+        "id": 391,
+        "prediction": 8890741.937476356,
+        "fallback": false
+      },
+      {
+        "id": 91,
+        "prediction": 6455902.897415818,
+        "fallback": false
+      },
+      {
+        "id": 334,
+        "prediction": 8763971.808927173,
+        "fallback": false
+      },
+      {
+        "id": 268,
+        "prediction": 6145133.520074696,
+        "fallback": false
+      },
+      {
+        "id": 204,
+        "prediction": 8402356.223175967,
+        "fallback": false
+      },
+      {
+        "id": 286,
+        "prediction": 12510402.50587314,
+        "fallback": false
+      },
+      {
+        "id": 295,
+        "prediction": 14554621.178601207,
+        "fallback": false
+      },
+      {
+        "id": 368,
+        "prediction": 5877235.701644711,
+        "fallback": false
+      },
+      {
+        "id": 379,
+        "prediction": 7494660.446149758,
+        "fallback": false
+      },
+      {
+        "id": 117,
+        "prediction": 8111143.061516453,
+        "fallback": false
+      },
+      {
+        "id": 93,
+        "prediction": 11199591.91291432,
+        "fallback": false
+      },
+      {
+        "id": 259,
+        "prediction": 5662938.438890561,
+        "fallback": false
+      },
+      {
+        "id": 175,
+        "prediction": 5785284.645444148,
+        "fallback": false
+      },
+      {
+        "id": 339,
+        "prediction": 7476536.25891836,
+        "fallback": false
+      },
+      {
+        "id": 2,
+        "prediction": 16280618.893318739,
+        "fallback": false
+      },
+      {
+        "id": 226,
+        "prediction": 7372543.44126137,
+        "fallback": false
+      },
+      {
+        "id": 12,
+        "prediction": 8360166.199813258,
+        "fallback": false
+      },
+      {
+        "id": 202,
+        "prediction": 15019173.061863743,
+        "fallback": false
+      },
+      {
+        "id": 247,
+        "prediction": 4579741.126382421,
+        "fallback": false
+      },
+      {
+        "id": 372,
+        "prediction": 6989412.007788247,
+        "fallback": false
+      },
+      {
+        "id": 172,
+        "prediction": 11554310.443490703,
+        "fallback": false
+      },
+      {
+        "id": 158,
+        "prediction": 9576293.1230167,
+        "fallback": false
+      },
+      {
+        "id": 279,
+        "prediction": 11531981.989036804,
+        "fallback": false
+      },
+      {
+        "id": 318,
+        "prediction": 7328756.991721584,
+        "fallback": false
+      },
+      {
+        "id": 238,
+        "prediction": 8396018.794048551,
+        "fallback": false
+      },
+      {
+        "id": 85,
+        "prediction": 12799533.614759224,
+        "fallback": false
+      },
+      {
+        "id": 21,
+        "prediction": 7862415.159165837,
+        "fallback": false
+      },
+      {
+        "id": 194,
+        "prediction": 4865573.770491803,
+        "fallback": false
+      },
+      {
+        "id": 179,
+        "prediction": 11189116.679718088,
+        "fallback": false
+      },
+      {
+        "id": 323,
+        "prediction": 17259977.147175316,
+        "fallback": false
+      },
+      {
+        "id": 109,
+        "prediction": 16503641.069939544,
+        "fallback": false
+      },
+      {
+        "id": 192,
+        "prediction": 6518524.743230625,
+        "fallback": false
+      },
+      {
+        "id": 70,
+        "prediction": 8621808.144087706,
+        "fallback": false
+      },
+      {
+        "id": 86,
+        "prediction": 3961744.1643323996,
+        "fallback": false
+      },
+      {
+        "id": 29,
+        "prediction": 11432994.250521803,
+        "fallback": false
+      },
+      {
+        "id": 223,
+        "prediction": 8905013.661202187,
+        "fallback": false
+      },
+      {
+        "id": 108,
+        "prediction": 13168005.037002292,
+        "fallback": false
+      },
+      {
+        "id": 235,
+        "prediction": 6289767.759562842,
+        "fallback": false
+      },
+      {
+        "id": 28,
+        "prediction": 5648451.990632319,
+        "fallback": false
+      },
+      {
+        "id": 155,
+        "prediction": 9790527.868498059,
+        "fallback": false
+      },
+      {
+        "id": 149,
+        "prediction": 5837363.057640191,
+        "fallback": false
+      },
+      {
+        "id": 237,
+        "prediction": 5477482.380579483,
+        "fallback": false
+      },
+      {
+        "id": 210,
+        "prediction": 5377131.558339858,
+        "fallback": false
+      },
+      {
+        "id": 317,
+        "prediction": 6714713.352007469,
+        "fallback": false
+      },
+      {
+        "id": 276,
+        "prediction": 6363055.5882726,
+        "fallback": false
+      },
+      {
+        "id": 140,
+        "prediction": 10379010.270774975,
+        "fallback": false
+      },
+      {
+        "id": 357,
+        "prediction": 5854014.939309057,
+        "fallback": false
+      },
+      {
+        "id": 84,
+        "prediction": 10444848.081440875,
+        "fallback": false
+      },
+      {
+        "id": 161,
+        "prediction": 12886803.162132582,
+        "fallback": false
+      },
+      {
+        "id": 382,
+        "prediction": 7542215.933228038,
+        "fallback": false
+      },
+      {
+        "id": 58,
+        "prediction": 12945256.06891151,
+        "fallback": false
+      },
+      {
+        "id": 133,
+        "prediction": 8345843.382928738,
+        "fallback": false
+      },
+      {
+        "id": 167,
+        "prediction": 5017541.111981206,
+        "fallback": false
+      },
+      {
+        "id": 378,
+        "prediction": 8579995.301487861,
+        "fallback": false
+      },
+      {
+        "id": 242,
+        "prediction": 4460744.546865639,
+        "fallback": false
+      },
+      {
+        "id": 39,
+        "prediction": 6698417.384494909,
+        "fallback": false
+      },
+      {
+        "id": 289,
+        "prediction": 11690870.790916208,
+        "fallback": false
+      },
+      {
+        "id": 68,
+        "prediction": 13429813.679122366,
+        "fallback": false
+      },
+      {
+        "id": 300,
+        "prediction": 11674221.745350502,
+        "fallback": false
+      },
+      {
+        "id": 171,
+        "prediction": 7202870.949294701,
+        "fallback": false
+      },
+      {
+        "id": 248,
+        "prediction": 15582462.514331872,
+        "fallback": false
+      },
+      {
+        "id": 69,
+        "prediction": 11074665.236051504,
+        "fallback": false
+      },
+      {
+        "id": 18,
+        "prediction": 9473594.19819679,
+        "fallback": false
+      },
+      {
+        "id": 307,
+        "prediction": 5407626.518163499,
+        "fallback": false
+      },
+      {
+        "id": 266,
+        "prediction": 7136709.651865749,
+        "fallback": false
+      },
+      {
+        "id": 340,
+        "prediction": 9297787.953890935,
+        "fallback": false
+      },
+      {
+        "id": 374,
+        "prediction": 5184480.8406488625,
+        "fallback": false
+      },
+      {
+        "id": 311,
+        "prediction": 12363185.87789243,
+        "fallback": false
+      }
+    ],
+    "train_ids": [
+      377,
+      274,
+      326,
+      400,
+      329,
+      75,
+      103,
+      100,
+      240,
+      164,
+      11,
+      187,
+      67,
+      254,
+      42,
+      174,
+      228,
+      114,
+      16,
+      243,
+      263,
+      312,
+      9,
+      110,
+      81,
+      6,
+      299,
+      73,
+      325,
+      95,
+      328,
+      106,
+      52,
+      288,
+      60,
+      203,
+      1,
+      123,
+      342,
+      169,
+      36,
+      82,
+      120,
+      185,
+      369,
+      281,
+      212,
+      201,
+      208,
+      139,
+      271,
+      280,
+      344,
+      355,
+      335,
+      74,
+      292,
+      105,
+      284,
+      380,
+      219,
+      41,
+      83,
+      143,
+      72,
+      94,
+      170,
+      390,
+      338,
+      265,
+      384,
+      297,
+      231,
+      395,
+      393,
+      239,
+      275,
+      206,
+      17,
+      177,
+      56,
+      190,
+      246,
+      285,
+      144,
+      54,
+      209,
+      324,
+      27,
+      150,
+      327,
+      87,
+      332,
+      137,
+      381,
+      26,
+      278,
+      24,
+      33,
+      396,
+      102,
+      98,
+      308,
+      153,
+      186,
+      337,
+      22,
+      386,
+      216,
+      211,
+      183,
+      145,
+      385,
+      132,
+      79,
+      44,
+      387,
+      57,
+      399,
+      353,
+      293,
+      398,
+      270,
+      304,
+      166,
+      205,
+      198,
+      195,
+      142,
+      130,
+      361,
+      388,
+      364,
+      282,
+      367,
+      199,
+      76,
+      298,
+      314,
+      389,
+      20,
+      310,
+      315,
+      90,
+      313,
+      341,
+      251,
+      160,
+      156,
+      258,
+      303,
+      64,
+      113,
+      147,
+      262,
+      5,
+      65,
+      241,
+      23,
+      294,
+      301,
+      345,
+      257,
+      118,
+      146,
+      273,
+      296,
+      45,
+      31,
+      80,
+      349,
+      10,
+      122,
+      111,
+      46,
+      62,
+      320,
+      63,
+      249,
+      193,
+      227,
+      255,
+      4,
+      287,
+      267,
+      191,
+      252,
+      330,
+      126,
+      78,
+      256,
+      51,
+      128,
+      152,
+      116,
+      40,
+      182,
+      181,
+      261,
+      176,
+      277,
+      7,
+      214,
+      47,
+      3,
+      59,
+      365,
+      264,
+      162,
+      49,
+      250,
+      370,
+      358,
+      97,
+      127,
+      48,
+      66,
+      119,
+      55,
+      197,
+      101,
+      394,
+      222,
+      302,
+      88,
+      244,
+      392,
+      32,
+      207,
+      272,
+      135,
+      104,
+      321,
+      322,
+      15,
+      363,
+      217,
+      77,
+      157,
+      234,
+      269,
+      34,
+      225,
+      375,
+      53,
+      333,
+      138,
+      30,
+      121,
+      218,
+      184,
+      305,
+      196,
+      96,
+      154,
+      99,
+      351,
+      71,
+      360,
+      141,
+      188,
+      151,
+      200,
+      229,
+      19,
+      148,
+      232,
+      352,
+      366,
+      136,
+      168,
+      134,
+      397,
+      129,
+      316,
+      336,
+      50,
+      343,
+      350,
+      221,
+      253,
+      38,
+      8,
+      215,
+      362,
+      224,
+      233,
+      236,
+      37,
+      346,
+      376,
+      61,
+      319,
+      354,
+      290,
+      14,
+      291,
+      356,
+      306,
+      245,
+      309,
+      373,
+      213,
+      260,
+      25,
+      165,
+      180,
+      89,
+      43,
+      112,
+      348,
+      359,
+      92,
+      107,
+      115,
+      13,
+      331,
+      371,
+      125,
+      131
+    ],
+    "test_ids": [
+      283,
+      220,
+      383,
+      347,
+      159,
+      124,
+      230,
+      178,
+      189,
+      35,
+      173,
+      163,
+      391,
+      91,
+      334,
+      268,
+      204,
+      286,
+      295,
+      368,
+      379,
+      117,
+      93,
+      259,
+      175,
+      339,
+      2,
+      226,
+      12,
+      202,
+      247,
+      372,
+      172,
+      158,
+      279,
+      318,
+      238,
+      85,
+      21,
+      194,
+      179,
+      323,
+      109,
+      192,
+      70,
+      86,
+      29,
+      223,
+      108,
+      235,
+      28,
+      155,
+      149,
+      237,
+      210,
+      317,
+      276,
+      140,
+      357,
+      84,
+      161,
+      382,
+      58,
+      133,
+      167,
+      378,
+      242,
+      39,
+      289,
+      68,
+      300,
+      171,
+      248,
+      69,
+      18,
+      307,
+      266,
+      340,
+      374,
+      311
+    ],
+    "transaction_type": "sale"
+  },
+  "rent": {
+    "status": "ok",
+    "n_train": 320,
+    "n_test": 80,
+    "split_date": "2026-04-24",
+    "mae": {
+      "baseline": 2655.8299503476856,
+      "ridge": 2078.0882212487436,
+      "forest": 3348.7449924415682
+    },
+    "rmse": {
+      "baseline": 3576.9377557524363,
+      "ridge": 2886.9875483784353,
+      "forest": 4486.498653522628
+    },
+    "mape": {
+      "baseline": 10.198983131849296,
+      "ridge": 8.322239611428657,
+      "forest": 13.829349107317881
+    },
+    "improvement_pct": 21.7537169133629,
+    "beats_baseline": true,
+    "per_locality": {
+      "Canal View": {
+        "baseline": 2522.7669681874086,
+        "ridge": 5439.416333433732,
+        "forest": 7072.560844057738
+      },
+      "Lotus Gardens": {
+        "baseline": 4356.950431034483,
+        "ridge": 1554.5912701063758,
+        "forest": 3740.693634735435
+      },
+      "Metro Heights": {
+        "baseline": 2425.8545544937306,
+        "ridge": 1262.9962792126855,
+        "forest": 2123.61283284355
+      },
+      "Orchid Park": {
+        "baseline": 1262.904634797379,
+        "ridge": 1451.253388820799,
+        "forest": 1757.1830776245658
+      },
+      "Rose Enclave": {
+        "baseline": 1740.7463517311978,
+        "ridge": 1936.5215021347112,
+        "forest": 3582.4991736740276
+      },
+      "Royal Avenue": {
+        "baseline": 4585.601235115826,
+        "ridge": 3707.606227678778,
+        "forest": 6106.0481651465525
+      },
+      "Silver Oaks": {
+        "baseline": 2319.5622550521125,
+        "ridge": 1955.9185628847974,
+        "forest": 2813.3673064244817
+      },
+      "Sunrise Colony": {
+        "baseline": 2397.531160115052,
+        "ridge": 1704.8592059871046,
+        "forest": 2373.1665941069796
+      }
+    },
+    "test_predictions": [
+      {
+        "id": 473,
+        "actual": 43000.0,
+        "ridge": 43745.99933153346,
+        "forest": 41781.34716166574,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 416,
+        "actual": 36000.0,
+        "ridge": 38691.55609448689,
+        "forest": 39565.20505576363,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 691,
+        "actual": 32000.0,
+        "ridge": 33152.13819140126,
+        "forest": 31228.375032233813,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 716,
+        "actual": 22500.0,
+        "ridge": 23318.515753123436,
+        "forest": 23075.04229930801,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 767,
+        "actual": 17000.0,
+        "ridge": 18058.764186630073,
+        "forest": 20624.694399268956,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 713,
+        "actual": 29000.0,
+        "ridge": 27106.87313511109,
+        "forest": 29717.27541334223,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 763,
+        "actual": 18500.0,
+        "ridge": 19703.406911894683,
+        "forest": 18250.812798176376,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 408,
+        "actual": 34000.0,
+        "ridge": 35717.34776336712,
+        "forest": 30537.048303588344,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 754,
+        "actual": 21500.0,
+        "ridge": 22504.475274926805,
+        "forest": 22256.4763150812,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 715,
+        "actual": 22500.0,
+        "ridge": 21598.23592506094,
+        "forest": 21752.969778893224,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 490,
+        "actual": 14500.0,
+        "ridge": 16581.891635632728,
+        "forest": 18478.24742984829,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 776,
+        "actual": 29000.0,
+        "ridge": 34367.17919319598,
+        "forest": 26894.40742181018,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 727,
+        "actual": 18500.0,
+        "ridge": 16589.03612687467,
+        "forest": 16982.967443219335,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 634,
+        "actual": 26000.0,
+        "ridge": 21941.497643285617,
+        "forest": 22311.301662384456,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 629,
+        "actual": 40000.0,
+        "ridge": 37357.269867134804,
+        "forest": 39996.216932426,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 427,
+        "actual": 15500.0,
+        "ridge": 18842.201815353197,
+        "forest": 20787.67166822162,
+        "locality": "Canal View"
+      },
+      {
+        "id": 796,
+        "actual": 30500.0,
+        "ridge": 33947.51811573636,
+        "forest": 31251.910126397277,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 612,
+        "actual": 25000.0,
+        "ridge": 23386.528279116636,
+        "forest": 21914.642440141964,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 644,
+        "actual": 21500.0,
+        "ridge": 22545.88583485676,
+        "forest": 23120.503103588442,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 701,
+        "actual": 22000.0,
+        "ridge": 21731.220409492704,
+        "forest": 21823.964422067478,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 514,
+        "actual": 14000.0,
+        "ridge": 11328.170148234856,
+        "forest": 11702.249310578547,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 769,
+        "actual": 20000.0,
+        "ridge": 20208.449869900127,
+        "forest": 19976.872767462457,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 496,
+        "actual": 10000.0,
+        "ridge": 10951.725518899435,
+        "forest": 12856.856929893074,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 795,
+        "actual": 47500.0,
+        "ridge": 47409.50796210513,
+        "forest": 41142.461553794485,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 605,
+        "actual": 15500.0,
+        "ridge": 17151.657333785373,
+        "forest": 17882.133626026138,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 633,
+        "actual": 9500.0,
+        "ridge": 10019.306996262374,
+        "forest": 12513.677006401194,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 477,
+        "actual": 14500.0,
+        "ridge": 15530.954337494506,
+        "forest": 17584.32098635498,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 479,
+        "actual": 36500.0,
+        "ridge": 37659.89889739188,
+        "forest": 39143.609557624695,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 594,
+        "actual": 19000.0,
+        "ridge": 18696.201934102577,
+        "forest": 15980.020874140531,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 584,
+        "actual": 20500.0,
+        "ridge": 20708.768513630286,
+        "forest": 20845.16030566355,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 481,
+        "actual": 43500.0,
+        "ridge": 39815.422330097805,
+        "forest": 40495.049556351885,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 579,
+        "actual": 18000.0,
+        "ridge": 25536.630851514266,
+        "forest": 26857.450019893855,
+        "locality": "Canal View"
+      },
+      {
+        "id": 469,
+        "actual": 9500.0,
+        "ridge": 8149.053520217646,
+        "forest": 11529.180528068144,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 645,
+        "actual": 31000.0,
+        "ridge": 31543.26319284521,
+        "forest": 25661.012414820154,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 577,
+        "actual": 19000.0,
+        "ridge": 20678.032617420657,
+        "forest": 22824.962556232433,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 431,
+        "actual": 45500.0,
+        "ridge": 45583.85433253574,
+        "forest": 40184.208507199924,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 488,
+        "actual": 16500.0,
+        "ridge": 18612.685854153657,
+        "forest": 19966.200939847058,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 454,
+        "actual": 33000.0,
+        "ridge": 30267.181241024846,
+        "forest": 30554.067257304694,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 621,
+        "actual": 30500.0,
+        "ridge": 27291.60606865974,
+        "forest": 23356.225577913367,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 403,
+        "actual": 28000.0,
+        "ridge": 25680.71522185755,
+        "forest": 25999.37262184931,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 643,
+        "actual": 16500.0,
+        "ridge": 15293.720293097605,
+        "forest": 13006.187574492269,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 799,
+        "actual": 24000.0,
+        "ridge": 21055.26683638911,
+        "forest": 22652.485755086673,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 410,
+        "actual": 20000.0,
+        "ridge": 20756.755646836195,
+        "forest": 19341.154002207008,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 720,
+        "actual": 37500.0,
+        "ridge": 32978.816712169115,
+        "forest": 22811.781249077372,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 467,
+        "actual": 24500.0,
+        "ridge": 23500.170474646948,
+        "forest": 24047.454699774527,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 560,
+        "actual": 47500.0,
+        "ridge": 34025.43390114973,
+        "forest": 37342.46913612764,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 549,
+        "actual": 18500.0,
+        "ridge": 16715.717691608,
+        "forest": 12385.980982349778,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 504,
+        "actual": 43500.0,
+        "ridge": 38875.636168773315,
+        "forest": 30889.11267453969,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 456,
+        "actual": 36500.0,
+        "ridge": 35176.738371308806,
+        "forest": 33109.097094728415,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 489,
+        "actual": 16000.0,
+        "ridge": 14159.859170484578,
+        "forest": 15470.664995824589,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 510,
+        "actual": 15500.0,
+        "ridge": 14110.71315747618,
+        "forest": 11452.109876518325,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 647,
+        "actual": 33500.0,
+        "ridge": 28377.745822401987,
+        "forest": 24687.248431302396,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 757,
+        "actual": 28500.0,
+        "ridge": 25720.421428653342,
+        "forest": 25102.923837936916,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 513,
+        "actual": 31000.0,
+        "ridge": 32381.9310894068,
+        "forest": 30546.20284566525,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 570,
+        "actual": 9500.0,
+        "ridge": 9635.726454950212,
+        "forest": 13959.396749918313,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 538,
+        "actual": 17500.0,
+        "ridge": 23266.532246137245,
+        "forest": 22912.315724274966,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 487,
+        "actual": 27000.0,
+        "ridge": 24344.33026764625,
+        "forest": 24476.776773609112,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 531,
+        "actual": 30000.0,
+        "ridge": 27680.893743818735,
+        "forest": 24074.08414430688,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 759,
+        "actual": 29500.0,
+        "ridge": 27573.87710729502,
+        "forest": 24246.6627756238,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 453,
+        "actual": 16500.0,
+        "ridge": 17166.39693958797,
+        "forest": 12001.327791835503,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 603,
+        "actual": 38000.0,
+        "ridge": 36211.5617052085,
+        "forest": 37222.319004191966,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 484,
+        "actual": 41000.0,
+        "ridge": 40850.55308418172,
+        "forest": 39815.30541375998,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 623,
+        "actual": 24500.0,
+        "ridge": 18962.116526008555,
+        "forest": 12214.492347242085,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 483,
+        "actual": 32500.0,
+        "ridge": 31692.80845531431,
+        "forest": 37529.43574300281,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 682,
+        "actual": 43000.0,
+        "ridge": 40761.26979169188,
+        "forest": 39367.87584449982,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 787,
+        "actual": 21500.0,
+        "ridge": 24341.138442428895,
+        "forest": 22700.042655252182,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 669,
+        "actual": 24000.0,
+        "ridge": 21587.710692188044,
+        "forest": 21678.657981885965,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 540,
+        "actual": 30000.0,
+        "ridge": 29441.293323698555,
+        "forest": 24145.839094797135,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 683,
+        "actual": 32000.0,
+        "ridge": 29904.16543362053,
+        "forest": 27877.61097678661,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 519,
+        "actual": 20000.0,
+        "ridge": 18080.56540747093,
+        "forest": 19729.998163167395,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 678,
+        "actual": 20500.0,
+        "ridge": 20213.188680078365,
+        "forest": 19554.07650323995,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 768,
+        "actual": 48500.0,
+        "ridge": 48186.4095695097,
+        "forest": 45451.63366579383,
+        "locality": "Royal Avenue"
+      },
+      {
+        "id": 606,
+        "actual": 21500.0,
+        "ridge": 20166.315195576062,
+        "forest": 19933.79628189974,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 555,
+        "actual": 16000.0,
+        "ridge": 15664.869951993958,
+        "forest": 17867.998206254004,
+        "locality": "Orchid Park"
+      },
+      {
+        "id": 581,
+        "actual": 26000.0,
+        "ridge": 24430.42848962211,
+        "forest": 23014.5810778807,
+        "locality": "Metro Heights"
+      },
+      {
+        "id": 601,
+        "actual": 23000.0,
+        "ridge": 23672.312190963683,
+        "forest": 22971.790930316292,
+        "locality": "Sunrise Colony"
+      },
+      {
+        "id": 632,
+        "actual": 48500.0,
+        "ridge": 44749.133497888906,
+        "forest": 40034.29839676372,
+        "locality": "Rose Enclave"
+      },
+      {
+        "id": 719,
+        "actual": 31500.0,
+        "ridge": 32377.172674673257,
+        "forest": 32139.978951528832,
+        "locality": "Lotus Gardens"
+      },
+      {
+        "id": 402,
+        "actual": 15000.0,
+        "ridge": 14272.882077862772,
+        "forest": 14161.128935528623,
+        "locality": "Silver Oaks"
+      },
+      {
+        "id": 677,
+        "actual": 34000.0,
+        "ridge": 39400.11643815321,
+        "forest": 39252.5761950518,
+        "locality": "Royal Avenue"
+      }
+    ],
+    "baseline_predictions": [
+      {
+        "id": 473,
+        "prediction": 41092.6724137931,
+        "fallback": false
+      },
+      {
+        "id": 416,
+        "prediction": 37047.78540925114,
+        "fallback": false
+      },
+      {
+        "id": 691,
+        "prediction": 30761.37932939292,
+        "fallback": false
+      },
+      {
+        "id": 716,
+        "prediction": 22087.872061097474,
+        "fallback": false
+      },
+      {
+        "id": 767,
+        "prediction": 19440.111270433037,
+        "fallback": false
+      },
+      {
+        "id": 713,
+        "prediction": 28156.679380556354,
+        "fallback": false
+      },
+      {
+        "id": 763,
+        "prediction": 17315.078864353312,
+        "fallback": false
+      },
+      {
+        "id": 408,
+        "prediction": 30440.076701821672,
+        "fallback": false
+      },
+      {
+        "id": 754,
+        "prediction": 21926.480145897425,
+        "fallback": false
+      },
+      {
+        "id": 715,
+        "prediction": 21594.958295044882,
+        "fallback": false
+      },
+      {
+        "id": 490,
+        "prediction": 18491.393935109914,
+        "fallback": false
+      },
+      {
+        "id": 776,
+        "prediction": 29802.494042596325,
+        "fallback": false
+      },
+      {
+        "id": 727,
+        "prediction": 17964.394321766562,
+        "fallback": false
+      },
+      {
+        "id": 634,
+        "prediction": 22391.160670106732,
+        "fallback": false
+      },
+      {
+        "id": 629,
+        "prediction": 38816.54797401892,
+        "fallback": false
+      },
+      {
+        "id": 427,
+        "prediction": 16601.294319131728,
+        "fallback": false
+      },
+      {
+        "id": 796,
+        "prediction": 32325.14609738302,
+        "fallback": false
+      },
+      {
+        "id": 612,
+        "prediction": 20674.2556482351,
+        "fallback": false
+      },
+      {
+        "id": 644,
+        "prediction": 23481.303930968363,
+        "fallback": false
+      },
+      {
+        "id": 701,
+        "prediction": 21388.057642672786,
+        "fallback": false
+      },
+      {
+        "id": 514,
+        "prediction": 11986.577181208055,
+        "fallback": false
+      },
+      {
+        "id": 769,
+        "prediction": 18744.96644295302,
+        "fallback": false
+      },
+      {
+        "id": 496,
+        "prediction": 10743.219386291941,
+        "fallback": false
+      },
+      {
+        "id": 795,
+        "prediction": 38690.44256120527,
+        "fallback": false
+      },
+      {
+        "id": 605,
+        "prediction": 17415.148609779484,
+        "fallback": false
+      },
+      {
+        "id": 633,
+        "prediction": 10334.38184774157,
+        "fallback": false
+      },
+      {
+        "id": 477,
+        "prediction": 14914.579294522513,
+        "fallback": false
+      },
+      {
+        "id": 479,
+        "prediction": 38260.03832564589,
+        "fallback": false
+      },
+      {
+        "id": 594,
+        "prediction": 18976.97900952036,
+        "fallback": false
+      },
+      {
+        "id": 584,
+        "prediction": 20978.608517925204,
+        "fallback": false
+      },
+      {
+        "id": 481,
+        "prediction": 43324.27612584047,
+        "fallback": false
+      },
+      {
+        "id": 579,
+        "prediction": 21944.23961724309,
+        "fallback": false
+      },
+      {
+        "id": 469,
+        "prediction": 9563.758389261746,
+        "fallback": false
+      },
+      {
+        "id": 645,
+        "prediction": 29802.494042596325,
+        "fallback": false
+      },
+      {
+        "id": 577,
+        "prediction": 23280.92042186002,
+        "fallback": false
+      },
+      {
+        "id": 431,
+        "prediction": 44910.32862370361,
+        "fallback": false
+      },
+      {
+        "id": 488,
+        "prediction": 20992.456896551725,
+        "fallback": false
+      },
+      {
+        "id": 454,
+        "prediction": 32741.240034413535,
+        "fallback": false
+      },
+      {
+        "id": 621,
+        "prediction": 25394.055608820712,
+        "fallback": false
+      },
+      {
+        "id": 403,
+        "prediction": 26484.20017206768,
+        "fallback": false
+      },
+      {
+        "id": 643,
+        "prediction": 13695.879136054797,
+        "fallback": false
+      },
+      {
+        "id": 799,
+        "prediction": 20074.78427612656,
+        "fallback": false
+      },
+      {
+        "id": 410,
+        "prediction": 17906.428924860393,
+        "fallback": false
+      },
+      {
+        "id": 720,
+        "prediction": 27191.842497526373,
+        "fallback": false
+      },
+      {
+        "id": 467,
+        "prediction": 25972.61829652997,
+        "fallback": false
+      },
+      {
+        "id": 560,
+        "prediction": 38426.4440903555,
+        "fallback": false
+      },
+      {
+        "id": 549,
+        "prediction": 17717.230710362383,
+        "fallback": false
+      },
+      {
+        "id": 504,
+        "prediction": 32149.147116816508,
+        "fallback": false
+      },
+      {
+        "id": 456,
+        "prediction": 35109.27746782301,
+        "fallback": false
+      },
+      {
+        "id": 489,
+        "prediction": 14935.030105507374,
+        "fallback": false
+      },
+      {
+        "id": 510,
+        "prediction": 11913.710450623203,
+        "fallback": false
+      },
+      {
+        "id": 647,
+        "prediction": 29010.498630047015,
+        "fallback": false
+      },
+      {
+        "id": 757,
+        "prediction": 26130.028104387726,
+        "fallback": false
+      },
+      {
+        "id": 513,
+        "prediction": 33429.90794379122,
+        "fallback": false
+      },
+      {
+        "id": 570,
+        "prediction": 11065.588110553472,
+        "fallback": false
+      },
+      {
+        "id": 538,
+        "prediction": 21286.226761857633,
+        "fallback": false
+      },
+      {
+        "id": 487,
+        "prediction": 23041.1217926062,
+        "fallback": false
+      },
+      {
+        "id": 531,
+        "prediction": 26183.77895595111,
+        "fallback": false
+      },
+      {
+        "id": 759,
+        "prediction": 29578.4878110266,
+        "fallback": false
+      },
+      {
+        "id": 453,
+        "prediction": 14102.370689655172,
+        "fallback": false
+      },
+      {
+        "id": 603,
+        "prediction": 32442.887931034486,
+        "fallback": false
+      },
+      {
+        "id": 484,
+        "prediction": 34921.33620689655,
+        "fallback": false
+      },
+      {
+        "id": 623,
+        "prediction": 15936.422413793103,
+        "fallback": false
+      },
+      {
+        "id": 483,
+        "prediction": 36423.55648601488,
+        "fallback": false
+      },
+      {
+        "id": 682,
+        "prediction": 45939.871473193714,
+        "fallback": false
+      },
+      {
+        "id": 787,
+        "prediction": 20201.300235941027,
+        "fallback": false
+      },
+      {
+        "id": 669,
+        "prediction": 21036.064708500573,
+        "fallback": false
+      },
+      {
+        "id": 540,
+        "prediction": 24610.991379310344,
+        "fallback": false
+      },
+      {
+        "id": 683,
+        "prediction": 29022.22007402088,
+        "fallback": false
+      },
+      {
+        "id": 519,
+        "prediction": 19218.600191754555,
+        "fallback": false
+      },
+      {
+        "id": 678,
+        "prediction": 22217.75948737778,
+        "fallback": false
+      },
+      {
+        "id": 768,
+        "prediction": 43589.080853639905,
+        "fallback": false
+      },
+      {
+        "id": 606,
+        "prediction": 16674.189360879413,
+        "fallback": false
+      },
+      {
+        "id": 555,
+        "prediction": 14402.997418984802,
+        "fallback": false
+      },
+      {
+        "id": 581,
+        "prediction": 22565.59133845219,
+        "fallback": false
+      },
+      {
+        "id": 601,
+        "prediction": 22697.98657718121,
+        "fallback": false
+      },
+      {
+        "id": 632,
+        "prediction": 45049.456035796866,
+        "fallback": false
+      },
+      {
+        "id": 719,
+        "prediction": 31030.172413793105,
+        "fallback": false
+      },
+      {
+        "id": 402,
+        "prediction": 14867.860677175371,
+        "fallback": false
+      },
+      {
+        "id": 677,
+        "prediction": 38602.44307092201,
+        "fallback": false
+      }
+    ],
+    "train_ids": [
+      772,
+      422,
+      742,
+      421,
+      607,
+      751,
+      649,
+      684,
+      717,
+      493,
+      459,
+      676,
+      670,
+      412,
+      598,
+      778,
+      770,
+      543,
+      551,
+      762,
+      792,
+      593,
+      482,
+      529,
+      741,
+      696,
+      752,
+      624,
+      457,
+      413,
+      432,
+      706,
+      578,
+      702,
+      472,
+      591,
+      544,
+      616,
+      517,
+      709,
+      505,
+      756,
+      458,
+      439,
+      441,
+      726,
+      722,
+      597,
+      411,
+      559,
+      635,
+      548,
+      627,
+      672,
+      730,
+      446,
+      694,
+      409,
+      671,
+      625,
+      550,
+      664,
+      708,
+      782,
+      568,
+      516,
+      735,
+      492,
+      660,
+      723,
+      748,
+      462,
+      497,
+      407,
+      470,
+      401,
+      554,
+      600,
+      558,
+      789,
+      704,
+      464,
+      476,
+      588,
+      460,
+      547,
+      415,
+      535,
+      587,
+      648,
+      765,
+      503,
+      440,
+      501,
+      646,
+      509,
+      463,
+      710,
+      590,
+      654,
+      474,
+      478,
+      657,
+      692,
+      674,
+      572,
+      609,
+      617,
+      656,
+      576,
+      595,
+      659,
+      557,
+      585,
+      788,
+      532,
+      499,
+      589,
+      665,
+      575,
+      690,
+      698,
+      444,
+      630,
+      599,
+      652,
+      592,
+      506,
+      526,
+      443,
+      436,
+      449,
+      539,
+      466,
+      700,
+      640,
+      758,
+      662,
+      714,
+      465,
+      523,
+      764,
+      448,
+      798,
+      786,
+      571,
+      586,
+      511,
+      420,
+      424,
+      639,
+      785,
+      533,
+      461,
+      608,
+      445,
+      534,
+      419,
+      541,
+      753,
+      781,
+      455,
+      667,
+      618,
+      783,
+      614,
+      583,
+      731,
+      793,
+      433,
+      450,
+      565,
+      520,
+      680,
+      685,
+      545,
+      468,
+      405,
+      536,
+      561,
+      745,
+      508,
+      651,
+      699,
+      485,
+      779,
+      655,
+      732,
+      739,
+      429,
+      528,
+      725,
+      518,
+      596,
+      641,
+      637,
+      661,
+      740,
+      537,
+      658,
+      438,
+      569,
+      780,
+      693,
+      791,
+      428,
+      689,
+      414,
+      423,
+      729,
+      527,
+      705,
+      668,
+      697,
+      475,
+      743,
+      418,
+      766,
+      435,
+      573,
+      622,
+      771,
+      471,
+      631,
+      525,
+      675,
+      498,
+      521,
+      620,
+      515,
+      703,
+      777,
+      530,
+      567,
+      563,
+      434,
+      494,
+      784,
+      452,
+      491,
+      580,
+      650,
+      564,
+      636,
+      562,
+      775,
+      522,
+      430,
+      663,
+      760,
+      747,
+      790,
+      638,
+      502,
+      495,
+      736,
+      406,
+      566,
+      794,
+      642,
+      744,
+      417,
+      556,
+      437,
+      628,
+      604,
+      480,
+      734,
+      711,
+      737,
+      512,
+      653,
+      426,
+      582,
+      610,
+      524,
+      707,
+      718,
+      773,
+      553,
+      749,
+      486,
+      774,
+      712,
+      451,
+      507,
+      724,
+      687,
+      619,
+      404,
+      755,
+      574,
+      546,
+      673,
+      425,
+      626,
+      746,
+      613,
+      800,
+      552,
+      615,
+      666,
+      500,
+      681,
+      695,
+      611,
+      442,
+      721,
+      733,
+      738,
+      797,
+      728,
+      686,
+      761,
+      750,
+      447,
+      602,
+      679,
+      542,
+      688
+    ],
+    "test_ids": [
+      473,
+      416,
+      691,
+      716,
+      767,
+      713,
+      763,
+      408,
+      754,
+      715,
+      490,
+      776,
+      727,
+      634,
+      629,
+      427,
+      796,
+      612,
+      644,
+      701,
+      514,
+      769,
+      496,
+      795,
+      605,
+      633,
+      477,
+      479,
+      594,
+      584,
+      481,
+      579,
+      469,
+      645,
+      577,
+      431,
+      488,
+      454,
+      621,
+      403,
+      643,
+      799,
+      410,
+      720,
+      467,
+      560,
+      549,
+      504,
+      456,
+      489,
+      510,
+      647,
+      757,
+      513,
+      570,
+      538,
+      487,
+      531,
+      759,
+      453,
+      603,
+      484,
+      623,
+      483,
+      682,
+      787,
+      669,
+      540,
+      683,
+      519,
+      678,
+      768,
+      606,
+      555,
+      581,
+      601,
+      632,
+      719,
+      402,
+      677
+    ],
+    "transaction_type": "rent"
+  }
+}

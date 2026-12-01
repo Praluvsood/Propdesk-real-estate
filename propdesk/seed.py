@@ -13,7 +13,7 @@ from sqlalchemy import delete
 
 from . import create_app
 from .extensions import db
-from .models import Transaction
+from .models import Property, PropertyPhoto, Requirement, Transaction
 
 LOCALITIES = {
     "Rose Enclave": (8200, 24), "Lotus Gardens": (7600, 22),
@@ -25,6 +25,102 @@ PROPERTY_TYPES = ("Apartment", "Builder Floor", "House")
 FURNISHINGS = ("Unfurnished", "Semi-furnished", "Furnished")
 TYPE_MULT = {"sale": (1.00, 1.06, 1.15), "rent": (1.00, 1.04, 1.10)}
 FURN_MULT = {"sale": (1.00, 1.03, 1.06), "rent": (1.00, 1.10, 1.22)}
+
+
+def _noise_free_value(kind, locality, area, prop_type, furnishing, age, month_index):
+    """Return the integer rupee value before transaction noise and outliers."""
+    idx_type = PROPERTY_TYPES.index(prop_type)
+    idx_furn = FURNISHINGS.index(furnishing)
+    base_sale, base_rent = LOCALITIES[locality]
+    if kind == "sale":
+        value = base_sale * area * TYPE_MULT[kind][idx_type] * FURN_MULT[kind][idx_furn]
+        value *= max(.75, 1 - .007 * age) * 1.004**month_index
+        quantum = 1000
+    else:
+        value = base_rent * area * TYPE_MULT[kind][idx_type] * FURN_MULT[kind][idx_furn]
+        value *= max(.85, 1 - .004 * age) * 1.003**month_index
+        quantum = 500
+    return max(quantum, int(round(value / quantum) * quantum))
+
+
+def _property_and_requirement_rows():
+    py_rng = random.Random(4206)
+    rng = np.random.default_rng(4206)
+    properties, photos = [], []
+    status_sets = {
+        "sale": ["Available"] * 40 + ["Under Offer"] * 8 + ["Sold"] * 8 + ["Withdrawn"] * 4,
+        "rent": ["Let"] * 36 + ["Available"] * 14 + ["Under Offer"] * 4 + ["Withdrawn"] * 6,
+    }
+    next_code = 1
+    for kind in ("sale", "rent"):
+        statuses = status_sets[kind][:]
+        py_rng.shuffle(statuses)
+        available_rents = [i for i, status in enumerate(statuses) if kind == "rent" and status == "Available"]
+        december = set(available_rents[:4])
+        affordable_two_bed = set(available_rents[4:6])
+        for index, status in enumerate(statuses):
+            bedrooms = int(rng.choice([1, 2, 3, 4], p=[.15, .40, .35, .10]))
+            area = int(np.clip(round(350 + 330 * bedrooms + rng.normal(0, 70)), 350, 3000))
+            bathrooms = max(1, bedrooms - py_rng.choice([0, 1]))
+            age = py_rng.randint(0, 25)
+            prop_type, furnishing = py_rng.choice(PROPERTY_TYPES), py_rng.choice(FURNISHINGS)
+            locality = py_rng.choice(list(LOCALITIES))
+            month_index = py_rng.randrange(35)
+            value = _noise_free_value("sale", locality, area, prop_type, furnishing, age, month_index)
+            if kind == "sale":
+                asking_price = int(round(value * py_rng.uniform(1.00, 1.10) / 1000) * 1000)
+                asking_rent = None
+            else:
+                asking_price = None
+                asking_rent = _noise_free_value("rent", locality, area, prop_type, furnishing, age, month_index)
+                if index in affordable_two_bed:
+                    bedrooms, area = 2, 1010
+                    value = _noise_free_value(kind, locality, area, prop_type, furnishing, age, month_index)
+                    value = _noise_free_value("sale", locality, area, prop_type, furnishing, age, month_index)
+                    asking_rent = min(25_000, _noise_free_value("rent", locality, area, prop_type, furnishing, age, month_index))
+                if index in december:
+                    # Guarantee available and affordable in the demo's as-of month.
+                    available_from = date(2026, 12, 1) + timedelta(days=index % 20)
+                else:
+                    available_from = date(2026, 11, 1) + timedelta(days=index % 30)
+            listed_on = date(2024, 1, 1) + timedelta(days=py_rng.randrange(1050))
+            if kind == "sale" or index not in december:
+                available_from = listed_on + timedelta(days=py_rng.randrange(0, 60))
+            code = f"PROP-{next_code:03d}"
+            row = dict(code=code, transaction_type=kind, property_type=prop_type,
+                       bedrooms=bedrooms, bathrooms=bathrooms, area_sqft=area,
+                       locality=locality, furnishing=furnishing, age_years=age,
+                       asking_price=asking_price, asking_rent=asking_rent,
+                       market_value_estimate=value, status=status, listed_on=listed_on,
+                       available_from=available_from, description=None, description_status="none")
+            properties.append(row)
+            for photo_no in range(1, py_rng.randint(1, 3) + 1):
+                photos.append(dict(property_code=code, url=f"/placeholder/{code}/{photo_no}.svg", sort_order=photo_no))
+            next_code += 1
+
+    requirements = []
+    for i in range(1, 101):
+        kind = "sale" if i <= 60 else "rent"
+        # 35 broad requirements have a high likelihood of available matches.
+        if i <= 35:
+            requirements.append(dict(code=f"REQ-{i:03d}", transaction_type=kind,
+                property_type=None, locality=None, bedrooms_min=None, bedrooms_max=None,
+                area_min=None, area_max=None, budget_min=None, budget_max=None,
+                needed_by=None, created_on=date(2026, 1, 1) + timedelta(days=i)))
+        elif i <= 40:
+            requirements.append(dict(code=f"REQ-{i:03d}", transaction_type=kind,
+                property_type="House", locality="Canal View", bedrooms_min=4, bedrooms_max=4,
+                area_min=2500, area_max=2600, budget_min=1, budget_max=2,
+                needed_by=date(2026, 1, 1), created_on=date(2026, 1, 1) + timedelta(days=i)))
+        else:
+            prop = properties[(i * 13) % len(properties)]
+            requirements.append(dict(code=f"REQ-{i:03d}", transaction_type=kind,
+                property_type=prop["property_type"], locality=prop["locality"],
+                bedrooms_min=max(1, prop["bedrooms"] - 1), bedrooms_max=prop["bedrooms"] + 1,
+                area_min=max(1, prop["area_sqft"] - 300), area_max=prop["area_sqft"] + 300,
+                budget_min=None, budget_max=None, needed_by=None,
+                created_on=date(2026, 1, 1) + timedelta(days=i)))
+    return properties, photos, requirements
 
 
 def _transaction_rows():
@@ -82,11 +178,20 @@ def _transaction_rows():
 def seed_database():
     app = create_app()
     rows = _transaction_rows()
+    property_rows, photo_rows, requirement_rows = _property_and_requirement_rows()
     with app.app_context():
         db.drop_all()
         db.create_all()
         db.session.execute(delete(Transaction))
         db.session.add_all(Transaction(**{k: v for k, v in row.items() if not k.startswith("_")}) for row in rows)
+        properties = [Property(**row) for row in property_rows]
+        db.session.add_all(properties)
+        db.session.flush()
+        by_code = {prop.code: prop for prop in properties}
+        db.session.add_all(PropertyPhoto(property_id=by_code[row["property_code"]].id,
+                                         url=row["url"], sort_order=row["sort_order"])
+                           for row in photo_rows)
+        db.session.add_all(Requirement(**row) for row in requirement_rows)
         db.session.commit()
     output = Path(__file__).resolve().parent.parent / "data" / "synthetic"
     output.mkdir(parents=True, exist_ok=True)
@@ -97,6 +202,14 @@ def seed_database():
         writer.writeheader()
         for row in rows:
             writer.writerow({k: v for k, v in {**row, "listed_on": row["listed_on"].isoformat(), "deal_date": row["deal_date"].isoformat()}.items() if k in fields})
+    for filename, records in (("properties.csv", property_rows), ("property_photos.csv", photo_rows),
+                              ("requirements.csv", requirement_rows)):
+        with (output / filename).open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(records[0]))
+            writer.writeheader()
+            for record in records:
+                writer.writerow({key: value.isoformat() if isinstance(value, date) else value
+                                 for key, value in record.items()})
     truth = {"seed": 42, "localities": {k: {"sale_rs_sqft": v[0], "rent_rs_sqft_month": v[1]} for k, v in LOCALITIES.items()},
              "bedroom_probabilities": {"1": .15, "2": .40, "3": .35, "4": .10},
              "area_sqft": {"formula": "round(350 + 330*bedrooms + Normal(0,70))", "clip": [350, 3000]},

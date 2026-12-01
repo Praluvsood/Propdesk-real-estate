@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from sqlalchemy import event
 
 from .config import Config
 from .extensions import csrf, db
@@ -13,6 +14,17 @@ def create_app(config_object=None):
         else:
             app.config.from_object(config_object)
     db.init_app(app)
+    # Import models so Flask-SQLAlchemy knows every table before create_all().
+    from . import models  # noqa: F401
+
+    if app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:"):
+        with app.app_context():
+            @event.listens_for(db.engine, "connect")
+            def enable_sqlite_foreign_keys(connection, _record):
+                cursor = connection.cursor()
+                cursor.execute("PRAGMA foreign_keys=ON")
+                cursor.close()
+
     csrf.init_app(app)
 
     @app.get("/health")

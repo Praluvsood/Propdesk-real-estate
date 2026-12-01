@@ -1,0 +1,103 @@
+{
+  "seed": 42,
+  "localities": {
+    "Rose Enclave": {
+      "sale_rs_sqft": 8200,
+      "rent_rs_sqft_month": 24
+    },
+    "Lotus Gardens": {
+      "sale_rs_sqft": 7600,
+      "rent_rs_sqft_month": 22
+    },
+    "Royal Avenue": {
+      "sale_rs_sqft": 9400,
+      "rent_rs_sqft_month": 27
+    },
+    "Metro Heights": {
+      "sale_rs_sqft": 6800,
+      "rent_rs_sqft_month": 19
+    },
+    "Sunrise Colony": {
+      "sale_rs_sqft": 5600,
+      "rent_rs_sqft_month": 16
+    },
+    "Orchid Park": {
+      "sale_rs_sqft": 6200,
+      "rent_rs_sqft_month": 17
+    },
+    "Silver Oaks": {
+      "sale_rs_sqft": 5000,
+      "rent_rs_sqft_month": 14
+    },
+    "Canal View": {
+      "sale_rs_sqft": 4600,
+      "rent_rs_sqft_month": 13
+    }
+  },
+  "bedroom_probabilities": {
+    "1": 0.15,
+    "2": 0.4,
+    "3": 0.35,
+    "4": 0.1
+  },
+  "area_sqft": {
+    "formula": "round(350 + 330*bedrooms + Normal(0,70))",
+    "clip": [
+      350,
+      3000
+    ]
+  },
+  "sale_multipliers": {
+    "type": {
+      "Apartment": 1.0,
+      "Builder Floor": 1.06,
+      "House": 1.15
+    },
+    "furnishing": {
+      "Unfurnished": 1.0,
+      "Semi-furnished": 1.03,
+      "Furnished": 1.06
+    },
+    "age": "max(0.75, 1 - 0.007*age)",
+    "monthly_growth": 1.004,
+    "noise": "lognormal(0, 0.07)"
+  },
+  "rent_multipliers": {
+    "type": {
+      "Apartment": 1.0,
+      "Builder Floor": 1.04,
+      "House": 1.1
+    },
+    "furnishing": {
+      "Unfurnished": 1.0,
+      "Semi-furnished": 1.1,
+      "Furnished": 1.22
+    },
+    "age": "max(0.85, 1 - 0.004*age)",
+    "monthly_growth": 1.003,
+    "noise": "lognormal(0, 0.09)"
+  },
+  "outliers": {
+    "share": 0.02,
+    "multipliers": [
+      1.35,
+      0.7
+    ]
+  },
+  "missing_age_share": 0.03,
+  "counts": {
+    "sale": 400,
+    "rent": 400,
+    "Canal View sale": 10,
+    "Canal View rent": 10
+  },
+  "deal_date_range": [
+    "2024-01-01",
+    "2026-11-30"
+  ],
+  "days_on_market": "clip(round(gamma(shape=3, scale=14)),7,150); multiply Canal View days by 1.5",
+  "rounding_rupees": {
+    "sale": 1000,
+    "rent": 500
+  }
+}

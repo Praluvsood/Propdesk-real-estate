@@ -1,0 +1,801 @@
+code,transaction_type,property_type,locality,bedrooms,bathrooms,area_sqft,furnishing,age_years,final_amount,listed_on,deal_date
+TXN-001,sale,Apartment,Lotus Gardens,3,3,1267,Furnished,7,10395000,2024-03-04,2024-05-06
+TXN-002,sale,Builder Floor,Royal Avenue,4,4,1679,Furnished,13,17773000,2026-06-03,2026-07-10
+TXN-003,sale,Builder Floor,Sunrise Colony,2,2,1064,Furnished,7,6873000,2025-05-15,2025-07-23
+TXN-004,sale,House,Rose Enclave,2,1,1036,Unfurnished,2,9601000,2025-03-26,2025-05-26
+TXN-005,sale,Apartment,Rose Enclave,3,3,1292,Furnished,13,11759000,2025-02-15,2025-03-21
+TXN-006,sale,Apartment,Metro Heights,2,2,1047,Unfurnished,8,6978000,2024-02-18,2024-04-06
+TXN-007,sale,House,Metro Heights,3,2,1312,Furnished,19,9775000,2025-06-23,2025-07-15
+TXN-008,sale,House,Orchid Park,2,2,1002,Semi-furnished,14,6915000,2026-01-19,2026-02-09
+TXN-009,sale,Apartment,Orchid Park,2,1,1048,Furnished,14,5977000,2024-02-15,2024-03-29
+TXN-010,sale,Builder Floor,Orchid Park,2,1,1071,Furnished,23,6778000,2025-03-07,2025-05-01
+TXN-011,sale,House,Sunrise Colony,3,3,1384,Furnished,7,8146000,2024-01-26,2024-02-25
+TXN-012,sale,Apartment,Orchid Park,3,2,1321,Unfurnished,18,8959000,2026-06-26,2026-07-17
+TXN-013,sale,Apartment,Sunrise Colony,3,2,1317,Furnished,8,8314000,2026-02-28,2026-04-21
+TXN-014,sale,Builder Floor,Royal Avenue,2,1,986,Semi-furnished,2,10716000,2026-01-09,2026-03-11
+TXN-015,sale,Apartment,Lotus Gardens,3,2,1261,Unfurnished,21,8336000,2025-08-25,2025-10-14
+TXN-016,sale,House,Lotus Gardens,3,2,1310,Semi-furnished,9,11263000,2024-01-21,2024-03-15
+TXN-017,sale,Builder Floor,Metro Heights,3,3,1294,Semi-furnished,10,8957000,2024-07-27,2024-08-25
+TXN-018,sale,Apartment,Royal Avenue,2,1,977,Furnished,16,9910000,2026-09-27,2026-11-15
+TXN-019,sale,Apartment,Metro Heights,2,1,1003,Furnished,1,7640000,2025-11-14,2025-12-20
+TXN-020,sale,Builder Floor,Orchid Park,1,1,587,Unfurnished,20,3259000,2024-12-24,2025-02-09
+TXN-021,sale,Builder Floor,Metro Heights,2,2,1101,Furnished,9,8701000,2026-06-08,2026-08-04
+TXN-022,sale,House,Lotus Gardens,2,2,943,Unfurnished,20,7204000,2024-09-11,2024-11-10
+TXN-023,sale,Builder Floor,Sunrise Colony,2,2,1027,Unfurnished,17,5448000,2025-03-14,2025-03-27
+TXN-024,sale,Apartment,Royal Avenue,3,3,1356,Furnished,14,12652000,2024-07-21,2024-10-16
+TXN-025,sale,House,Rose Enclave,1,1,693,Semi-furnished,16,6734000,2026-01-08,2026-03-27
+TXN-026,sale,Apartment,Royal Avenue,1,1,782,Semi-furnished,15,6463000,2024-09-18,2024-10-13
+TXN-027,sale,House,Royal Avenue,3,3,1244,Furnished,19,13340000,2024-08-27,2024-09-28
+TXN-028,sale,Builder Floor,Silver Oaks,2,2,1032,Semi-furnished,8,6408000,2026-05-28,2026-09-09
+TXN-029,sale,House,Metro Heights,4,4,1601,Semi-furnished,9,11779000,2026-07-15,2026-08-28
+TXN-030,sale,House,Rose Enclave,2,2,967,Semi-furnished,14,9159000,2025-09-05,2025-11-11
+TXN-031,sale,Builder Floor,Lotus Gardens,1,1,608,Unfurnished,14,4172000,2025-03-23,2025-04-19
+TXN-032,sale,Builder Floor,Canal View,3,2,1464,Unfurnished,7,7420000,2025-06-18,2025-09-24
+TXN-033,sale,Builder Floor,Royal Avenue,2,1,942,Semi-furnished,22,8058000,2024-06-28,2024-10-16
+TXN-034,sale,House,Metro Heights,3,3,1277,Furnished,4,11943000,2025-09-11,2025-10-28
+TXN-035,sale,Apartment,Rose Enclave,2,2,964,Furnished,14,8755000,2026-05-04,2026-06-01
+TXN-036,sale,House,Royal Avenue,4,4,1682,Unfurnished,13,18757000,2024-04-05,2024-05-16
+TXN-037,sale,House,Rose Enclave,2,1,1101,Furnished,10,11484000,2026-01-23,2026-02-21
+TXN-038,sale,House,Orchid Park,1,1,788,Furnished,10,6174000,2026-01-15,2026-01-31
+TXN-039,sale,House,Lotus Gardens,1,1,801,Semi-furnished,20,7014000,2026-10-04,2026-11-02
+TXN-040,sale,House,Silver Oaks,3,3,1438,Furnished,7,5889000,2025-05-15,2025-07-08
+TXN-041,sale,Apartment,Silver Oaks,2,2,999,Furnished,13,5047000,2024-04-26,2024-07-15
+TXN-042,sale,Builder Floor,Lotus Gardens,3,3,1196,Unfurnished,22,8189000,2024-02-19,2024-03-11
+TXN-043,sale,Builder Floor,Metro Heights,2,2,987,Semi-furnished,9,5708000,2026-03-22,2026-04-05
+TXN-044,sale,Builder Floor,Royal Avenue,1,1,714,Furnished,16,6764000,2024-11-06,2024-12-06
+TXN-045,sale,House,Rose Enclave,3,3,1434,Semi-furnished,2,14424000,2025-03-23,2025-04-16
+TXN-046,sale,Builder Floor,Lotus Gardens,3,3,1352,Furnished,7,10848000,2025-04-06,2025-05-15
+TXN-047,sale,Apartment,Orchid Park,4,3,1801,Semi-furnished,21,9930000,2025-06-21,2025-07-22
+TXN-048,sale,Builder Floor,Silver Oaks,3,3,1362,Semi-furnished,2,8605000,2025-07-29,2025-08-21
+TXN-049,sale,Builder Floor,Royal Avenue,2,1,999,Semi-furnished,22,8687000,2025-07-12,2025-08-07
+TXN-050,sale,Apartment,Silver Oaks,2,1,1003,Unfurnished,15,4368000,2026-01-06,2026-01-19
+TXN-051,sale,Builder Floor,Rose Enclave,2,1,933,Furnished,18,9181000,2025-02-01,2025-07-01
+TXN-052,sale,Apartment,Silver Oaks,3,2,1364,Furnished,8,7795000,2024-04-11,2024-04-30
+TXN-053,sale,Apartment,Lotus Gardens,4,3,1700,Furnished,9,13646000,2025-10-05,2025-11-08
+TXN-054,sale,Builder Floor,Lotus Gardens,1,1,661,Furnished,19,5135000,2024-08-26,2024-09-21
+TXN-055,sale,House,Rose Enclave,3,3,1351,Unfurnished,20,12114000,2025-07-18,2025-08-26
+TXN-056,sale,House,Royal Avenue,3,2,1362,Semi-furnished,,15442000,2024-05-17,2024-09-03
+TXN-057,sale,House,Sunrise Colony,2,1,957,Semi-furnished,10,5707000,2024-09-26,2024-12-07
+TXN-058,sale,House,Lotus Gardens,4,4,1548,Semi-furnished,25,13995000,2026-08-29,2026-10-17
+TXN-059,sale,Builder Floor,Silver Oaks,3,2,1358,Semi-furnished,5,7715000,2025-06-23,2025-07-24
+TXN-060,sale,Apartment,Sunrise Colony,2,1,1021,Semi-furnished,25,5472000,2024-04-28,2024-05-05
+TXN-061,sale,House,Canal View,3,3,1361,Furnished,21,7008000,2026-02-13,2026-02-28
+TXN-062,sale,Builder Floor,Metro Heights,2,1,903,Unfurnished,2,7267000,2025-04-18,2025-05-18
+TXN-063,sale,Builder Floor,Royal Avenue,3,3,1317,Furnished,14,14649000,2025-03-28,2025-05-19
+TXN-064,sale,Builder Floor,Sunrise Colony,2,1,1041,Unfurnished,20,6349000,2025-01-27,2025-03-16
+TXN-065,sale,House,Orchid Park,2,2,1015,Semi-furnished,19,6509000,2025-01-15,2025-03-21
+TXN-066,sale,Builder Floor,Silver Oaks,3,3,1327,Furnished,20,7508000,2025-06-25,2025-08-21
+TXN-067,sale,Apartment,Rose Enclave,1,1,570,Unfurnished,3,4591000,2024-02-23,2024-03-10
+TXN-068,sale,Apartment,Royal Avenue,3,2,1385,Unfurnished,3,13901000,2026-10-17,2026-11-05
+TXN-069,sale,Builder Floor,Rose Enclave,3,2,1293,Furnished,14,12579000,2026-09-05,2026-11-14
+TXN-070,sale,House,Lotus Gardens,2,2,1031,Unfurnished,13,9317000,2026-07-03,2026-08-20
+TXN-071,sale,Apartment,Metro Heights,3,2,1299,Furnished,8,10098000,2025-11-25,2025-12-07
+TXN-072,sale,Apartment,Rose Enclave,3,2,1399,Semi-furnished,14,10489000,2024-05-24,2024-07-22
+TXN-073,sale,House,Silver Oaks,3,2,1356,Semi-furnished,17,7297000,2024-03-23,2024-04-13
+TXN-074,sale,Apartment,Royal Avenue,2,1,1037,Semi-furnished,6,10524000,2024-06-04,2024-06-22
+TXN-075,sale,House,Lotus Gardens,3,3,1288,Furnished,20,9727000,2023-12-22,2024-02-02
+TXN-076,sale,Apartment,Metro Heights,2,1,1103,Furnished,7,8456000,2024-12-05,2025-02-03
+TXN-077,sale,Apartment,Silver Oaks,3,3,1326,Unfurnished,18,5477000,2025-07-30,2025-10-25
+TXN-078,sale,House,Royal Avenue,1,1,772,Unfurnished,25,6587000,2025-06-13,2025-06-28
+TXN-079,sale,House,Royal Avenue,2,2,1041,Semi-furnished,4,12212000,2024-10-21,2024-12-04
+TXN-080,sale,Apartment,Rose Enclave,4,4,1674,Semi-furnished,4,14117000,2025-03-01,2025-04-19
+TXN-081,sale,Apartment,Orchid Park,4,3,1624,Semi-furnished,0,10598000,2024-02-07,2024-04-05
+TXN-082,sale,Apartment,Metro Heights,1,1,631,Furnished,16,4053000,2024-04-04,2024-05-16
+TXN-083,sale,Builder Floor,Sunrise Colony,4,3,1706,Furnished,24,8979000,2024-06-10,2024-07-15
+TXN-084,sale,Apartment,Lotus Gardens,3,3,1249,Furnished,19,8971000,2026-10-03,2026-10-10
+TXN-085,sale,Apartment,Royal Avenue,3,2,1320,Unfurnished,20,12196000,2026-05-21,2026-07-28
+TXN-086,sale,House,Orchid Park,1,1,626,Unfurnished,13,5048000,2026-07-15,2026-08-23
+TXN-087,sale,Apartment,Silver Oaks,2,1,906,Semi-furnished,2,4481000,2024-09-03,2024-10-03
+TXN-088,sale,House,Sunrise Colony,4,4,1573,Furnished,8,11285000,2025-08-26,2025-09-13
+TXN-089,sale,House,Rose Enclave,3,2,1212,Furnished,14,12988000,2026-03-10,2026-04-04
+TXN-090,sale,House,Silver Oaks,4,4,1624,Furnished,20,9239000,2025-01-12,2025-02-14
+TXN-091,sale,Builder Floor,Lotus Gardens,1,1,772,Semi-furnished,7,6677000,2026-05-31,2026-06-13
+TXN-092,sale,Apartment,Royal Avenue,3,2,1418,Semi-furnished,23,13179000,2026-03-08,2026-04-11
+TXN-093,sale,Apartment,Royal Avenue,2,1,1155,Furnished,,12032000,2026-05-23,2026-07-03
+TXN-094,sale,Apartment,Orchid Park,2,2,1033,Semi-furnished,2,6650000,2024-06-09,2024-07-24
+TXN-095,sale,Apartment,Rose Enclave,2,1,865,Furnished,25,5805000,2024-03-22,2024-04-19
+TXN-096,sale,Apartment,Royal Avenue,2,1,1087,Semi-furnished,21,9163000,2025-10-13,2025-11-28
+TXN-097,sale,Apartment,Lotus Gardens,3,2,1353,Semi-furnished,23,10011000,2025-07-13,2025-08-12
+TXN-098,sale,House,Orchid Park,2,2,1010,Unfurnished,18,7825000,2024-09-09,2024-10-22
+TXN-099,sale,Apartment,Silver Oaks,3,2,1381,Semi-furnished,7,7385000,2025-10-31,2025-12-04
+TXN-100,sale,Apartment,Metro Heights,2,1,950,Semi-furnished,18,6117000,2023-12-14,2024-02-20
+TXN-101,sale,Apartment,Metro Heights,2,1,1042,Semi-furnished,0,7705000,2025-06-28,2025-08-30
+TXN-102,sale,Apartment,Metro Heights,1,1,541,Unfurnished,11,3170000,2024-08-02,2024-10-19
+TXN-103,sale,Apartment,Orchid Park,3,2,1235,Furnished,2,6529000,2024-01-08,2024-02-03
+TXN-104,sale,Builder Floor,Orchid Park,3,3,1301,Semi-furnished,12,9063000,2025-09-24,2025-10-06
+TXN-105,sale,House,Silver Oaks,3,2,1334,Semi-furnished,9,7982000,2024-05-14,2024-06-29
+TXN-106,sale,Apartment,Rose Enclave,2,2,1073,Furnished,4,10283000,2024-04-03,2024-04-22
+TXN-107,sale,Builder Floor,Rose Enclave,4,4,1657,Furnished,8,17710000,2026-03-19,2026-04-16
+TXN-108,sale,Builder Floor,Royal Avenue,3,2,1358,Unfurnished,13,15594000,2026-08-05,2026-09-04
+TXN-109,sale,Apartment,Royal Avenue,4,3,1702,Semi-furnished,13,15193000,2026-06-24,2026-08-17
+TXN-110,sale,Apartment,Orchid Park,3,2,1172,Semi-furnished,1,7119000,2024-03-21,2024-04-01
+TXN-111,sale,Apartment,Lotus Gardens,3,3,1327,Unfurnished,9,9896000,2025-04-06,2025-05-10
+TXN-112,sale,Apartment,Rose Enclave,2,1,1059,Semi-furnished,3,10216000,2026-02-18,2026-04-06
+TXN-113,sale,House,Royal Avenue,3,3,1482,Furnished,12,16349000,2025-02-14,2025-03-17
+TXN-114,sale,Builder Floor,Orchid Park,3,2,1253,Furnished,2,8152000,2024-02-07,2024-03-14
+TXN-115,sale,Apartment,Sunrise Colony,3,3,1286,Semi-furnished,14,7937000,2026-02-21,2026-04-19
+TXN-116,sale,House,Silver Oaks,4,3,1708,Semi-furnished,,9317000,2025-06-21,2025-07-04
+TXN-117,sale,Builder Floor,Rose Enclave,2,1,947,Unfurnished,0,9365000,2026-06-14,2026-06-27
+TXN-118,sale,Builder Floor,Lotus Gardens,2,1,992,Unfurnished,2,8581000,2025-03-14,2025-04-14
+TXN-119,sale,Apartment,Lotus Gardens,1,1,820,Semi-furnished,16,5663000,2025-08-03,2025-08-24
+TXN-120,sale,Builder Floor,Silver Oaks,4,3,1584,Unfurnished,7,8255000,2024-02-11,2024-05-17
+TXN-121,sale,House,Sunrise Colony,2,2,894,Unfurnished,16,5103000,2025-10-15,2025-11-12
+TXN-122,sale,Apartment,Orchid Park,4,4,1687,Unfurnished,7,9364000,2025-03-18,2025-05-07
+TXN-123,sale,Apartment,Sunrise Colony,1,1,636,Furnished,19,3181000,2024-03-16,2024-05-06
+TXN-124,sale,House,Silver Oaks,1,1,562,Furnished,14,3588000,2026-05-04,2026-05-22
+TXN-125,sale,Builder Floor,Orchid Park,3,2,1371,Unfurnished,20,8189000,2026-04-18,2026-05-03
+TXN-126,sale,House,Canal View,1,1,637,Semi-furnished,14,3709000,2025-05-08,2025-06-19
+TXN-127,sale,House,Sunrise Colony,2,2,967,Unfurnished,11,6409000,2025-07-20,2025-08-15
+TXN-128,sale,Apartment,Rose Enclave,3,2,1267,Semi-furnished,1,9643000,2025-04-06,2025-07-03
+TXN-129,sale,House,Silver Oaks,2,2,874,Furnished,19,4974000,2025-12-15,2026-01-15
+TXN-130,sale,House,Rose Enclave,2,2,1051,Furnished,14,10313000,2024-12-29,2025-01-11
+TXN-131,sale,Apartment,Metro Heights,4,3,1682,Unfurnished,16,11093000,2026-03-31,2026-05-04
+TXN-132,sale,Apartment,Royal Avenue,4,3,1581,Furnished,22,12337000,2024-10-22,2024-12-02
+TXN-133,sale,Builder Floor,Lotus Gardens,2,2,998,Semi-furnished,22,8982000,2026-09-30,2026-10-17
+TXN-134,sale,Builder Floor,Lotus Gardens,1,1,619,Semi-furnished,11,5283000,2025-11-03,2026-01-14
+TXN-135,sale,House,Lotus Gardens,4,3,1669,Unfurnished,21,12703000,2025-09-03,2025-10-03
+TXN-136,sale,House,Lotus Gardens,2,1,897,Furnished,3,9261000,2025-12-14,2026-01-10
+TXN-137,sale,House,Silver Oaks,3,2,1359,Furnished,23,6853000,2024-09-26,2024-10-11
+TXN-138,sale,House,Metro Heights,2,2,1177,Unfurnished,18,9045000,2025-09-24,2025-11-10
+TXN-139,sale,House,Silver Oaks,2,1,1054,Furnished,,6953000,2024-05-14,2024-06-10
+TXN-140,sale,Builder Floor,Orchid Park,4,3,1640,Unfurnished,20,10226000,2026-08-06,2026-10-03
+TXN-141,sale,Builder Floor,Royal Avenue,3,2,1310,Unfurnished,16,12988000,2025-11-08,2025-12-10
+TXN-142,sale,Builder Floor,Metro Heights,4,4,1612,Semi-furnished,6,11387000,2025-01-01,2025-01-08
+TXN-143,sale,Apartment,Rose Enclave,2,2,996,Semi-furnished,4,9053000,2024-06-15,2024-07-17
+TXN-144,sale,Builder Floor,Rose Enclave,2,2,1083,Furnished,21,8207000,2024-08-31,2024-09-20
+TXN-145,sale,Apartment,Rose Enclave,2,1,1055,Unfurnished,4,8743000,2024-09-29,2024-11-24
+TXN-146,sale,Builder Floor,Metro Heights,1,1,665,Semi-furnished,,4780000,2025-04-03,2025-04-15
+TXN-147,sale,House,Silver Oaks,3,2,1268,Semi-furnished,24,6563000,2025-01-07,2025-03-18
+TXN-148,sale,Builder Floor,Silver Oaks,2,2,945,Unfurnished,9,5698000,2025-11-08,2025-12-22
+TXN-149,sale,Builder Floor,Royal Avenue,1,1,602,Semi-furnished,14,6534000,2026-08-09,2026-09-17
+TXN-150,sale,Apartment,Sunrise Colony,1,1,699,Furnished,5,4180000,2024-08-01,2024-09-28
+TXN-151,sale,House,Lotus Gardens,1,1,523,Semi-furnished,1,5497000,2025-10-07,2025-12-18
+TXN-152,sale,House,Silver Oaks,3,3,1347,Unfurnished,22,7515000,2025-03-30,2025-07-03
+TXN-153,sale,Builder Floor,Lotus Gardens,3,3,1277,Furnished,8,10679000,2024-09-26,2024-10-27
+TXN-154,sale,Apartment,Metro Heights,3,2,1465,Semi-furnished,2,11960000,2025-11-10,2025-11-30
+TXN-155,sale,Apartment,Metro Heights,3,3,1371,Semi-furnished,13,10825000,2026-07-20,2026-09-12
+TXN-156,sale,Apartment,Orchid Park,1,1,704,Semi-furnished,12,3844000,2025-01-21,2025-03-01
+TXN-157,sale,House,Royal Avenue,3,2,1458,Furnished,3,20074000,2025-08-09,2025-10-26
+TXN-158,sale,Apartment,Metro Heights,3,3,1341,Semi-furnished,4,10438000,2026-07-06,2026-07-23
+TXN-159,sale,House,Sunrise Colony,2,2,919,Semi-furnished,24,5651000,2026-04-14,2026-05-20
+TXN-160,sale,Apartment,Rose Enclave,3,3,1341,Semi-furnished,2,11969000,2025-01-20,2025-02-27
+TXN-161,sale,House,Royal Avenue,3,3,1329,Furnished,17,14527000,2026-09-29,2026-10-14
+TXN-162,sale,Builder Floor,Sunrise Colony,3,3,1215,Unfurnished,24,6418000,2025-05-31,2025-08-04
+TXN-163,sale,Builder Floor,Sunrise Colony,3,3,1343,Furnished,7,8504000,2026-05-16,2026-06-03
+TXN-164,sale,House,Lotus Gardens,3,3,1430,Furnished,15,12857000,2024-01-18,2024-02-21
+TXN-165,sale,Apartment,Metro Heights,2,2,1025,Semi-furnished,22,6670000,2026-03-06,2026-04-01
+TXN-166,sale,House,Lotus Gardens,2,1,966,Semi-furnished,7,8832000,2024-11-23,2024-12-22
+TXN-167,sale,Builder Floor,Lotus Gardens,1,1,600,Unfurnished,16,4734000,2026-07-29,2026-10-18
+TXN-168,sale,Builder Floor,Orchid Park,4,4,1589,Unfurnished,12,9078000,2026-01-03,2026-01-12
+TXN-169,sale,Apartment,Orchid Park,2,1,1002,Semi-furnished,23,5939000,2024-02-16,2024-05-12
+TXN-170,sale,House,Royal Avenue,4,4,1617,Furnished,23,14956000,2024-06-25,2024-07-25
+TXN-171,sale,Apartment,Silver Oaks,3,2,1316,Semi-furnished,,8622000,2026-10-04,2026-11-11
+TXN-172,sale,House,Rose Enclave,3,3,1349,Semi-furnished,24,12607000,2026-02-21,2026-07-21
+TXN-173,sale,Apartment,Lotus Gardens,2,2,1078,Unfurnished,25,7399000,2026-05-06,2026-06-02
+TXN-174,sale,Apartment,Silver Oaks,2,1,1030,Unfurnished,6,4978000,2024-01-25,2024-03-11
+TXN-175,sale,Builder Floor,Silver Oaks,2,1,1057,Furnished,16,5549000,2026-06-26,2026-07-09
+TXN-176,sale,House,Orchid Park,3,3,1291,Unfurnished,24,8722000,2025-06-28,2025-07-12
+TXN-177,sale,Builder Floor,Silver Oaks,2,2,1007,Semi-furnished,20,4957000,2024-08-07,2024-08-26
+TXN-178,sale,Builder Floor,Rose Enclave,3,2,1208,Furnished,13,9864000,2026-04-22,2026-05-29
+TXN-179,sale,Apartment,Lotus Gardens,3,2,1338,Semi-furnished,10,11199000,2026-06-10,2026-08-12
+TXN-180,sale,Apartment,Lotus Gardens,4,3,1593,Furnished,25,12033000,2026-01-19,2026-04-03
+TXN-181,sale,Apartment,Lotus Gardens,1,1,561,Furnished,19,3972000,2025-06-15,2025-07-11
+TXN-182,sale,Builder Floor,Silver Oaks,2,2,988,Furnished,2,6329000,2025-06-16,2025-07-10
+TXN-183,sale,House,Silver Oaks,2,1,903,Semi-furnished,19,4959000,2024-10-14,2024-11-23
+TXN-184,sale,Builder Floor,Lotus Gardens,2,1,966,Unfurnished,11,9059000,2025-10-19,2025-11-20
+TXN-185,sale,House,Metro Heights,2,1,935,Unfurnished,,6654000,2024-04-05,2024-05-22
+TXN-186,sale,House,Rose Enclave,2,1,1079,Furnished,11,11235000,2024-08-12,2024-11-01
+TXN-187,sale,House,Sunrise Colony,2,2,878,Semi-furnished,19,4978000,2024-02-13,2024-03-05
+TXN-188,sale,House,Silver Oaks,3,3,1328,Semi-furnished,7,9354000,2025-11-09,2025-12-13
+TXN-189,sale,Apartment,Silver Oaks,2,2,1015,Furnished,19,5218000,2026-04-12,2026-05-31
+TXN-190,sale,Builder Floor,Silver Oaks,4,3,1692,Unfurnished,11,8906000,2024-08-31,2024-09-17
+TXN-191,sale,Builder Floor,Silver Oaks,1,1,741,Furnished,12,4142000,2025-04-08,2025-06-08
+TXN-192,sale,House,Orchid Park,2,2,1030,Unfurnished,0,8107000,2026-07-02,2026-08-17
+TXN-193,sale,Apartment,Silver Oaks,3,2,1085,Semi-furnished,17,4651000,2025-04-04,2025-05-23
+TXN-194,sale,House,Canal View,2,1,960,Semi-furnished,6,6242000,2026-06-28,2026-08-07
+TXN-195,sale,Apartment,Orchid Park,3,3,1369,Semi-furnished,4,9943000,2024-11-19,2024-12-29
+TXN-196,sale,House,Sunrise Colony,3,2,1338,Semi-furnished,2,8684000,2025-10-22,2025-11-23
+TXN-197,sale,House,Lotus Gardens,2,2,1012,Semi-furnished,17,8489000,2025-07-24,2025-08-28
+TXN-198,sale,House,Orchid Park,4,4,1600,Furnished,22,9938000,2024-10-18,2024-12-26
+TXN-199,sale,Apartment,Silver Oaks,3,2,1371,Unfurnished,16,6596000,2025-01-14,2025-01-26
+TXN-200,sale,Builder Floor,Orchid Park,3,3,1366,Unfurnished,7,9782000,2025-12-04,2025-12-18
+TXN-201,sale,House,Orchid Park,3,2,1382,Unfurnished,14,8877000,2024-05-07,2024-06-03
+TXN-202,sale,House,Lotus Gardens,4,3,1796,Furnished,12,18837000,2026-06-12,2026-07-17
+TXN-203,sale,Builder Floor,Royal Avenue,3,2,1348,Furnished,24,12147000,2024-03-06,2024-05-05
+TXN-204,sale,Apartment,Rose Enclave,2,1,981,Semi-furnished,20,8363000,2026-05-16,2026-06-22
+TXN-205,sale,House,Royal Avenue,3,2,1314,Furnished,4,16123000,2024-11-08,2024-12-25
+TXN-206,sale,House,Rose Enclave,2,2,975,Unfurnished,13,7654000,2024-07-30,2024-08-17
+TXN-207,sale,Apartment,Rose Enclave,1,1,661,Unfurnished,9,5373000,2025-08-08,2025-09-30
+TXN-208,sale,House,Rose Enclave,4,4,1699,Semi-furnished,11,16223000,2024-06-02,2024-06-09
+TXN-209,sale,House,Silver Oaks,3,3,1413,Semi-furnished,20,8075000,2024-08-10,2024-09-21
+TXN-210,sale,House,Lotus Gardens,1,1,643,Unfurnished,19,5536000,2026-07-18,2026-09-21
+TXN-211,sale,House,Rose Enclave,4,4,1717,Unfurnished,18,13775000,2024-09-19,2024-11-22
+TXN-212,sale,Apartment,Rose Enclave,3,2,1287,Unfurnished,18,8860000,2024-05-07,2024-06-02
+TXN-213,sale,Apartment,Sunrise Colony,3,2,1371,Furnished,20,7118000,2026-02-15,2026-03-20
+TXN-214,sale,House,Lotus Gardens,2,2,914,Furnished,15,9027000,2025-06-10,2025-07-21
+TXN-215,sale,Apartment,Lotus Gardens,2,1,1041,Furnished,15,8205000,2025-11-21,2026-02-10
+TXN-216,sale,House,Lotus Gardens,3,2,1295,Unfurnished,2,11565000,2024-10-28,2024-11-15
+TXN-217,sale,Builder Floor,Rose Enclave,3,2,1335,Unfurnished,15,11139000,2025-10-03,2025-10-20
+TXN-218,sale,House,Royal Avenue,4,4,1606,Semi-furnished,10,18447000,2025-08-29,2025-11-13
+TXN-219,sale,Builder Floor,Canal View,4,4,1770,Furnished,24,7930000,2024-05-21,2024-07-11
+TXN-220,sale,Apartment,Sunrise Colony,2,2,1018,Semi-furnished,14,5756000,2026-04-24,2026-05-08
+TXN-221,sale,Apartment,Rose Enclave,2,2,991,Semi-furnished,3,8650000,2025-12-21,2026-01-28
+TXN-222,sale,Apartment,Silver Oaks,3,2,1294,Semi-furnished,7,7480000,2025-06-13,2025-09-07
+TXN-223,sale,House,Canal View,4,4,1757,Semi-furnished,15,10495000,2026-06-10,2026-08-29
+TXN-224,sale,Apartment,Rose Enclave,3,2,1263,Unfurnished,15,10757000,2026-02-03,2026-02-17
+TXN-225,sale,Apartment,Silver Oaks,2,1,1069,Furnished,7,6528000,2025-10-02,2025-11-02
+TXN-226,sale,Builder Floor,Silver Oaks,3,3,1347,Furnished,9,8037000,2026-05-01,2026-07-10
+TXN-227,sale,Builder Floor,Lotus Gardens,2,2,941,Unfurnished,3,8164000,2025-04-17,2025-05-24
+TXN-228,sale,Builder Floor,Rose Enclave,3,2,1327,Semi-furnished,24,9777000,2023-12-10,2024-03-13
+TXN-229,sale,House,Royal Avenue,1,1,533,Unfurnished,18,5185000,2025-11-16,2025-12-18
+TXN-230,sale,Builder Floor,Lotus Gardens,1,1,668,Furnished,2,6883000,2026-04-16,2026-05-25
+TXN-231,sale,House,Sunrise Colony,2,1,1010,Furnished,19,6933000,2024-07-29,2024-08-05
+TXN-232,sale,Builder Floor,Royal Avenue,2,2,1011,Semi-furnished,12,10934000,2025-11-06,2025-12-25
+TXN-233,sale,House,Silver Oaks,2,2,1082,Furnished,6,7071000,2025-12-15,2026-02-17
+TXN-234,sale,Apartment,Sunrise Colony,3,3,1389,Unfurnished,1,8465000,2025-09-19,2025-10-26
+TXN-235,sale,Builder Floor,Canal View,3,2,1241,Unfurnished,16,5619000,2026-07-22,2026-09-05
+TXN-236,sale,Builder Floor,Royal Avenue,3,2,1271,Unfurnished,19,11423000,2025-10-17,2026-02-20
+TXN-237,sale,Builder Floor,Lotus Gardens,1,1,655,Furnished,18,5125000,2026-09-10,2026-09-18
+TXN-238,sale,House,Lotus Gardens,2,1,1004,Semi-furnished,22,7706000,2026-07-05,2026-07-27
+TXN-239,sale,Builder Floor,Sunrise Colony,2,2,1039,Furnished,11,5657000,2024-06-15,2024-08-14
+TXN-240,sale,House,Orchid Park,1,1,679,Furnished,25,3860000,2024-01-20,2024-02-20
+TXN-241,sale,House,Lotus Gardens,2,1,1000,Furnished,8,10295000,2025-01-18,2025-03-24
+TXN-242,sale,Builder Floor,Silver Oaks,1,1,815,Unfurnished,18,4940000,2026-10-05,2026-10-21
+TXN-243,sale,House,Sunrise Colony,2,1,936,Unfurnished,4,5384000,2024-02-21,2024-03-19
+TXN-244,sale,Apartment,Sunrise Colony,1,1,634,Semi-furnished,6,3620000,2025-08-22,2025-09-14
+TXN-245,sale,House,Silver Oaks,2,2,1031,Unfurnished,13,6361000,2026-02-18,2026-03-17
+TXN-246,sale,House,Sunrise Colony,4,3,1484,Unfurnished,23,7517000,2024-09-08,2024-09-17
+TXN-247,sale,Builder Floor,Sunrise Colony,1,1,773,Furnished,17,4815000,2026-05-03,2026-07-17
+TXN-248,sale,Apartment,Royal Avenue,4,3,1607,Semi-furnished,10,17192000,2026-09-15,2026-11-11
+TXN-249,sale,House,Rose Enclave,3,2,1380,Furnished,21,12069000,2025-05-03,2025-05-20
+TXN-250,sale,Apartment,Orchid Park,2,1,850,Semi-furnished,6,5644000,2025-06-24,2025-08-08
+TXN-251,sale,Builder Floor,Royal Avenue,1,1,720,Furnished,24,6959000,2024-11-30,2025-02-23
+TXN-252,sale,Builder Floor,Metro Heights,3,2,1458,Semi-furnished,10,10381000,2025-04-04,2025-06-10
+TXN-253,sale,House,Lotus Gardens,4,4,1543,Furnished,18,13586000,2026-01-17,2026-01-29
+TXN-254,sale,Apartment,Silver Oaks,3,2,1284,Semi-furnished,11,6284000,2024-02-16,2024-03-10
+TXN-255,sale,Builder Floor,Orchid Park,2,2,1007,Furnished,11,7796000,2025-04-27,2025-05-24
+TXN-256,sale,Apartment,Metro Heights,2,1,1066,Furnished,6,7635000,2025-05-25,2025-06-30
+TXN-257,sale,Apartment,Royal Avenue,3,2,1386,Furnished,4,14915000,2025-02-14,2025-04-08
+TXN-258,sale,House,Silver Oaks,4,4,1644,Unfurnished,21,8752000,2025-02-05,2025-03-02
+TXN-259,sale,Builder Floor,Metro Heights,1,1,793,Furnished,13,6368000,2026-06-01,2026-07-04
+TXN-260,sale,House,Silver Oaks,3,3,1199,Unfurnished,0,8086000,2026-02-10,2026-03-21
+TXN-261,sale,House,Lotus Gardens,2,1,1008,Unfurnished,15,9748000,2025-05-12,2025-07-11
+TXN-262,sale,Apartment,Lotus Gardens,2,1,982,Unfurnished,20,5847000,2025-02-02,2025-03-18
+TXN-263,sale,Builder Floor,Sunrise Colony,4,4,1624,Unfurnished,5,8647000,2024-03-08,2024-03-27
+TXN-264,sale,Builder Floor,Silver Oaks,2,1,832,Unfurnished,25,4081000,2025-06-02,2025-07-29
+TXN-265,sale,Builder Floor,Sunrise Colony,4,4,1600,Furnished,0,11241000,2024-07-23,2024-07-30
+TXN-266,sale,Builder Floor,Royal Avenue,1,1,736,Furnished,9,7958000,2026-10-01,2026-11-17
+TXN-267,sale,House,Lotus Gardens,3,2,1326,Semi-furnished,4,12749000,2025-05-25,2025-06-07
+TXN-268,sale,Apartment,Orchid Park,2,2,971,Furnished,10,6653000,2026-06-09,2026-06-21
+TXN-269,sale,Apartment,Orchid Park,2,1,1031,Unfurnished,22,5262000,2025-09-21,2025-10-26
+TXN-270,sale,House,Silver Oaks,2,1,935,Unfurnished,18,5220000,2024-11-06,2024-12-20
+TXN-271,sale,House,Royal Avenue,4,3,1703,Semi-furnished,13,18412000,2024-01-25,2024-06-13
+TXN-272,sale,Apartment,Metro Heights,2,2,1040,Semi-furnished,5,7851000,2025-09-03,2025-09-30
+TXN-273,sale,Builder Floor,Orchid Park,4,4,1693,Semi-furnished,0,11559000,2025-02-12,2025-04-15
+TXN-274,sale,Builder Floor,Sunrise Colony,1,1,719,Furnished,10,3844000,2023-11-24,2024-01-09
+TXN-275,sale,Apartment,Orchid Park,2,1,984,Unfurnished,22,5122000,2024-07-17,2024-08-15
+TXN-276,sale,Builder Floor,Sunrise Colony,2,1,1074,Furnished,5,6563000,2026-07-31,2026-09-30
+TXN-277,sale,Apartment,Metro Heights,2,1,931,Furnished,22,6695000,2025-04-29,2025-07-12
+TXN-278,sale,Apartment,Rose Enclave,3,3,1398,Semi-furnished,7,11974000,2024-10-04,2024-10-15
+TXN-279,sale,House,Lotus Gardens,3,2,1379,Furnished,13,13254000,2026-06-11,2026-07-25
+TXN-280,sale,Apartment,Silver Oaks,3,3,1139,Furnished,24,5011000,2024-05-14,2024-06-17
+TXN-281,sale,House,Canal View,2,1,1097,Semi-furnished,16,4998000,2024-03-22,2024-05-30
+TXN-282,sale,House,Lotus Gardens,4,4,1773,Furnished,1,16473000,2024-12-01,2025-01-19
+TXN-283,sale,Builder Floor,Royal Avenue,4,4,1712,Furnished,5,19265000,2026-03-13,2026-05-04
+TXN-284,sale,House,Sunrise Colony,2,2,987,Semi-furnished,22,5570000,2024-06-02,2024-06-29
+TXN-285,sale,Apartment,Metro Heights,3,2,1358,Semi-furnished,25,8480000,2024-08-11,2024-09-17
+TXN-286,sale,House,Lotus Gardens,3,2,1496,Unfurnished,14,11865000,2026-04-09,2026-06-22
+TXN-287,sale,Apartment,Royal Avenue,1,1,836,Semi-furnished,23,7761000,2025-03-24,2025-05-27
+TXN-288,sale,Apartment,Sunrise Colony,3,3,1325,Furnished,23,6891000,2024-02-13,2024-05-02
+TXN-289,sale,House,Lotus Gardens,3,2,1398,Unfurnished,11,13777000,2026-09-09,2026-11-02
+TXN-290,sale,Apartment,Royal Avenue,4,4,1605,Semi-furnished,15,14519000,2026-02-23,2026-03-06
+TXN-291,sale,House,Silver Oaks,2,2,979,Furnished,24,4478000,2026-02-25,2026-03-12
+TXN-292,sale,Builder Floor,Lotus Gardens,2,1,1035,Semi-furnished,14,7170000,2024-04-02,2024-06-22
+TXN-293,sale,Builder Floor,Silver Oaks,1,1,843,Unfurnished,20,4465000,2024-11-17,2024-12-18
+TXN-294,sale,Apartment,Lotus Gardens,1,1,716,Furnished,16,5377000,2025-02-26,2025-03-27
+TXN-295,sale,Apartment,Royal Avenue,3,3,1501,Semi-furnished,24,13662000,2026-03-19,2026-06-22
+TXN-296,sale,Builder Floor,Metro Heights,3,2,1289,Unfurnished,17,8186000,2025-02-25,2025-04-15
+TXN-297,sale,Builder Floor,Royal Avenue,2,1,920,Unfurnished,4,8331000,2024-07-20,2024-08-02
+TXN-298,sale,Apartment,Royal Avenue,1,1,759,Unfurnished,19,6509000,2024-12-31,2025-02-03
+TXN-299,sale,Apartment,Metro Heights,4,4,1643,Semi-furnished,19,11378000,2024-02-19,2024-04-08
+TXN-300,sale,Builder Floor,Rose Enclave,3,3,1363,Unfurnished,12,13125000,2026-10-16,2026-11-07
+TXN-301,sale,House,Silver Oaks,2,2,1033,Semi-furnished,4,6368000,2025-03-02,2025-03-27
+TXN-302,sale,House,Orchid Park,3,2,1265,Furnished,,8829000,2025-08-22,2025-09-08
+TXN-303,sale,House,Sunrise Colony,3,2,1390,Furnished,4,8979000,2025-02-16,2025-03-14
+TXN-304,sale,Apartment,Metro Heights,2,1,1033,Furnished,8,7236000,2024-11-01,2024-12-21
+TXN-305,sale,Builder Floor,Rose Enclave,3,2,1480,Unfurnished,17,12489000,2025-10-13,2025-11-21
+TXN-306,sale,House,Orchid Park,2,1,870,Semi-furnished,25,5198000,2026-01-31,2026-03-14
+TXN-307,sale,Builder Floor,Silver Oaks,2,2,988,Unfurnished,9,4908000,2026-11-01,2026-11-16
+TXN-308,sale,Builder Floor,Royal Avenue,3,3,1327,Furnished,7,13412000,2024-08-19,2024-10-26
+TXN-309,sale,House,Sunrise Colony,1,1,531,Semi-furnished,1,4051000,2026-01-25,2026-03-18
+TXN-310,sale,Apartment,Silver Oaks,3,3,1258,Semi-furnished,12,7194000,2025-01-23,2025-02-11
+TXN-311,sale,Builder Floor,Royal Avenue,3,3,1275,Unfurnished,14,14595000,2026-10-23,2026-11-24
+TXN-312,sale,Builder Floor,Metro Heights,2,2,1003,Semi-furnished,1,8200000,2024-02-25,2024-03-28
+TXN-313,sale,House,Sunrise Colony,3,3,1379,Furnished,6,9765000,2025-02-04,2025-02-16
+TXN-314,sale,Builder Floor,Rose Enclave,4,4,1644,Unfurnished,10,12712000,2025-01-13,2025-02-07
+TXN-315,sale,Builder Floor,Rose Enclave,2,2,1067,Unfurnished,23,8112000,2025-01-15,2025-02-13
+TXN-316,sale,Builder Floor,Royal Avenue,3,3,1260,Semi-furnished,17,11739000,2025-12-21,2026-01-15
+TXN-317,sale,Builder Floor,Orchid Park,2,1,1061,Semi-furnished,9,6843000,2026-08-22,2026-09-29
+TXN-318,sale,Apartment,Silver Oaks,3,2,1339,Furnished,14,6518000,2026-07-10,2026-07-25
+TXN-319,sale,Builder Floor,Lotus Gardens,3,2,1185,Semi-furnished,6,10706000,2025-12-20,2026-03-02
+TXN-320,sale,Apartment,Silver Oaks,3,3,1291,Unfurnished,23,5725000,2025-05-07,2025-05-18
+TXN-321,sale,Apartment,Lotus Gardens,2,1,941,Unfurnished,9,9529000,2025-09-24,2025-10-08
+TXN-322,sale,Apartment,Royal Avenue,3,2,1289,Semi-furnished,18,12179000,2025-08-21,2025-10-09
+TXN-323,sale,House,Royal Avenue,4,3,1780,Furnished,23,17972000,2026-07-10,2026-08-15
+TXN-324,sale,Builder Floor,Sunrise Colony,2,2,910,Unfurnished,23,4578000,2024-07-08,2024-09-24
+TXN-325,sale,House,Sunrise Colony,3,2,1325,Furnished,5,8599000,2024-03-04,2024-04-17
+TXN-326,sale,House,Orchid Park,2,2,1016,Unfurnished,2,6812000,2023-11-24,2024-01-14
+TXN-327,sale,Apartment,Metro Heights,3,3,1363,Unfurnished,20,7834000,2024-08-10,2024-10-01
+TXN-328,sale,Builder Floor,Orchid Park,3,3,1422,Semi-furnished,16,8768000,2024-02-10,2024-04-20
+TXN-329,sale,Builder Floor,Rose Enclave,2,1,1036,Unfurnished,21,8283000,2024-01-02,2024-01-18
+TXN-330,sale,Apartment,Silver Oaks,3,2,1339,Furnished,0,7747000,2025-04-11,2025-06-18
+TXN-331,sale,House,Sunrise Colony,2,1,1011,Furnished,0,7578000,2026-04-13,2026-04-26
+TXN-332,sale,Apartment,Lotus Gardens,3,3,1308,Furnished,,11190000,2024-09-25,2024-10-08
+TXN-333,sale,House,Royal Avenue,2,2,1092,Semi-furnished,19,11366000,2025-10-16,2025-11-09
+TXN-334,sale,Builder Floor,Lotus Gardens,2,1,1048,Semi-furnished,2,9370000,2026-05-18,2026-06-19
+TXN-335,sale,Apartment,Sunrise Colony,3,3,1217,Semi-furnished,22,6386000,2024-05-12,2024-06-21
+TXN-336,sale,Builder Floor,Rose Enclave,2,2,1003,Semi-furnished,2,11051000,2025-11-07,2026-01-18
+TXN-337,sale,House,Metro Heights,2,1,1010,Unfurnished,1,8325000,2024-10-10,2024-11-03
+TXN-338,sale,House,Orchid Park,4,3,1679,Semi-furnished,13,11847000,2024-06-27,2024-07-29
+TXN-339,sale,Apartment,Silver Oaks,3,3,1366,Furnished,7,7376000,2026-06-08,2026-07-09
+TXN-340,sale,House,Metro Heights,3,3,1302,Semi-furnished,2,12907000,2026-10-25,2026-11-19
+TXN-341,sale,Builder Floor,Sunrise Colony,3,3,1357,Unfurnished,5,8107000,2024-12-20,2025-02-19
+TXN-342,sale,House,Rose Enclave,3,3,1329,Semi-furnished,24,9906000,2024-04-14,2024-05-10
+TXN-343,sale,Apartment,Rose Enclave,2,2,977,Furnished,18,9645000,2026-01-12,2026-01-22
+TXN-344,sale,House,Canal View,4,3,1635,Unfurnished,12,8163000,2024-06-07,2024-06-17
+TXN-345,sale,Apartment,Sunrise Colony,2,1,978,Semi-furnished,1,6032000,2025-01-20,2025-03-27
+TXN-346,sale,House,Metro Heights,3,3,1181,Furnished,10,10521000,2026-01-21,2026-02-25
+TXN-347,sale,House,Silver Oaks,4,3,1629,Semi-furnished,0,10397000,2026-03-24,2026-05-16
+TXN-348,sale,House,Metro Heights,1,1,582,Semi-furnished,11,4601000,2025-12-26,2026-04-06
+TXN-349,sale,House,Silver Oaks,1,1,614,Semi-furnished,2,3668000,2025-03-15,2025-04-23
+TXN-350,sale,Builder Floor,Silver Oaks,3,3,1338,Unfurnished,2,7581000,2026-01-10,2026-01-23
+TXN-351,sale,Builder Floor,Rose Enclave,2,2,914,Semi-furnished,23,7426000,2025-11-12,2025-12-04
+TXN-352,sale,Builder Floor,Metro Heights,2,2,1113,Semi-furnished,0,9385000,2025-12-10,2025-12-25
+TXN-353,sale,Apartment,Lotus Gardens,3,2,1300,Unfurnished,3,10331000,2024-11-17,2024-12-14
+TXN-354,sale,House,Orchid Park,3,2,1297,Furnished,17,9150000,2026-02-06,2026-03-04
+TXN-355,sale,Builder Floor,Orchid Park,3,3,1460,Furnished,2,11991000,2024-06-02,2024-06-20
+TXN-356,sale,Apartment,Rose Enclave,3,2,1286,Semi-furnished,12,10561000,2026-02-23,2026-03-13
+TXN-357,sale,House,Orchid Park,2,2,925,Unfurnished,23,6696000,2026-09-16,2026-10-06
+TXN-358,sale,Apartment,Sunrise Colony,2,1,988,Semi-furnished,5,5748000,2025-07-01,2025-08-09
+TXN-359,sale,Apartment,Silver Oaks,2,1,1088,Unfurnished,4,6013000,2026-03-26,2026-04-09
+TXN-360,sale,Builder Floor,Lotus Gardens,3,2,1442,Unfurnished,9,12627000,2025-10-30,2025-12-09
+TXN-361,sale,House,Lotus Gardens,4,4,1718,Semi-furnished,23,14819000,2024-11-07,2025-01-15
+TXN-362,sale,Builder Floor,Orchid Park,2,2,1081,Unfurnished,4,6794000,2026-01-05,2026-02-11
+TXN-363,sale,Builder Floor,Sunrise Colony,3,2,1210,Semi-furnished,25,6487000,2025-09-14,2025-10-14
+TXN-364,sale,Builder Floor,Sunrise Colony,4,4,1639,Furnished,9,10109000,2024-11-29,2025-01-16
+TXN-365,sale,Builder Floor,Lotus Gardens,2,1,1016,Semi-furnished,5,7642000,2025-06-05,2025-07-24
+TXN-366,sale,Apartment,Silver Oaks,3,2,1407,Semi-furnished,18,6079000,2026-01-01,2026-01-09
+TXN-367,sale,Apartment,Silver Oaks,2,1,1022,Furnished,11,5078000,2024-11-25,2025-01-19
+TXN-368,sale,House,Sunrise Colony,2,2,992,Unfurnished,21,5279000,2026-04-26,2026-06-23
+TXN-369,sale,Builder Floor,Sunrise Colony,2,2,948,Furnished,14,5731000,2024-03-27,2024-05-27
+TXN-370,sale,Builder Floor,Silver Oaks,4,3,1654,Unfurnished,21,8500000,2025-06-30,2025-08-08
+TXN-371,sale,Apartment,Orchid Park,2,1,1051,Furnished,21,6603000,2026-03-14,2026-04-26
+TXN-372,sale,Builder Floor,Silver Oaks,3,2,1277,Furnished,2,7653000,2026-06-11,2026-07-19
+TXN-373,sale,House,Metro Heights,3,2,1248,Furnished,17,8767000,2026-02-08,2026-03-18
+TXN-374,sale,Builder Floor,Metro Heights,1,1,726,Furnished,25,5011000,2026-10-08,2026-11-20
+TXN-375,sale,Apartment,Silver Oaks,1,1,713,Furnished,3,3848000,2025-10-03,2025-11-06
+TXN-376,sale,House,Silver Oaks,2,2,912,Furnished,18,5620000,2026-02-07,2026-02-25
+TXN-377,sale,Builder Floor,Silver Oaks,3,2,1360,Unfurnished,25,6012000,2023-12-02,2024-01-04
+TXN-378,sale,House,Lotus Gardens,2,1,1026,Furnished,7,10961000,2026-09-22,2026-10-18
+TXN-379,sale,Builder Floor,Sunrise Colony,3,3,1265,Semi-furnished,14,6892000,2026-04-29,2026-06-25
+TXN-380,sale,Apartment,Orchid Park,2,2,896,Semi-furnished,11,5691000,2024-04-21,2024-07-10
+TXN-381,sale,Apartment,Silver Oaks,1,1,539,Furnished,2,2975000,2024-09-24,2024-10-12
+TXN-382,sale,Builder Floor,Silver Oaks,3,2,1378,Unfurnished,10,8325000,2026-09-24,2026-10-16
+TXN-383,sale,Apartment,Sunrise Colony,2,1,991,Semi-furnished,15,5493000,2026-04-29,2026-05-11
+TXN-384,sale,Apartment,Metro Heights,2,2,935,Furnished,9,6247000,2024-05-25,2024-08-01
+TXN-385,sale,Apartment,Lotus Gardens,1,1,723,Furnished,20,4806000,2024-10-23,2024-11-30
+TXN-386,sale,Apartment,Rose Enclave,4,4,1700,Furnished,16,12930000,2024-09-22,2024-11-11
+TXN-387,sale,Apartment,Orchid Park,3,2,1423,Semi-furnished,14,6919000,2024-11-11,2024-12-06
+TXN-388,sale,Apartment,Silver Oaks,2,1,907,Furnished,12,4279000,2024-11-10,2025-01-15
+TXN-389,sale,Apartment,Orchid Park,2,1,1006,Furnished,12,5868000,2025-01-12,2025-02-07
+TXN-390,sale,House,Lotus Gardens,2,1,1061,Unfurnished,24,9459000,2024-06-27,2024-07-26
+TXN-391,sale,Builder Floor,Metro Heights,3,3,1245,Unfurnished,11,10405000,2026-04-28,2026-06-04
+TXN-392,sale,Builder Floor,Rose Enclave,2,1,954,Furnished,21,7428000,2025-08-11,2025-09-20
+TXN-393,sale,Builder Floor,Lotus Gardens,4,3,1643,Furnished,19,11026000,2024-07-20,2024-08-12
+TXN-394,sale,House,Canal View,1,1,820,Unfurnished,14,4238000,2025-06-27,2025-08-30
+TXN-395,sale,Apartment,Orchid Park,3,3,1355,Semi-furnished,21,7065000,2024-06-07,2024-08-08
+TXN-396,sale,Apartment,Rose Enclave,3,2,1299,Semi-furnished,3,11263000,2024-09-22,2024-10-17
+TXN-397,sale,House,Royal Avenue,2,1,959,Unfurnished,13,10729000,2025-12-02,2026-01-14
+TXN-398,sale,House,Lotus Gardens,2,2,1066,Furnished,15,9084000,2024-11-17,2024-12-18
+TXN-399,sale,Builder Floor,Rose Enclave,3,3,1246,Unfurnished,15,10689000,2024-12-02,2024-12-11
+TXN-400,sale,Apartment,Lotus Gardens,2,1,1044,Semi-furnished,19,7171000,2023-12-21,2024-01-16
+TXN-401,rent,House,Metro Heights,2,2,955,Furnished,4,24000,2024-06-18,2024-07-30
+TXN-402,rent,Apartment,Silver Oaks,2,2,915,Semi-furnished,18,15000,2026-10-09,2026-11-29
+TXN-403,rent,Builder Floor,Orchid Park,3,2,1346,Semi-furnished,,28000,2026-07-05,2026-08-19
+TXN-404,rent,Apartment,Rose Enclave,4,3,1825,Semi-furnished,1,35000,2026-01-12,2026-02-05
+TXN-405,rent,Builder Floor,Lotus Gardens,1,1,582,Semi-furnished,1,17000,2025-02-26,2025-04-02
+TXN-406,rent,Builder Floor,Sunrise Colony,3,2,1384,Unfurnished,8,21000,2025-07-25,2025-10-27
+TXN-407,rent,Builder Floor,Lotus Gardens,1,1,691,Semi-furnished,9,17000,2024-07-04,2024-07-28
+TXN-408,rent,Builder Floor,Sunrise Colony,4,4,1671,Furnished,4,34000,2026-04-15,2026-05-25
+TXN-409,rent,House,Metro Heights,3,2,1237,Semi-furnished,8,29500,2024-05-31,2024-06-07
+TXN-410,rent,Builder Floor,Silver Oaks,2,1,1102,Furnished,6,20000,2026-07-01,2026-08-25
+TXN-411,rent,House,Royal Avenue,2,1,1062,Unfurnished,1,30500,2024-03-06,2024-05-10
+TXN-412,rent,House,Metro Heights,2,1,1075,Furnished,4,28500,2023-10-28,2024-02-06
+TXN-413,rent,Apartment,Lotus Gardens,2,2,940,Unfurnished,6,21500,2024-01-25,2024-03-15
+TXN-414,rent,House,Metro Heights,2,2,1064,Unfurnished,11,20000,2025-04-02,2025-06-12
+TXN-415,rent,Builder Floor,Orchid Park,3,2,1344,Furnished,16,29000,2024-07-26,2024-08-22
+TXN-416,rent,Builder Floor,Royal Avenue,3,3,1263,Semi-furnished,7,36000,2026-02-03,2026-05-06
+TXN-417,rent,House,Rose Enclave,2,1,988,Semi-furnished,18,28000,2025-09-03,2025-11-06
+TXN-418,rent,House,Royal Avenue,4,3,1656,Unfurnished,23,45500,2025-06-17,2025-07-01
+TXN-419,rent,Apartment,Silver Oaks,2,1,1014,Furnished,1,16000,2025-01-22,2025-02-28
+TXN-420,rent,Apartment,Sunrise Colony,2,2,946,Furnished,20,18500,2024-12-24,2025-02-09
+TXN-421,rent,Apartment,Rose Enclave,3,2,1412,Furnished,16,41500,2023-12-12,2024-01-16
+TXN-422,rent,Apartment,Sunrise Colony,2,2,1043,Furnished,20,19000,2023-11-15,2024-01-08
+TXN-423,rent,Builder Floor,Orchid Park,2,1,1017,Furnished,19,23000,2025-04-14,2025-06-14
+TXN-424,rent,Builder Floor,Royal Avenue,1,1,788,Semi-furnished,,25000,2025-02-05,2025-02-15
+TXN-425,rent,House,Silver Oaks,1,1,660,Furnished,21,11500,2025-12-02,2026-02-19
+TXN-426,rent,House,Sunrise Colony,1,1,695,Furnished,0,16500,2025-10-29,2025-12-18
+TXN-427,rent,House,Canal View,2,1,1044,Unfurnished,9,15500,2026-05-06,2026-07-03
+TXN-428,rent,House,Canal View,3,2,1394,Semi-furnished,8,23500,2025-04-13,2025-06-09
+TXN-429,rent,Apartment,Orchid Park,2,1,1008,Furnished,6,21500,2025-01-05,2025-04-29
+TXN-430,rent,House,Orchid Park,2,2,1085,Semi-furnished,25,21500,2025-05-25,2025-09-22
+TXN-431,rent,Apartment,Rose Enclave,4,4,1614,Furnished,23,45500,2026-06-28,2026-08-10
+TXN-432,rent,Builder Floor,Sunrise Colony,3,2,1428,Semi-furnished,13,24500,2024-02-18,2024-03-19
+TXN-433,rent,House,Rose Enclave,3,3,1290,Furnished,,39000,2025-03-02,2025-03-22
+TXN-434,rent,Builder Floor,Metro Heights,1,1,689,Furnished,21,16000,2025-07-02,2025-08-28
+TXN-435,rent,House,Metro Heights,4,4,1686,Unfurnished,21,36000,2025-05-20,2025-07-04
+TXN-436,rent,House,Royal Avenue,3,2,1288,Semi-furnished,4,41000,2024-11-09,2024-12-31
+TXN-437,rent,Apartment,Orchid Park,2,1,1052,Unfurnished,20,19500,2025-10-16,2025-11-08
+TXN-438,rent,Builder Floor,Silver Oaks,2,1,935,Semi-furnished,13,14500,2025-05-03,2025-05-19
+TXN-439,rent,Apartment,Rose Enclave,2,1,1044,Semi-furnished,14,27500,2024-03-06,2024-04-28
+TXN-440,rent,Apartment,Silver Oaks,2,2,1026,Furnished,15,14000,2024-08-09,2024-08-28
+TXN-441,rent,Builder Floor,Sunrise Colony,3,2,1331,Semi-furnished,16,22000,2024-01-14,2024-04-28
+TXN-442,rent,Apartment,Orchid Park,2,2,945,Semi-furnished,4,17000,2026-02-09,2026-03-19
+TXN-443,rent,Builder Floor,Metro Heights,2,1,997,Furnished,4,24500,2024-11-22,2024-12-25
+TXN-444,rent,Builder Floor,Rose Enclave,2,2,998,Furnished,15,30000,2024-10-19,2024-12-11
+TXN-445,rent,Builder Floor,Rose Enclave,2,2,978,Semi-furnished,0,29000,2025-01-03,2025-02-25
+TXN-446,rent,Apartment,Royal Avenue,3,3,1409,Semi-furnished,18,44500,2024-03-02,2024-06-05
+TXN-447,rent,Builder Floor,Orchid Park,1,1,681,Semi-furnished,20,13000,2026-03-23,2026-04-16
+TXN-448,rent,Apartment,Sunrise Colony,3,2,1286,Furnished,0,26000,2025-01-02,2025-01-24
+TXN-449,rent,Builder Floor,Rose Enclave,1,1,691,Furnished,0,23000,2024-09-10,2025-01-01
+TXN-450,rent,House,Silver Oaks,2,2,935,Unfurnished,20,12500,2024-12-27,2025-03-23
+TXN-451,rent,Apartment,Lotus Gardens,1,1,677,Unfurnished,9,15500,2025-12-28,2026-01-17
+TXN-452,rent,Apartment,Metro Heights,4,3,1614,Unfurnished,5,28000,2025-06-29,2025-08-31
+TXN-453,rent,House,Lotus Gardens,1,1,569,Furnished,14,16500,2026-09-05,2026-10-11
+TXN-454,rent,Apartment,Orchid Park,4,3,1664,Semi-furnished,21,33000,2026-08-05,2026-08-12
+TXN-455,rent,Builder Floor,Orchid Park,2,2,1033,Unfurnished,5,19000,2024-12-30,2025-03-08
+TXN-456,rent,House,Metro Heights,4,4,1615,Unfurnished,6,36500,2026-08-04,2026-09-06
+TXN-457,rent,House,Rose Enclave,2,2,1053,Furnished,11,32000,2024-03-04,2024-03-13
+TXN-458,rent,House,Orchid Park,1,1,604,Furnished,24,13500,2024-02-18,2024-04-20
+TXN-459,rent,Apartment,Orchid Park,4,4,1581,Furnished,21,35500,2024-01-07,2024-02-02
+TXN-460,rent,Builder Floor,Metro Heights,3,3,1341,Semi-furnished,13,31000,2024-07-05,2024-08-18
+TXN-461,rent,House,Silver Oaks,3,2,1389,Unfurnished,15,25500,2024-12-21,2025-02-23
+TXN-462,rent,Builder Floor,Royal Avenue,2,2,1090,Furnished,9,41000,2024-06-24,2024-07-22
+TXN-463,rent,House,Rose Enclave,1,1,860,Furnished,,24500,2024-08-18,2024-09-14
+TXN-464,rent,House,Royal Avenue,1,1,618,Furnished,16,16500,2024-07-13,2024-08-10
+TXN-465,rent,Apartment,Sunrise Colony,3,3,1475,Semi-furnished,25,24000,2024-11-06,2025-01-20
+TXN-466,rent,Builder Floor,Orchid Park,3,3,1360,Furnished,24,31000,2024-12-04,2025-01-12
+TXN-467,rent,Apartment,Orchid Park,3,2,1320,Unfurnished,9,24500,2026-05-07,2026-08-30
+TXN-468,rent,Builder Floor,Sunrise Colony,2,2,1098,Semi-furnished,22,21000,2025-02-22,2025-04-01
+TXN-469,rent,Apartment,Sunrise Colony,1,1,525,Unfurnished,21,9500,2026-06-25,2026-08-05
+TXN-470,rent,House,Lotus Gardens,3,3,1231,Unfurnished,24,28000,2024-06-22,2024-07-29
+TXN-471,rent,Apartment,Rose Enclave,3,2,1534,Semi-furnished,20,42500,2025-05-03,2025-07-09
+TXN-472,rent,Apartment,Metro Heights,3,2,1327,Unfurnished,1,21000,2024-02-24,2024-03-28
+TXN-473,rent,House,Lotus Gardens,4,3,1658,Semi-furnished,11,43000,2026-01-31,2026-04-24
+TXN-474,rent,Apartment,Royal Avenue,3,3,1384,Unfurnished,3,37500,2024-08-11,2024-09-22
+TXN-475,rent,Builder Floor,Rose Enclave,2,2,1021,Semi-furnished,,29000,2025-04-18,2025-06-29
+TXN-476,rent,Builder Floor,Royal Avenue,3,3,1270,Unfurnished,11,33500,2024-06-25,2024-08-13
+TXN-477,rent,Builder Floor,Orchid Park,1,1,758,Semi-furnished,14,14500,2026-07-05,2026-07-26
+TXN-478,rent,Apartment,Royal Avenue,1,1,663,Unfurnished,20,16500,2024-06-28,2024-09-23
+TXN-479,rent,Apartment,Rose Enclave,3,3,1375,Semi-furnished,5,36500,2026-06-18,2026-07-26
+TXN-480,rent,House,Silver Oaks,3,2,1395,Semi-furnished,5,21500,2025-10-24,2025-11-20
+TXN-481,rent,House,Rose Enclave,4,4,1557,Unfurnished,21,43500,2026-05-22,2026-07-30
+TXN-482,rent,Builder Floor,Orchid Park,4,3,1719,Semi-furnished,3,28500,2024-01-18,2024-03-03
+TXN-483,rent,Builder Floor,Rose Enclave,3,2,1309,Unfurnished,20,32500,2026-10-01,2026-10-25
+TXN-484,rent,Builder Floor,Lotus Gardens,3,3,1409,Furnished,21,41000,2026-09-29,2026-10-23
+TXN-485,rent,House,Rose Enclave,2,2,949,Furnished,13,26000,2025-03-03,2025-04-16
+TXN-486,rent,House,Silver Oaks,3,2,1302,Furnished,21,22000,2025-10-11,2026-01-05
+TXN-487,rent,House,Silver Oaks,3,3,1418,Unfurnished,0,27000,2026-09-05,2026-09-28
+TXN-488,rent,Apartment,Lotus Gardens,2,1,847,Unfurnished,15,16500,2026-07-11,2026-08-11
+TXN-489,rent,Builder Floor,Metro Heights,1,1,687,Unfurnished,10,16000,2026-05-22,2026-09-08
+TXN-490,rent,Apartment,Silver Oaks,2,1,1138,Unfurnished,12,14500,2026-04-10,2026-06-15
+TXN-491,rent,Builder Floor,Lotus Gardens,2,1,993,Semi-furnished,2,24000,2025-08-16,2025-09-04
+TXN-492,rent,House,Rose Enclave,1,1,671,Unfurnished,23,16500,2024-05-22,2024-07-13
+TXN-493,rent,House,Silver Oaks,2,1,1067,Furnished,1,25000,2023-12-29,2024-01-27
+TXN-494,rent,House,Lotus Gardens,4,4,1727,Furnished,25,46500,2025-07-31,2025-08-29
+TXN-495,rent,House,Canal View,4,4,1641,Semi-furnished,20,25500,2025-07-06,2025-10-12
+TXN-496,rent,Builder Floor,Orchid Park,1,1,546,Semi-furnished,7,10000,2026-07-08,2026-07-23
+TXN-497,rent,Builder Floor,Rose Enclave,2,1,961,Unfurnished,22,21000,2024-06-27,2024-07-25
+TXN-498,rent,Builder Floor,Rose Enclave,2,2,1011,Semi-furnished,0,28000,2025-06-20,2025-07-18
+TXN-499,rent,Apartment,Lotus Gardens,4,3,1606,Unfurnished,22,33500,2024-11-09,2024-11-16
+TXN-500,rent,House,Lotus Gardens,3,3,1320,Furnished,22,45000,2026-02-11,2026-03-04
+TXN-501,rent,Apartment,Orchid Park,2,1,1003,Unfurnished,19,16000,2024-07-21,2024-08-30
+TXN-502,rent,Builder Floor,Orchid Park,2,1,1010,Unfurnished,6,20000,2025-09-11,2025-10-04
+TXN-503,rent,House,Sunrise Colony,2,1,1086,Furnished,1,29000,2024-07-21,2024-08-25
+TXN-504,rent,House,Royal Avenue,2,1,1096,Furnished,14,43500,2026-07-24,2026-09-05
+TXN-505,rent,House,Rose Enclave,1,1,765,Furnished,0,27000,2024-01-25,2024-04-18
+TXN-506,rent,Builder Floor,Lotus Gardens,3,2,1319,Furnished,18,33500,2024-09-22,2024-12-23
+TXN-507,rent,Apartment,Rose Enclave,4,4,1679,Unfurnished,23,37500,2025-12-15,2026-01-22
+TXN-508,rent,Builder Floor,Silver Oaks,2,1,890,Semi-furnished,16,13500,2025-01-04,2025-04-09
+TXN-509,rent,Builder Floor,Lotus Gardens,4,3,1655,Semi-furnished,10,35000,2024-05-29,2024-09-05
+TXN-510,rent,House,Sunrise Colony,1,1,654,Furnished,19,15500,2026-08-15,2026-09-10
+TXN-511,rent,House,Metro Heights,2,1,1027,Furnished,22,25000,2025-01-05,2025-02-07
+TXN-512,rent,House,Silver Oaks,2,2,949,Semi-furnished,19,13500,2025-10-08,2025-11-30
+TXN-513,rent,House,Orchid Park,4,4,1699,Unfurnished,,31000,2026-07-22,2026-09-18
+TXN-514,rent,Apartment,Sunrise Colony,1,1,658,Semi-furnished,22,14000,2026-07-09,2026-07-19
+TXN-515,rent,House,Metro Heights,2,1,1002,Furnished,21,24000,2025-07-22,2025-07-29
+TXN-516,rent,Apartment,Lotus Gardens,2,1,863,Furnished,25,23000,2024-04-11,2024-07-01
+TXN-517,rent,Apartment,Lotus Gardens,4,3,1673,Furnished,4,50000,2024-01-07,2024-04-07
+TXN-518,rent,Apartment,Sunrise Colony,3,2,1354,Semi-furnished,24,23500,2025-04-26,2025-05-05
+TXN-519,rent,Builder Floor,Sunrise Colony,2,2,1055,Unfurnished,22,20000,2026-09-21,2026-11-02
+TXN-520,rent,Apartment,Lotus Gardens,2,1,953,Furnished,14,23000,2025-01-09,2025-03-24
+TXN-521,rent,House,Silver Oaks,2,1,1078,Furnished,7,20500,2025-06-07,2025-07-23
+TXN-522,rent,Builder Floor,Sunrise Colony,2,2,1016,Semi-furnished,12,21500,2025-08-04,2025-09-18
+TXN-523,rent,House,Sunrise Colony,3,3,1491,Semi-furnished,0,31000,2024-11-25,2025-01-20
+TXN-524,rent,House,Orchid Park,2,1,1097,Furnished,7,26500,2025-12-17,2025-12-25
+TXN-525,rent,House,Silver Oaks,2,2,1109,Unfurnished,24,16000,2025-06-03,2025-07-15
+TXN-526,rent,Apartment,Royal Avenue,2,2,941,Unfurnished,21,23500,2024-10-25,2024-12-24
+TXN-527,rent,Apartment,Lotus Gardens,2,2,1068,Semi-furnished,12,24500,2025-05-20,2025-06-18
+TXN-528,rent,Apartment,Royal Avenue,3,2,1339,Furnished,4,49500,2025-04-09,2025-05-01
+TXN-529,rent,House,Rose Enclave,2,1,962,Unfurnished,14,27500,2024-01-23,2024-03-05
+TXN-530,rent,Apartment,Orchid Park,2,1,1105,Furnished,,25500,2025-07-25,2025-08-16
+TXN-531,rent,House,Rose Enclave,2,1,941,Semi-furnished,2,30000,2026-09-01,2026-10-08
+TXN-532,rent,Apartment,Lotus Gardens,3,3,1388,Furnished,16,40000,2024-10-15,2024-11-14
+TXN-533,rent,Builder Floor,Lotus Gardens,3,2,1299,Unfurnished,2,32500,2025-01-18,2025-02-22
+TXN-534,rent,Builder Floor,Royal Avenue,3,2,1441,Semi-furnished,10,44000,2024-11-28,2025-02-25
+TXN-535,rent,House,Silver Oaks,3,2,1507,Unfurnished,17,20000,2024-08-13,2024-08-22
+TXN-536,rent,Apartment,Lotus Gardens,2,1,1009,Furnished,14,25500,2025-02-17,2025-04-02
+TXN-537,rent,Apartment,Canal View,2,1,1041,Semi-furnished,12,13500,2025-04-12,2025-05-18
+TXN-538,rent,House,Silver Oaks,3,2,1310,Semi-furnished,0,17500,2026-08-28,2026-09-26
+TXN-539,rent,Apartment,Orchid Park,1,1,634,Semi-furnished,15,12500,2024-10-22,2025-01-11
+TXN-540,rent,Apartment,Lotus Gardens,2,2,993,Furnished,3,30000,2026-08-07,2026-11-01
+TXN-541,rent,House,Sunrise Colony,1,1,712,Furnished,6,17500,2025-01-27,2025-02-28
+TXN-542,rent,Apartment,Rose Enclave,3,2,1236,Furnished,3,39500,2026-04-11,2026-04-21
+TXN-543,rent,House,Orchid Park,2,2,876,Unfurnished,23,13500,2024-01-28,2024-02-15
+TXN-544,rent,Apartment,Lotus Gardens,3,2,1438,Unfurnished,1,34500,2024-02-16,2024-04-06
+TXN-545,rent,Apartment,Lotus Gardens,3,2,1280,Furnished,17,36000,2025-03-13,2025-03-30
+TXN-546,rent,Builder Floor,Sunrise Colony,4,3,1685,Semi-furnished,13,31000,2025-12-29,2026-02-14
+TXN-547,rent,Builder Floor,Metro Heights,2,1,1002,Furnished,0,24500,2024-06-23,2024-08-18
+TXN-548,rent,House,Orchid Park,2,2,1000,Furnished,20,21500,2024-04-15,2024-05-25
+TXN-549,rent,Apartment,Royal Avenue,1,1,604,Semi-furnished,22,18500,2026-06-21,2026-09-04
+TXN-550,rent,House,Canal View,3,2,1299,Semi-furnished,25,24500,2024-05-11,2024-06-10
+TXN-551,rent,Builder Floor,Silver Oaks,3,2,1251,Furnished,12,19000,2024-02-01,2024-02-16
+TXN-552,rent,Apartment,Silver Oaks,3,3,1338,Unfurnished,17,18000,2026-02-06,2026-02-26
+TXN-553,rent,Apartment,Rose Enclave,4,3,1767,Semi-furnished,20,42500,2025-11-07,2025-12-31
+TXN-554,rent,House,Metro Heights,2,2,1081,Unfurnished,17,24000,2024-05-27,2024-08-02
+TXN-555,rent,House,Orchid Park,1,1,732,Semi-furnished,18,16000,2026-10-20,2026-11-18
+TXN-556,rent,Apartment,Lotus Gardens,2,2,1086,Furnished,9,27000,2025-09-14,2025-11-07
+TXN-557,rent,House,Metro Heights,3,2,1401,Unfurnished,20,26000,2024-10-26,2024-11-06
+TXN-558,rent,Builder Floor,Metro Heights,2,2,972,Unfurnished,19,17000,2024-07-28,2024-08-06
+TXN-559,rent,House,Orchid Park,2,2,1064,Semi-furnished,24,22000,2024-03-19,2024-05-10
+TXN-560,rent,Apartment,Royal Avenue,3,3,1310,Unfurnished,,47500,2026-07-10,2026-08-31
+TXN-561,rent,Apartment,Lotus Gardens,2,1,939,Furnished,11,29000,2025-03-11,2025-04-04
+TXN-562,rent,Apartment,Orchid Park,2,1,1037,Unfurnished,19,17500,2025-08-09,2025-09-16
+TXN-563,rent,House,Orchid Park,2,1,979,Furnished,10,26000,2025-07-19,2025-08-23
+TXN-564,rent,House,Silver Oaks,3,3,1417,Semi-furnished,18,25000,2025-07-24,2025-09-14
+TXN-565,rent,Builder Floor,Royal Avenue,2,2,965,Unfurnished,0,27500,2025-01-18,2025-03-23
+TXN-566,rent,Builder Floor,Orchid Park,3,2,1280,Unfurnished,8,23500,2025-07-29,2025-10-29
+TXN-567,rent,Builder Floor,Metro Heights,1,1,584,Semi-furnished,14,12000,2025-07-17,2025-08-16
+TXN-568,rent,House,Metro Heights,2,2,1011,Furnished,5,24500,2024-06-14,2024-06-27
+TXN-569,rent,House,Royal Avenue,2,1,1069,Unfurnished,4,28500,2025-04-09,2025-05-24
+TXN-570,rent,Apartment,Silver Oaks,1,1,681,Unfurnished,23,9500,2026-06-16,2026-09-21
+TXN-571,rent,House,Silver Oaks,3,3,1515,Semi-furnished,18,23000,2024-11-29,2025-02-02
+TXN-572,rent,House,Orchid Park,3,2,1375,Semi-furnished,17,27000,2024-08-22,2024-10-12
+TXN-573,rent,House,Orchid Park,4,3,1675,Furnished,7,38500,2025-04-28,2025-07-05
+TXN-574,rent,House,Sunrise Colony,4,3,1623,Unfurnished,16,26000,2026-01-17,2026-02-12
+TXN-575,rent,Apartment,Metro Heights,3,3,1408,Furnished,21,30500,2024-09-05,2024-11-25
+TXN-576,rent,Apartment,Lotus Gardens,1,1,622,Unfurnished,14,15500,2024-09-18,2024-10-24
+TXN-577,rent,Apartment,Sunrise Colony,3,2,1278,Unfurnished,11,19000,2026-06-15,2026-08-08
+TXN-578,rent,Builder Floor,Royal Avenue,2,2,934,Unfurnished,8,23000,2024-02-01,2024-03-22
+TXN-579,rent,Builder Floor,Canal View,3,3,1380,Semi-furnished,16,18000,2026-06-24,2026-07-30
+TXN-580,rent,Apartment,Sunrise Colony,2,1,1018,Furnished,1,17000,2025-08-20,2025-09-04
+TXN-581,rent,Builder Floor,Metro Heights,2,1,1038,Furnished,23,26000,2026-09-18,2026-11-19
+TXN-582,rent,House,Lotus Gardens,4,4,1670,Semi-furnished,12,46500,2025-10-30,2025-12-19
+TXN-583,rent,Builder Floor,Sunrise Colony,4,4,1647,Semi-furnished,16,27500,2025-01-28,2025-03-17
+TXN-584,rent,Builder Floor,Metro Heights,2,1,965,Semi-furnished,11,20500,2026-07-05,2026-07-29
+TXN-585,rent,Apartment,Royal Avenue,3,3,1346,Semi-furnished,16,35500,2024-09-10,2024-11-08
+TXN-586,rent,House,Metro Heights,3,3,1411,Semi-furnished,16,40500,2025-01-07,2025-02-05
+TXN-587,rent,Builder Floor,Orchid Park,4,4,1671,Furnished,5,32500,2024-07-02,2024-08-22
+TXN-588,rent,Builder Floor,Royal Avenue,3,3,1340,Furnished,13,36500,2024-07-01,2024-08-16
+TXN-589,rent,Apartment,Metro Heights,3,2,1468,Furnished,15,30000,2024-09-20,2024-11-21
+TXN-590,rent,Apartment,Lotus Gardens,2,1,921,Unfurnished,0,19500,2024-08-26,2024-09-19
+TXN-591,rent,House,Royal Avenue,2,2,1029,Furnished,4,32500,2024-02-27,2024-03-29
+TXN-592,rent,Apartment,Silver Oaks,4,4,1752,Semi-furnished,1,30500,2024-11-24,2024-12-17
+TXN-593,rent,House,Sunrise Colony,3,2,1440,Furnished,19,27500,2024-02-06,2024-02-29
+TXN-594,rent,Apartment,Rose Enclave,1,1,682,Semi-furnished,2,19000,2026-06-24,2026-07-28
+TXN-595,rent,Apartment,Sunrise Colony,3,2,1370,Semi-furnished,5,26000,2024-08-16,2024-10-26
+TXN-596,rent,House,Metro Heights,2,2,989,Furnished,19,19500,2025-04-29,2025-05-06
+TXN-597,rent,House,Sunrise Colony,2,1,1018,Furnished,14,21000,2024-01-27,2024-05-08
+TXN-598,rent,Apartment,Sunrise Colony,2,1,1031,Unfurnished,12,14500,2023-12-31,2024-02-07
+TXN-599,rent,House,Silver Oaks,4,3,1622,Unfurnished,4,30500,2024-11-09,2024-12-16
+TXN-600,rent,House,Rose Enclave,3,3,1338,Furnished,,37500,2024-06-24,2024-08-03
+TXN-601,rent,Apartment,Sunrise Colony,3,2,1246,Furnished,21,23000,2026-10-23,2026-11-27
+TXN-602,rent,House,Silver Oaks,2,2,1004,Furnished,24,21000,2026-03-15,2026-04-17
+TXN-603,rent,Apartment,Lotus Gardens,3,2,1309,Furnished,11,38000,2026-07-19,2026-10-14
+TXN-604,rent,Builder Floor,Canal View,3,3,1385,Semi-furnished,25,23000,2025-09-26,2025-11-19
+TXN-605,rent,Apartment,Sunrise Colony,2,2,956,Semi-furnished,13,15500,2026-03-27,2026-07-25
+TXN-606,rent,Builder Floor,Metro Heights,1,1,767,Furnished,2,21500,2026-08-03,2026-11-14
+TXN-607,rent,Apartment,Orchid Park,4,3,1638,Furnished,6,28000,2023-11-13,2024-01-19
+TXN-608,rent,Apartment,Rose Enclave,2,2,1175,Semi-furnished,16,29000,2025-01-25,2025-02-23
+TXN-609,rent,Builder Floor,Rose Enclave,2,1,970,Unfurnished,13,15500,2024-08-08,2024-10-14
+TXN-610,rent,House,Orchid Park,3,2,1303,Semi-furnished,8,23000,2025-12-04,2025-12-20
+TXN-611,rent,Builder Floor,Rose Enclave,1,1,627,Unfurnished,21,15500,2026-02-08,2026-03-18
+TXN-612,rent,Builder Floor,Metro Heights,2,1,951,Furnished,5,25000,2026-06-04,2026-07-09
+TXN-613,rent,Builder Floor,Orchid Park,2,1,1035,Furnished,18,24500,2026-01-05,2026-02-24
+TXN-614,rent,Apartment,Metro Heights,2,2,952,Furnished,21,21000,2024-12-31,2025-03-15
+TXN-615,rent,Apartment,Orchid Park,2,2,976,Furnished,3,22000,2026-01-28,2026-02-26
+TXN-616,rent,House,Metro Heights,2,1,1072,Furnished,25,28000,2024-02-01,2024-04-06
+TXN-617,rent,Apartment,Rose Enclave,2,1,1005,Unfurnished,20,22000,2024-09-29,2024-10-16
+TXN-618,rent,Apartment,Metro Heights,4,3,1623,Semi-furnished,2,34000,2024-12-31,2025-03-12
+TXN-619,rent,Apartment,Royal Avenue,3,3,1352,Furnished,19,43000,2025-12-24,2026-01-30
+TXN-620,rent,House,Metro Heights,2,1,1155,Furnished,19,26500,2025-05-23,2025-07-23
+TXN-621,rent,Apartment,Sunrise Colony,3,3,1394,Furnished,24,30500,2026-07-25,2026-08-15
+TXN-622,rent,House,Rose Enclave,3,3,1252,Furnished,6,45500,2025-06-09,2025-07-07
+TXN-623,rent,House,Lotus Gardens,1,1,643,Furnished,25,24500,2026-08-27,2026-10-23
+TXN-624,rent,Apartment,Silver Oaks,4,4,1681,Furnished,19,29000,2023-12-30,2024-03-12
+TXN-625,rent,Apartment,Rose Enclave,1,1,625,Unfurnished,20,16500,2024-05-23,2024-06-09
+TXN-626,rent,House,Rose Enclave,3,2,1481,Semi-furnished,11,46500,2026-01-31,2026-02-19
+TXN-627,rent,Apartment,Sunrise Colony,3,3,1414,Furnished,16,18000,2024-04-22,2024-05-30
+TXN-628,rent,Builder Floor,Lotus Gardens,2,2,919,Furnished,,23500,2025-09-30,2025-11-12
+TXN-629,rent,House,Rose Enclave,3,2,1395,Unfurnished,7,40000,2026-05-04,2026-06-30
+TXN-630,rent,Apartment,Rose Enclave,1,1,622,Semi-furnished,18,14000,2024-10-30,2024-12-14
+TXN-631,rent,Apartment,Silver Oaks,3,3,1378,Furnished,17,23500,2025-05-20,2025-07-11
+TXN-632,rent,House,Rose Enclave,4,4,1619,Semi-furnished,25,48500,2026-10-03,2026-11-27
+TXN-633,rent,Builder Floor,Silver Oaks,1,1,636,Semi-furnished,22,9500,2026-07-08,2026-07-25
+TXN-634,rent,Builder Floor,Silver Oaks,3,3,1378,Semi-furnished,24,26000,2026-05-27,2026-06-29
+TXN-635,rent,Apartment,Rose Enclave,2,2,994,Semi-furnished,15,25500,2024-04-14,2024-05-13
+TXN-636,rent,House,Lotus Gardens,3,3,1332,Unfurnished,21,37000,2025-08-02,2025-09-14
+TXN-637,rent,House,Lotus Gardens,3,2,1369,Unfurnished,16,32000,2025-04-13,2025-05-08
+TXN-638,rent,Builder Floor,Rose Enclave,1,1,662,Furnished,2,18500,2025-09-09,2025-10-03
+TXN-639,rent,Builder Floor,Royal Avenue,4,4,1709,Semi-furnished,15,55000,2025-01-26,2025-02-19
+TXN-640,rent,House,Orchid Park,3,2,1297,Furnished,5,27500,2024-12-31,2025-01-16
+TXN-641,rent,House,Silver Oaks,2,2,1078,Unfurnished,7,17000,2025-03-10,2025-05-07
+TXN-642,rent,Apartment,Rose Enclave,3,3,1352,Furnished,6,43500,2025-09-19,2025-11-05
+TXN-643,rent,Apartment,Metro Heights,1,1,630,Furnished,3,16500,2026-06-26,2026-08-20
+TXN-644,rent,House,Sunrise Colony,3,3,1289,Unfurnished,24,21500,2026-06-28,2026-07-12
+TXN-645,rent,House,Royal Avenue,2,1,1016,Semi-furnished,15,31000,2026-07-02,2026-08-06
+TXN-646,rent,Apartment,Rose Enclave,3,2,1326,Furnished,12,41500,2024-08-04,2024-09-02
+TXN-647,rent,House,Royal Avenue,2,1,989,Unfurnished,15,33500,2026-07-26,2026-09-12
+TXN-648,rent,Apartment,Royal Avenue,1,1,702,Semi-furnished,21,21500,2024-07-28,2024-08-23
+TXN-649,rent,House,Sunrise Colony,3,2,1389,Unfurnished,10,21500,2023-11-17,2024-01-22
+TXN-650,rent,House,Metro Heights,3,3,1425,Unfurnished,12,37000,2025-07-09,2025-09-12
+TXN-651,rent,House,Rose Enclave,3,2,1224,Semi-furnished,5,31000,2025-02-25,2025-04-09
+TXN-652,rent,Builder Floor,Metro Heights,2,1,1006,Semi-furnished,19,22000,2024-12-03,2024-12-16
+TXN-653,rent,Builder Floor,Rose Enclave,3,2,1265,Furnished,6,43500,2025-11-15,2025-12-12
+TXN-654,rent,Builder Floor,Lotus Gardens,3,2,1392,Unfurnished,8,34500,2024-09-02,2024-09-19
+TXN-655,rent,House,Sunrise Colony,1,1,698,Semi-furnished,3,14500,2025-02-27,2025-04-18
+TXN-656,rent,Apartment,Sunrise Colony,3,2,1246,Unfurnished,12,21000,2024-09-04,2024-10-16
+TXN-657,rent,Builder Floor,Metro Heights,2,2,912,Semi-furnished,5,15000,2024-08-31,2024-09-29
+TXN-658,rent,Builder Floor,Silver Oaks,2,1,1125,Semi-furnished,25,15500,2025-04-18,2025-05-18
+TXN-659,rent,Apartment,Rose Enclave,2,2,1033,Furnished,12,34500,2024-10-06,2024-11-02
+TXN-660,rent,Builder Floor,Rose Enclave,1,1,677,Furnished,8,20000,2024-06-23,2024-07-15
+TXN-661,rent,Builder Floor,Orchid Park,3,2,1328,Semi-furnished,8,25500,2025-05-04,2025-05-12
+TXN-662,rent,Apartment,Lotus Gardens,2,2,862,Semi-furnished,,19000,2024-12-21,2025-01-19
+TXN-663,rent,Builder Floor,Sunrise Colony,3,3,1301,Semi-furnished,24,25500,2025-08-30,2025-09-22
+TXN-664,rent,House,Lotus Gardens,3,2,1415,Semi-furnished,24,33500,2024-05-26,2024-06-13
+TXN-665,rent,House,Metro Heights,1,1,645,Unfurnished,14,14000,2024-10-26,2024-11-21
+TXN-666,rent,House,Lotus Gardens,2,1,1006,Furnished,13,29000,2026-01-18,2026-02-28
+TXN-667,rent,Apartment,Canal View,2,2,1076,Semi-furnished,2,17500,2024-12-26,2025-03-11
+TXN-668,rent,Builder Floor,Rose Enclave,3,2,1309,Furnished,20,37000,2025-04-27,2025-06-20
+TXN-669,rent,Builder Floor,Rose Enclave,1,1,756,Semi-furnished,8,24000,2026-09-27,2026-10-31
+TXN-670,rent,Apartment,Lotus Gardens,4,3,1724,Unfurnished,13,31000,2024-01-05,2024-02-05
+TXN-671,rent,Builder Floor,Lotus Gardens,1,1,744,Furnished,21,20000,2024-04-16,2024-06-07
+TXN-672,rent,Apartment,Metro Heights,3,3,1322,Unfurnished,12,24000,2024-04-23,2024-05-30
+TXN-673,rent,Apartment,Royal Avenue,3,2,1344,Unfurnished,17,35500,2026-01-16,2026-02-17
+TXN-674,rent,Builder Floor,Rose Enclave,2,2,896,Furnished,3,27000,2024-08-06,2024-10-03
+TXN-675,rent,Apartment,Metro Heights,3,2,1237,Unfurnished,9,23500,2025-06-01,2025-07-15
+TXN-676,rent,House,Metro Heights,2,2,946,Unfurnished,4,19500,2023-12-16,2024-02-02
+TXN-677,rent,Builder Floor,Royal Avenue,3,2,1316,Semi-furnished,10,34000,2026-11-05,2026-11-30
+TXN-678,rent,Builder Floor,Metro Heights,2,1,1022,Unfurnished,17,20500,2026-10-30,2026-11-06
+TXN-679,rent,House,Sunrise Colony,2,1,1044,Furnished,20,20000,2026-03-10,2026-04-17
+TXN-680,rent,Builder Floor,Royal Avenue,3,2,1349,Furnished,11,45000,2025-03-14,2025-03-26
+TXN-681,rent,Builder Floor,Rose Enclave,3,3,1339,Semi-furnished,14,35500,2026-01-14,2026-03-09
+TXN-682,rent,Apartment,Rose Enclave,4,4,1651,Unfurnished,9,43000,2026-09-12,2026-10-27
+TXN-683,rent,Builder Floor,Metro Heights,3,3,1335,Semi-furnished,11,32000,2026-09-25,2026-11-01
+TXN-684,rent,Builder Floor,Royal Avenue,3,2,1304,Semi-furnished,24,33000,2024-01-15,2024-01-25
+TXN-685,rent,Builder Floor,Silver Oaks,2,1,1051,Furnished,25,18500,2025-03-06,2025-03-26
+TXN-686,rent,Builder Floor,Orchid Park,3,3,1305,Unfurnished,17,24000,2026-01-28,2026-03-29
+TXN-687,rent,Apartment,Sunrise Colony,3,2,1234,Unfurnished,12,18000,2025-12-02,2026-01-27
+TXN-688,rent,Builder Floor,Metro Heights,3,2,1457,Unfurnished,7,31500,2026-03-16,2026-04-21
+TXN-689,rent,House,Silver Oaks,3,3,1349,Furnished,16,24000,2025-05-24,2025-06-10
+TXN-690,rent,Apartment,Silver Oaks,2,1,1076,Unfurnished,13,15000,2024-09-23,2024-12-05
+TXN-691,rent,House,Metro Heights,3,2,1415,Semi-furnished,3,32000,2025-12-14,2026-05-09
+TXN-692,rent,Builder Floor,Orchid Park,3,2,1377,Unfurnished,6,29000,2024-08-04,2024-10-02
+TXN-693,rent,Apartment,Rose Enclave,4,4,1646,Semi-furnished,5,45000,2025-05-21,2025-06-05
+TXN-694,rent,Apartment,Lotus Gardens,2,1,1017,Unfurnished,23,20000,2024-02-25,2024-06-05
+TXN-695,rent,Apartment,Rose Enclave,2,2,1014,Semi-furnished,15,26500,2025-12-31,2026-03-10
+TXN-696,rent,Builder Floor,Rose Enclave,3,2,1409,Furnished,11,39500,2024-02-04,2024-03-11
+TXN-697,rent,Apartment,Lotus Gardens,2,2,1146,Unfurnished,24,25500,2025-04-04,2025-06-25
+TXN-698,rent,House,Sunrise Colony,2,1,944,Semi-furnished,2,18500,2024-10-10,2024-12-07
+TXN-699,rent,Apartment,Rose Enclave,2,1,918,Unfurnished,12,19500,2025-02-22,2025-04-13
+TXN-700,rent,House,Lotus Gardens,1,1,547,Unfurnished,7,15000,2024-11-13,2025-01-15
+TXN-701,rent,House,Orchid Park,2,2,1087,Unfurnished,16,22000,2026-06-28,2026-07-13
+TXN-702,rent,Apartment,Sunrise Colony,3,2,1324,Furnished,10,27500,2024-02-15,2024-03-24
+TXN-703,rent,Builder Floor,Metro Heights,2,2,1078,Furnished,8,30000,2025-06-07,2025-08-07
+TXN-704,rent,House,Orchid Park,3,2,1359,Unfurnished,1,26000,2024-07-07,2024-08-08
+TXN-705,rent,Apartment,Silver Oaks,2,1,990,Unfurnished,10,14500,2025-03-30,2025-06-19
+TXN-706,rent,Apartment,Orchid Park,3,3,1416,Unfurnished,12,22500,2024-01-26,2024-03-19
+TXN-707,rent,House,Royal Avenue,3,2,1385,Unfurnished,,36000,2025-11-14,2025-12-25
+TXN-708,rent,Apartment,Rose Enclave,3,3,1371,Semi-furnished,7,37500,2024-06-04,2024-06-22
+TXN-709,rent,House,Metro Heights,1,1,636,Unfurnished,24,13500,2024-02-26,2024-04-12
+TXN-710,rent,House,Rose Enclave,2,2,1006,Unfurnished,22,25000,2024-07-24,2024-09-16
+TXN-711,rent,House,Silver Oaks,1,1,658,Furnished,10,11000,2025-11-06,2025-11-26
+TXN-712,rent,Apartment,Metro Heights,3,2,1247,Unfurnished,23,20000,2025-12-08,2026-01-12
+TXN-713,rent,Apartment,Orchid Park,3,3,1431,Semi-furnished,,29000,2026-03-30,2026-05-18
+TXN-714,rent,House,Sunrise Colony,3,2,1317,Semi-furnished,17,26500,2024-12-28,2025-01-19
+TXN-715,rent,Builder Floor,Silver Oaks,3,3,1329,Semi-furnished,17,22500,2026-05-08,2026-06-09
+TXN-716,rent,House,Royal Avenue,1,1,753,Unfurnished,2,22500,2026-03-19,2026-05-10
+TXN-717,rent,Builder Floor,Rose Enclave,1,1,752,Semi-furnished,17,16500,2023-11-23,2024-01-25
+TXN-718,rent,Apartment,Metro Heights,2,1,1039,Unfurnished,23,20000,2025-12-04,2025-12-25
+TXN-719,rent,House,Lotus Gardens,3,3,1252,Unfurnished,10,31500,2026-09-09,2026-11-27
+TXN-720,rent,House,Royal Avenue,2,1,927,Furnished,6,37500,2026-06-26,2026-08-25
+TXN-721,rent,Builder Floor,Royal Avenue,1,1,705,Semi-furnished,19,21500,2026-02-24,2026-03-21
+TXN-722,rent,Apartment,Canal View,4,3,1683,Furnished,3,19500,2024-04-11,2024-05-02
+TXN-723,rent,Apartment,Royal Avenue,2,2,1015,Unfurnished,5,27000,2024-06-01,2024-07-16
+TXN-724,rent,Apartment,Royal Avenue,3,3,1354,Furnished,3,44000,2025-12-27,2026-01-22
+TXN-725,rent,House,Rose Enclave,2,1,1136,Furnished,16,37500,2025-04-03,2025-05-02
+TXN-726,rent,House,Orchid Park,2,1,970,Furnished,7,18500,2024-02-12,2024-05-01
+TXN-727,rent,Builder Floor,Orchid Park,2,2,913,Unfurnished,20,18500,2026-05-18,2026-06-26
+TXN-728,rent,House,Metro Heights,3,3,1443,Furnished,11,41000,2026-02-19,2026-03-27
+TXN-729,rent,House,Silver Oaks,2,1,969,Unfurnished,25,13500,2025-06-08,2025-06-17
+TXN-730,rent,Apartment,Royal Avenue,3,3,1291,Semi-furnished,23,36500,2024-04-29,2024-05-31
+TXN-731,rent,Apartment,Rose Enclave,2,2,948,Unfurnished,16,24500,2025-02-10,2025-03-18
+TXN-732,rent,Apartment,Silver Oaks,3,2,1275,Furnished,6,25000,2025-02-24,2025-04-19
+TXN-733,rent,House,Lotus Gardens,4,4,1624,Furnished,17,48000,2026-02-18,2026-03-24
+TXN-734,rent,House,Sunrise Colony,2,2,1104,Furnished,24,23500,2025-11-08,2025-11-22
+TXN-735,rent,House,Lotus Gardens,3,2,1334,Semi-furnished,22,31000,2024-06-05,2024-07-06
+TXN-736,rent,Builder Floor,Silver Oaks,3,3,1312,Furnished,17,26000,2025-09-13,2025-10-22
+TXN-737,rent,House,Orchid Park,3,3,1400,Semi-furnished,17,30500,2025-10-07,2025-11-29
+TXN-738,rent,Builder Floor,Rose Enclave,2,1,1144,Semi-furnished,17,20500,2026-02-16,2026-03-25
+TXN-739,rent,Builder Floor,Rose Enclave,2,1,980,Furnished,23,29000,2025-03-16,2025-04-19
+TXN-740,rent,House,Metro Heights,3,3,1263,Furnished,,27500,2025-04-01,2025-05-12
+TXN-741,rent,Builder Floor,Orchid Park,4,3,1710,Unfurnished,14,24000,2024-02-25,2024-03-10
+TXN-742,rent,Apartment,Metro Heights,2,2,1053,Semi-furnished,16,19500,2023-12-02,2024-01-10
+TXN-743,rent,Builder Floor,Lotus Gardens,3,3,1350,Unfurnished,6,30500,2025-06-12,2025-06-30
+TXN-744,rent,Apartment,Orchid Park,3,3,1370,Semi-furnished,3,34000,2025-08-20,2025-11-05
+TXN-745,rent,Builder Floor,Silver Oaks,3,3,1204,Furnished,8,19000,2025-01-23,2025-04-08
+TXN-746,rent,Builder Floor,Metro Heights,2,1,998,Unfurnished,25,17500,2026-02-03,2026-02-19
+TXN-747,rent,Apartment,Lotus Gardens,2,2,958,Furnished,23,23000,2025-08-06,2025-09-26
+TXN-748,rent,Builder Floor,Royal Avenue,2,1,1052,Furnished,5,35500,2024-06-19,2024-07-20
+TXN-749,rent,House,Silver Oaks,2,1,1000,Furnished,1,20500,2025-12-12,2026-01-03
+TXN-750,rent,Builder Floor,Metro Heights,2,2,1041,Semi-furnished,24,23000,2026-03-01,2026-04-14
+TXN-751,rent,Apartment,Orchid Park,4,4,1735,Furnished,24,35500,2023-12-17,2024-01-21
+TXN-752,rent,Builder Floor,Royal Avenue,1,1,724,Furnished,1,25500,2024-01-28,2024-03-11
+TXN-753,rent,House,Silver Oaks,3,3,1539,Furnished,10,38000,2025-01-25,2025-03-05
+TXN-754,rent,House,Rose Enclave,1,1,788,Semi-furnished,21,21500,2026-04-27,2026-05-25
+TXN-755,rent,Builder Floor,Sunrise Colony,4,4,1550,Semi-furnished,7,31500,2025-09-13,2026-02-05
+TXN-756,rent,Apartment,Silver Oaks,2,2,1073,Semi-furnished,10,15000,2024-02-02,2024-04-18
+TXN-757,rent,Apartment,Orchid Park,3,2,1328,Semi-furnished,8,28500,2026-08-13,2026-09-14
+TXN-758,rent,Apartment,Silver Oaks,3,3,1330,Semi-furnished,24,17000,2024-11-30,2025-01-16
+TXN-759,rent,House,Rose Enclave,2,1,1063,Unfurnished,20,29500,2026-08-16,2026-10-08
+TXN-760,rent,Builder Floor,Lotus Gardens,3,3,1405,Semi-furnished,2,39000,2025-07-21,2025-09-22
+TXN-761,rent,House,Sunrise Colony,1,1,586,Semi-furnished,3,9000,2026-02-20,2026-04-12
+TXN-762,rent,Builder Floor,Lotus Gardens,4,3,1607,Semi-furnished,6,41500,2024-01-20,2024-02-25
+TXN-763,rent,Builder Floor,Orchid Park,2,1,880,Furnished,5,18500,2026-03-03,2026-05-20
+TXN-764,rent,Apartment,Orchid Park,4,4,1647,Unfurnished,14,27500,2024-10-19,2025-01-22
+TXN-765,rent,House,Orchid Park,2,1,1118,Unfurnished,4,20500,2024-06-29,2024-08-24
+TXN-766,rent,House,Metro Heights,4,4,1713,Unfurnished,7,31500,2025-06-13,2025-07-01
+TXN-767,rent,Apartment,Orchid Park,2,1,988,Semi-furnished,22,17000,2026-04-13,2026-05-16
+TXN-768,rent,Apartment,Royal Avenue,4,4,1486,Furnished,10,48500,2026-09-27,2026-11-07
+TXN-769,rent,House,Sunrise Colony,2,2,1029,Semi-furnished,17,20000,2026-06-23,2026-07-20
+TXN-770,rent,House,Metro Heights,2,2,980,Furnished,22,21500,2024-01-08,2024-02-13
+TXN-771,rent,Apartment,Royal Avenue,3,3,1319,Unfurnished,8,39500,2025-04-25,2025-07-07
+TXN-772,rent,Builder Floor,Orchid Park,2,1,987,Furnished,1,20500,2023-11-04,2024-01-03
+TXN-773,rent,Builder Floor,Orchid Park,2,1,931,Furnished,21,18000,2025-09-08,2025-12-28
+TXN-774,rent,Builder Floor,Metro Heights,2,2,1110,Furnished,0,29500,2025-11-17,2026-01-08
+TXN-775,rent,House,Lotus Gardens,4,3,1658,Unfurnished,16,35000,2025-08-12,2025-09-16
+TXN-776,rent,Apartment,Royal Avenue,2,2,1016,Furnished,5,29000,2026-05-14,2026-06-18
+TXN-777,rent,Apartment,Orchid Park,1,1,623,Furnished,1,14500,2025-07-19,2025-08-11
+TXN-778,rent,House,Royal Avenue,2,1,1016,Unfurnished,12,24500,2024-01-26,2024-02-12
+TXN-779,rent,House,Lotus Gardens,2,1,1038,Semi-furnished,11,25000,2025-02-20,2025-04-17
+TXN-780,rent,Apartment,Sunrise Colony,1,1,560,Furnished,25,9500,2025-04-11,2025-05-29
+TXN-781,rent,House,Silver Oaks,2,1,1049,Semi-furnished,0,18500,2025-02-15,2025-03-05
+TXN-782,rent,House,Sunrise Colony,2,1,920,Unfurnished,12,16000,2024-06-07,2024-06-24
+TXN-783,rent,House,Rose Enclave,4,3,1691,Furnished,16,51000,2024-12-24,2025-03-14
+TXN-784,rent,Apartment,Orchid Park,2,2,957,Semi-furnished,18,17500,2025-08-11,2025-08-30
+TXN-785,rent,House,Sunrise Colony,1,1,629,Unfurnished,14,9500,2025-02-08,2025-02-21
+TXN-786,rent,House,Royal Avenue,1,1,724,Furnished,18,22000,2025-01-03,2025-01-28
+TXN-787,rent,House,Rose Enclave,1,1,726,Furnished,9,21500,2026-09-28,2026-10-30
+TXN-788,rent,Apartment,Canal View,2,2,898,Furnished,13,12500,2024-10-15,2024-11-11
+TXN-789,rent,House,Royal Avenue,3,3,1510,Furnished,17,50000,2024-07-22,2024-08-06
+TXN-790,rent,House,Sunrise Colony,2,1,988,Unfurnished,4,17000,2025-08-17,2025-09-29
+TXN-791,rent,Builder Floor,Orchid Park,4,3,1648,Semi-furnished,13,29000,2025-04-11,2025-06-05
+TXN-792,rent,Apartment,Metro Heights,2,2,1065,Unfurnished,3,17500,2024-02-12,2024-02-25
+TXN-793,rent,House,Metro Heights,2,1,1063,Furnished,19,27000,2025-01-10,2025-03-20
+TXN-794,rent,House,Silver Oaks,3,3,1424,Unfurnished,7,24000,2025-09-25,2025-11-03
+TXN-795,rent,House,Royal Avenue,3,2,1319,Furnished,4,47500,2026-05-28,2026-07-23
+TXN-796,rent,Builder Floor,Royal Avenue,2,1,1102,Semi-furnished,5,30500,2026-05-30,2026-07-05
+TXN-797,rent,Apartment,Sunrise Colony,4,4,1837,Unfurnished,6,31000,2026-02-24,2026-03-25
+TXN-798,rent,Builder Floor,Rose Enclave,2,2,870,Unfurnished,,20500,2024-11-21,2025-01-25
+TXN-799,rent,Apartment,Sunrise Colony,2,2,1102,Semi-furnished,2,24000,2026-07-04,2026-08-23
+TXN-800,rent,Apartment,Sunrise Colony,2,1,954,Semi-furnished,14,15500,2026-02-07,2026-02-25

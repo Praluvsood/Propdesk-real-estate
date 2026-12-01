@@ -36,7 +36,6 @@ def create_app(config_object=None):
         return render_template("page.html", title="Dashboard", active="Dashboard")
 
     pages = {
-        "/rent": "Rent",
         "/pricing": "Pricing",
         "/ai-assistant": "AI Assistant",
         "/about": "About",
@@ -52,8 +51,10 @@ def create_app(config_object=None):
     from .routes.listings import listings_bp
     from .routes.requirements import requirements_bp
     from .routes.enquiries import enquiries_bp
+    from .routes.rentals import rentals_bp
     app.register_blueprint(listings_bp)
     app.register_blueprint(requirements_bp)
     app.register_blueprint(enquiries_bp)
+    app.register_blueprint(rentals_bp)
 
     return app

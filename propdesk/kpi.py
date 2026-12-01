@@ -1,4 +1,32 @@
-"""Pure enquiry KPI calculations for Module 5."""
+"""Pure KPI calculations for PropDesk."""
+
+from datetime import date
+
+
+def collection_rate(charges, *, year, month, as_of):
+    """Payments received against charges due in a month, as a percentage."""
+    if isinstance(as_of, str):
+        as_of = date.fromisoformat(as_of)
+    rows = [charge for charge in charges if charge.due_date.year == year
+            and charge.due_date.month == month and charge.due_date <= as_of]
+    due = sum(charge.amount_due for charge in rows)
+    if due <= 0:
+        return None
+    return sum(payment.amount for charge in rows for payment in charge.payments) / due * 100
+
+
+def vacancy(properties):
+    """Return vacancy and occupancy percentages and counts for eligible rentals."""
+    eligible = [p for p in properties if p.transaction_type == "rent"
+                and p.status in ("Available", "Under Offer", "Let")]
+    if not eligible:
+        return {"vacancy_rate": None, "occupancy": None, "vacant": 0,
+                "let": 0, "eligible": 0}
+    vacant = sum(p.status in ("Available", "Under Offer") for p in eligible)
+    let = sum(p.status == "Let" for p in eligible)
+    return {"vacancy_rate": vacant / len(eligible) * 100,
+            "occupancy": let / len(eligible) * 100,
+            "vacant": vacant, "let": let, "eligible": len(eligible)}
 
 
 def conversion_rate(enquiries, *, start=None, end=None):

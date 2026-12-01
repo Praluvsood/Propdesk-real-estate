@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-3"><label class="form-label" for="locality">Locality</label><select class="form-select" id="locality" name="locality"><option value="">All localities</option>{% for value in localities %}<option value="{{ value }}" {% if filters.locality==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><label class="form-label" for="property_type">Property type</label><select class="form-select" id="property_type" name="property_type"><option value="">All property types</option>{% for value in ['Apartment','Builder Floor','House'] %}<option value="{{ value }}" {% if filters.property_type==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="start">From</label><input class="form-control" id="start" type="date" name="start" value="{{ filters.start }}"></div>
+  <div class="col-md-2"><label class="form-label" for="end">To</label><input class="form-control" id="end" type="date" name="end" value="{{ filters.end }}"></div>
+  <div class="col-md-2 align-self-end"><button class="btn btn-primary">Apply filters</button> <a class="btn btn-outline-secondary" href="{{ url_for('dashboard.index') }}">Clear</a></div>
+</form>
+{% if not has_data %}<div class="alert alert-secondary">No dashboard data matches these filters. Try a different locality, property type, or date range.</div>{% endif %}
+<h2 class="h4">Overview</h2><div class="row g-3 mb-4">
+{% for label,key in [('Active listings','active_listings'),('Sale listings','sale_listings'),('Rent listings','rent_listings'),('Total enquiries','total_enquiries'),('Won deals','won_deals'),('Rent due this month','rent_due_month'),('Total overdue','overdue_total')] %}
+<div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="text-muted small">{{ label }}</div><div class="fs-4">{% if overview[key] is none %}n/a{% elif key in ['rent_due_month','overdue_total'] %}₹{{ '{:,}'.format(overview[key]) }}{% else %}{{ overview[key] }}{% endif %}</div></div></div></div>
+{% endfor %}</div>
+<div class="row g-4">
+<section class="col-lg-6"><h2 class="h5">Locality pricing</h2><p class="text-muted small">Median transaction final amount divided by area in sq ft, by locality.</p><div id="prices"></div></section>
+<section class="col-lg-6"><h2 class="h5">Rental yield</h2><p class="text-muted small">Median of asking monthly rent × 12 ÷ market value estimate × 100, by locality.</p><div id="yield"></div></section>
+<section class="col-lg-6"><h2 class="h5">Sales pipeline</h2><p class="text-muted small">Funnel counts enquiries with a stage event; step conversion is next stage reached ÷ current stage reached.</p><div id="funnel"></div><p>Conversion: <strong>{{ 'n/a' if pipeline.conversion is none else '%.1f%%'|format(pipeline.conversion) }}</strong> · Days to close mean: <strong>{{ 'n/a' if pipeline.days_to_close.mean is none else '%.1f'|format(pipeline.days_to_close.mean) }}</strong> · median: <strong>{{ 'n/a' if pipeline.days_to_close.median is none else '%.1f'|format(pipeline.days_to_close.median) }}</strong></p><p class="text-muted small">Conversion formula: Won enquiries ÷ all enquiries × 100; days to close is closed timestamp minus created timestamp.</p><div id="sources"></div><p class="text-muted small">Conversion by source: Won enquiries from a source ÷ all enquiries from that source × 100.</p></section>
+<section class="col-lg-6"><h2 class="h5">Days on market by locality</h2><p class="text-muted small">Mean and median of deal date minus listing date, in days.</p><div id="market-days"></div></section>
+<section class="col-lg-6"><h2 class="h5">Rent collection</h2><p class="text-muted small">Payments received against charges due in each month ÷ total amount due × 100.</p><div id="collection"></div></section>
+<section class="col-lg-6"><h2 class="h5">Overdue ageing</h2><p class="text-muted small">Sum of outstanding amounts by overdue days: 1–30, 31–60, 61–90, and 90+.</p><div id="ageing"></div></section>
+<section class="col-lg-6"><h2 class="h5">Vacancy and occupancy</h2><p class="text-muted small">Vacant eligible rentals ÷ eligible rentals and Let rentals ÷ eligible rentals, each × 100.</p><div id="vacancy"></div></section>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+const prices={{ prices|tojson }}, yields={{ yields|tojson }}, pipeline={{ pipeline|tojson }}, marketDays={{ market_days|tojson }}, months={{ months|tojson }}, rent={{ rent|tojson }};
+const chart=(id,data,layout={})=>Plotly.newPlot(id,data,{margin:{t:10,r:10,b:55,l:55},...layout},{responsive:true,displayModeBar:false});
+const locality=Object.keys(prices.sale);
+chart('prices',[{type:'bar',name:'Sale ₹/sq ft',x:locality,y:locality.map(k=>prices.sale[k]),connectgaps:false},{type:'bar',name:'Rent ₹/sq ft',x:locality,y:locality.map(k=>prices.rent[k]),connectgaps:false}],{barmode:'group'});
+chart('yield',[{type:'bar',x:Object.keys(yields),y:Object.values(yields),name:'Gross yield %'}]);
+const stages=Object.keys(pipeline.funnel.reached);
+chart('funnel',[{type:'funnel',y:stages,x:stages.map(k=>pipeline.funnel.reached[k]),textinfo:'value+percent initial'}]);
+chart('sources',[{type:'bar',x:Object.keys(pipeline.sources),y:Object.values(pipeline.sources).map(v=>v.conversion_rate),name:'Conversion %'}]);
+chart('market-days',[{type:'bar',name:'Mean',x:Object.keys(marketDays),y:Object.values(marketDays).map(v=>v.mean)},{type:'bar',name:'Median',x:Object.keys(marketDays),y:Object.values(marketDays).map(v=>v.median)}],{barmode:'group'});
+chart('collection',[{type:'bar',x:Object.keys(months),y:Object.values(months),name:'Collection rate %'}]);
+chart('ageing',[{type:'bar',x:Object.keys(rent.ageing),y:Object.values(rent.ageing),name:'Overdue ₹'}]);
+chart('vacancy',[{type:'bar',x:['Vacancy','Occupancy'],y:[rent.vacancy.vacancy_rate,rent.vacancy.occupancy],name:'Rate %'}]);
+</script>
+{% endblock %}

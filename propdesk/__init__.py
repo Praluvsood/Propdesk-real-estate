@@ -31,10 +31,6 @@ def create_app(config_object=None):
     def health():
         return {"status": "ok", "application": "PropDesk"}
 
-    @app.get("/")
-    def home():
-        return render_template("page.html", title="Dashboard", active="Dashboard")
-
     pages = {
         "/pricing": "Pricing",
         "/ai-assistant": "AI Assistant",
@@ -52,6 +48,8 @@ def create_app(config_object=None):
     from .routes.requirements import requirements_bp
     from .routes.enquiries import enquiries_bp
     from .routes.rentals import rentals_bp
+    from .routes.dashboard import dashboard_bp
+    app.register_blueprint(dashboard_bp)
     app.register_blueprint(listings_bp)
     app.register_blueprint(requirements_bp)
     app.register_blueprint(enquiries_bp)

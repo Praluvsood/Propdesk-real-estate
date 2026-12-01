@@ -1,10 +1,12 @@
 import re
 from datetime import date
+from datetime import datetime
 
-from flask import Blueprint, render_template, request
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from ..ai import ALLOWED, parse_search, validate_filters
+from ..ai import ALLOWED, approve_description, discard_description, generate_description, parse_search, validate_filters
 from ..config import get_as_of
+from ..extensions import db
 from ..models import Property
 
 ai_bp = Blueprint("ai", __name__)
@@ -17,6 +19,12 @@ def assistant():
     message = ""
     properties = []
     searched = request.method == "POST"
+    description_prop = None
+    description_draft = ""
+    if request.method == "GET" and request.args.get("draft"):
+        description_prop = Property.query.filter_by(code=request.args["draft"], description_status="draft").first()
+        if description_prop:
+            description_draft = description_prop.description or ""
     if searched:
         parsed = parse_search(text)
         has_locality = "locality" in parsed
@@ -68,4 +76,50 @@ def assistant():
         if not message:
             message = "Search filters use the built-in parser; no API key is required."
     return render_template("ai/search.html", title="AI Assistant", active="AI Assistant", text=text,
-                           filters=filters, properties=properties, searched=searched, message=message)
+                           filters=filters, properties=properties, searched=searched, message=message,
+                           description_prop=description_prop, description_draft=description_draft,
+                           listing_properties=Property.query.order_by(Property.code).all())
+
+
+@ai_bp.post("/ai-assistant/descriptions")
+def make_description():
+    prop = Property.query.filter_by(code=request.form.get("property_code", "")).first_or_404()
+    if prop.description_status == "approved":
+        flash("An approved description cannot be replaced.", "warning")
+        return redirect(url_for("listings.detail", code=prop.code))
+    prop.description = generate_description(prop, request.form.get("amenities", ""))
+    prop.description_status = "draft"
+    prop.description_approved_at = None
+    db.session.commit()
+    flash("Description draft generated. Review and edit it before approval.", "success")
+    return redirect(url_for("ai.assistant", draft=prop.code))
+
+
+@ai_bp.post("/ai-assistant/descriptions/<code>/approve")
+def approve_description_route(code):
+    prop = Property.query.filter_by(code=code).first_or_404()
+    try:
+        description = request.form.get("description", "").strip()
+        if not description:
+            raise ValueError("Description cannot be empty.")
+        prop.description = description
+        approve_description(prop, datetime.now())
+        db.session.commit()
+        flash("Description approved.", "success")
+    except ValueError as exc:
+        db.session.rollback()
+        flash(str(exc), "danger")
+    return redirect(url_for("listings.detail", code=code))
+
+
+@ai_bp.post("/ai-assistant/descriptions/<code>/discard")
+def discard_description_route(code):
+    prop = Property.query.filter_by(code=code).first_or_404()
+    try:
+        discard_description(prop)
+        db.session.commit()
+        flash("Description draft discarded.", "success")
+    except ValueError as exc:
+        db.session.rollback()
+        flash(str(exc), "danger")
+    return redirect(url_for("listings.detail", code=code))

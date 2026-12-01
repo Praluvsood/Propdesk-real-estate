@@ -18,4 +18,14 @@
 </form>
 {% if message %}<div class="alert alert-info">{{ message }}</div>{% endif %}
 {% if searched %}<h2 class="h4">Matching properties</h2>{% if properties %}<div class="table-responsive"><table class="table"><thead><tr><th>Property</th><th>Type</th><th>Locality</th><th>Beds</th><th>Amount</th><th>Status</th></tr></thead><tbody>{% for p in properties %}<tr><td>{{ p.code }}</td><td>{{ p.transaction_type|title }} {{ p.property_type }}</td><td>{{ p.locality }}</td><td>{{ p.bedrooms }}</td><td>₹{{ '{:,}'.format(p.asking_rent if p.transaction_type=='rent' else p.asking_price) }}</td><td>{{ p.status }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No matching available properties.</p>{% endif %}{% endif %}
+<hr class="my-5"><h2>Description drafts</h2>
+<form method="post" action="{{ url_for('ai.make_description') }}" class="row g-2 mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><label class="form-label" for="property_code">Property</label><select class="form-select" id="property_code" name="property_code" required>{% for p in listing_properties %}<option value="{{ p.code }}">{{ p.code }} — {{ p.property_type }}, {{ p.locality }}{% if p.description_status == 'approved' %} (approved){% endif %}</option>{% endfor %}</select></div>
+  <div class="col-md-6"><label class="form-label" for="amenities">Optional amenity text</label><input class="form-control" id="amenities" name="amenities" maxlength="500"></div>
+  <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary">Generate</button></div>
+</form>
+{% if description_prop %}<h3 class="h5">Draft for {{ description_prop.code }}</h3>
+<form method="post" action="{{ url_for('ai.approve_description_route', code=description_prop.code) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea class="form-control mb-2" name="description" rows="5">{{ description_draft }}</textarea><button class="btn btn-success">Approve</button></form>
+<form method="post" action="{{ url_for('ai.discard_description_route', code=description_prop.code) }}" class="mt-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger">Discard</button></form>{% endif %}
 {% endblock %}

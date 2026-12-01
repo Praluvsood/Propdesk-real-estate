@@ -1,7 +1,60 @@
-"""Safe deterministic natural-language property search parsing."""
+"""Safe description drafts and deterministic natural-language search parsing."""
+import os
 import re
 
 from .seed import LOCALITIES
+
+DESCRIPTION_FIELDS = ("transaction_type", "property_type", "bedrooms", "bathrooms", "area_sqft",
+                      "locality", "furnishing", "age_years", "asking_price", "asking_rent")
+TEMPLATE_LABEL = "Template draft (no AI model used)"
+
+
+def build_description_prompt(prop, amenities=""):
+    """Build a Gemini prompt from an explicit allowlist of non-personal listing fields."""
+    fields = {name: getattr(prop, name, None) for name in DESCRIPTION_FIELDS}
+    return ("Write a concise property listing description using only the supplied facts. "
+            "Do not invent amenities, distances, nearby places, or facilities. Do not add facts not supplied.\n"
+            f"Property fields: {fields}\nUser-provided amenity text: {amenities.strip()}")
+
+
+def generate_description(prop, amenities=""):
+    """Generate an unapproved description using Gemini when configured, else a labelled template."""
+    prompt = build_description_prompt(prop, amenities)
+    key, model = os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_MODEL")
+    if key and model:
+        try:
+            from google import genai
+            response = genai.Client(api_key=key).models.generate_content(model=model, contents=prompt)
+            result = (response.text or "").strip()
+            if result:
+                return result
+        except Exception:
+            pass
+    room_text = f"{prop.bedrooms} bedroom, {prop.bathrooms} bathroom"
+    amount = prop.asking_price if prop.transaction_type == "sale" else prop.asking_rent
+    amount_label = "asking price" if prop.transaction_type == "sale" else "monthly rent"
+    facts = f"{prop.property_type} in {prop.locality}, {room_text}, {prop.area_sqft} sq ft, {prop.furnishing.lower()} furnishing."
+    if amount:
+        facts += f" {amount_label.title()}: ₹{amount:,}."
+    if amenities.strip():
+        facts += f" User-provided amenities: {amenities.strip()}."
+    return f"{TEMPLATE_LABEL}\n\n{facts}"
+
+
+def approve_description(prop, approved_at):
+    """Approve a current draft; reject every other status."""
+    if prop.description_status != "draft":
+        raise ValueError("Only a draft description can be approved.")
+    prop.description_status = "approved"
+    prop.description_approved_at = approved_at
+
+
+def discard_description(prop):
+    if prop.description_status != "draft":
+        raise ValueError("Only a draft description can be discarded.")
+    prop.description = None
+    prop.description_status = "none"
+    prop.description_approved_at = None
 
 ALLOWED = {"transaction_type", "property_type", "bedrooms", "locality", "max_amount", "min_amount", "vacant_this_month"}
 PROPERTY_TYPES = {"apartment": "Apartment", "flat": "Apartment", "house": "House", "builder floor": "Builder Floor"}

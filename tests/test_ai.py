@@ -1,4 +1,9 @@
-from propdesk.ai import parse_search, validate_filters
+from datetime import date, datetime
+
+import pytest
+
+from propdesk.ai import (approve_description, build_description_prompt, discard_description,
+                         generate_description, parse_search, validate_filters)
 from propdesk.extensions import db
 from propdesk.models import Property
 from propdesk.seed import _property_and_requirement_rows
@@ -45,3 +50,48 @@ def test_unknown_locality_message_and_no_api_key_page(app, client, monkeypatch):
     assert response.status_code == 200
     assert b"locality is not in the demo list" in response.data
     assert client.get("/ai-assistant").status_code == 200
+
+
+def _description_property():
+    return Property(code="PROP-900", transaction_type="sale", property_type="Apartment", bedrooms=2,
+                    bathrooms=1, area_sqft=800, locality="Rose Enclave", furnishing="Furnished",
+                    status="Available", listed_on=date(2026, 1, 1),
+                    available_from=date(2026, 1, 1), asking_price=5000000)
+
+
+def test_description_template_prompt_and_approval_lifecycle(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    prop = _description_property()
+    draft = generate_description(prop, "Balcony")
+    assert draft.startswith("Template draft (no AI model used)")
+    prop.description, prop.description_status = draft, "draft"
+    assert "tenant" not in build_description_prompt(prop).lower()
+    approved = datetime(2026, 12, 2, 12, 0)
+    approve_description(prop, approved)
+    assert prop.description_status == "approved"
+    assert prop.description_approved_at == approved
+    with pytest.raises(ValueError):
+        approve_description(prop, approved)
+    with pytest.raises(ValueError):
+        discard_description(prop)
+
+
+def test_discarded_description_cannot_be_approved():
+    prop = _description_property()
+    prop.description, prop.description_status = "Draft", "draft"
+    discard_description(prop)
+    assert prop.description is None and prop.description_status == "none"
+    with pytest.raises(ValueError):
+        approve_description(prop, datetime(2026, 12, 2))
+
+
+def test_description_draft_is_not_public(app, client):
+    prop = _description_property()
+    prop.description, prop.description_status = "Secret draft", "draft"
+    with app.app_context():
+        db.session.add(prop)
+        db.session.commit()
+    response = client.get("/properties/PROP-900")
+    assert response.status_code == 200
+    assert b"Secret draft" not in response.data

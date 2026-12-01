@@ -5,6 +5,7 @@ from ..extensions import db
 from ..kpi import conversion_rate, days_to_close
 from ..models import Enquiry, Property, Requirement, StageEvent
 from ..pipeline import STAGES, advance, create_enquiry, mark_lost
+from ..leadscore import evaluate, score_enquiry
 
 enquiries_bp = Blueprint("enquiries", __name__)
 SOURCES = ("Walk-in", "Referral", "Website", "Social Media", "Newspaper")
@@ -27,11 +28,13 @@ def index():
         filters["q"] = code
     enquiries = query.order_by(Enquiry.created_at.desc(), Enquiry.code).all()
     all_rows = Enquiry.query.all()
+    score_result = evaluate(all_rows)
+    score_by_id = {item["id"]: item["score"] for item in score_result["scores"]}
     total = len(all_rows)
     counts = {outcome: sum(row.outcome == outcome for row in all_rows) for outcome in ("Open", "Won", "Lost")}
     return render_template("enquiries/index.html", title="Enquiries", active="Enquiries",
                            enquiries=enquiries, filters=filters, total=total,
-                           open_count=counts["Open"], won_count=counts["Won"], lost_count=counts["Lost"],
+                           open_count=counts["Open"], won_count=counts["Won"], lost_count=counts["Lost"], score_by_id=score_by_id,
                            conversion=conversion_rate(all_rows), avg_days=days_to_close(all_rows))
 
 
@@ -74,8 +77,9 @@ def detail(code):
     enquiry = Enquiry.query.filter_by(code=code).first_or_404()
     events = StageEvent.query.filter_by(enquiry_id=enquiry.id).order_by(StageEvent.changed_at, StageEvent.id).all()
     next_stage = STAGES[STAGES.index(enquiry.stage) + 1] if enquiry.outcome == "Open" and enquiry.stage in STAGES[:-1] else None
+    score_result = evaluate(Enquiry.query.all())
     return render_template("enquiries/detail.html", title=code, active="Enquiries", enquiry=enquiry,
-                           events=events, next_stage=next_stage)
+                           events=events, next_stage=next_stage, score=score_enquiry(enquiry), score_info=score_result)
 
 
 @enquiries_bp.post("/enquiries/<code>/advance")

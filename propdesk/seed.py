@@ -12,8 +12,9 @@ import numpy as np
 from sqlalchemy import delete
 
 from . import create_app
+from .config import get_as_of
 from .extensions import db
-from .models import Property, PropertyPhoto, Requirement, Transaction
+from .models import Lease, Payment, Property, PropertyPhoto, RentCharge, Requirement, Tenant, Transaction
 
 LOCALITIES = {
     "Rose Enclave": (8200, 24), "Lotus Gardens": (7600, 22),
@@ -175,10 +176,79 @@ def _transaction_rows():
     return rows
 
 
+def _rent_rows(property_rows):
+    """Build deterministic tenant, lease, charge, and payment records."""
+    as_of = get_as_of()
+    rng = random.Random(42)
+    rent_properties = [row for row in property_rows if row["transaction_type"] == "rent"]
+    let_properties = [row for row in rent_properties if row["status"] == "Let"]
+    available_properties = [row for row in rent_properties if row["status"] == "Available"]
+    due_days = (1, 5, 7, 10)
+    tenants = [{"ref": f"TEN-{i:03d}"} for i in range(1, 45)]
+    leases, charges, payments = [], [], []
+    # 26 reliable, 4 late, 2 partial, then 4 delinquent active leases.
+    profiles = ["reliable"] * 26 + ["late"] * 4 + ["partial"] * 2 + ["delinquent"] * 4
+    # Three leases end within 60 days of the default as-of date.
+    active_starts = [date(2026, 1, 31)] * 3
+    active_starts += [date(2025, 6, 1) + timedelta(days=30 * (i % 16)) for i in range(33)]
+
+    def months_between(start, end):
+        year, month = start.year, start.month
+        while (year, month) <= (end.year, end.month):
+            yield year, month
+            month += 1
+            if month == 13:
+                year, month = year + 1, 1
+
+    for i, prop in enumerate(let_properties):
+        start = active_starts[i]
+        # Keep generated dates valid if AS_OF_DATE is overridden.
+        end = start.replace(year=start.year + 1) - timedelta(days=1)
+        due_day = due_days[i % len(due_days)]
+        code = f"LEASE-{i + 1:03d}"
+        leases.append(dict(code=code, property_code=prop["code"], tenant_ref=tenants[i]["ref"],
+                           monthly_rent=prop["asking_rent"], deposit=prop["asking_rent"] * 2,
+                           start_date=start, end_date=end, due_day=due_day, status="Active"))
+        for year, month in months_between(start, end):
+            due = date(year, month, due_day)
+            charge = dict(lease_code=code, due_date=due, amount_due=prop["asking_rent"])
+            charges.append(charge)
+            if due > as_of:
+                continue
+            profile = profiles[i]
+            if profile == "delinquent" and due >= as_of - timedelta(days=95):
+                continue
+            if profile == "partial" and due < as_of and month % 2 == 0:
+                pay_date = min(as_of, due + timedelta(days=rng.randint(1, 5)))
+                payments.append(dict(lease_code=code, due_date=due,
+                                     amount=max(1, prop["asking_rent"] * rng.randint(40, 80) // 100), paid_on=pay_date))
+            else:
+                delay = rng.randint(0, 5) if profile == "reliable" else (rng.randint(8, 25) if profile == "late" else 0)
+                paid_on = due + timedelta(days=delay)
+                if paid_on <= as_of:
+                    payments.append(dict(lease_code=code, due_date=due, amount=prop["asking_rent"], paid_on=paid_on))
+
+    for i, prop in enumerate(available_properties[:8]):
+        end = date(2026, 5, 31) - timedelta(days=30 * i)
+        start = end.replace(year=end.year - 1) + timedelta(days=1)
+        due_day = due_days[(i + 1) % len(due_days)]
+        code = f"LEASE-{36 + i + 1:03d}"
+        tenant_index = 36 + i
+        leases.append(dict(code=code, property_code=prop["code"], tenant_ref=tenants[tenant_index]["ref"],
+                           monthly_rent=prop["asking_rent"], deposit=prop["asking_rent"] * 2,
+                           start_date=start, end_date=end, due_day=due_day, status="Expired"))
+        for year, month in months_between(start, end):
+            due = date(year, month, due_day)
+            charges.append(dict(lease_code=code, due_date=due, amount_due=prop["asking_rent"]))
+            payments.append(dict(lease_code=code, due_date=due, amount=prop["asking_rent"], paid_on=min(as_of, due + timedelta(days=3))))
+    return tenants, leases, charges, payments
+
+
 def seed_database():
     app = create_app()
     rows = _transaction_rows()
     property_rows, photo_rows, requirement_rows = _property_and_requirement_rows()
+    tenant_rows, lease_rows, charge_rows, payment_rows = _rent_rows(property_rows)
     with app.app_context():
         db.drop_all()
         db.create_all()
@@ -192,6 +262,29 @@ def seed_database():
                                          url=row["url"], sort_order=row["sort_order"])
                            for row in photo_rows)
         db.session.add_all(Requirement(**row) for row in requirement_rows)
+        tenant_models = [Tenant(**row) for row in tenant_rows]
+        db.session.add_all(tenant_models)
+        db.session.flush()
+        tenant_by_ref = {tenant.ref: tenant for tenant in tenant_models}
+        lease_models = [Lease(code=row["code"], property_id=by_code[row["property_code"]].id,
+                              tenant_id=tenant_by_ref[row["tenant_ref"]].id,
+                              monthly_rent=row["monthly_rent"], deposit=row["deposit"],
+                              start_date=row["start_date"], end_date=row["end_date"],
+                              due_day=row["due_day"], status=row["status"])
+                        for row in lease_rows]
+        db.session.add_all(lease_models)
+        db.session.flush()
+        lease_by_code = {lease.code: lease for lease in lease_models}
+        charge_models = [RentCharge(lease_id=lease_by_code[row["lease_code"]].id,
+                                    due_date=row["due_date"], amount_due=row["amount_due"])
+                         for row in charge_rows]
+        db.session.add_all(charge_models)
+        db.session.flush()
+        charge_by_key = {(lease.code, charge.due_date): charge
+                         for lease in lease_models for charge in lease.rent_charges}
+        db.session.add_all(Payment(charge_id=charge_by_key[(row["lease_code"], row["due_date"])].id,
+                                   amount=row["amount"], paid_on=row["paid_on"])
+                           for row in payment_rows)
         db.session.commit()
     output = Path(__file__).resolve().parent.parent / "data" / "synthetic"
     output.mkdir(parents=True, exist_ok=True)
@@ -203,7 +296,9 @@ def seed_database():
         for row in rows:
             writer.writerow({k: v for k, v in {**row, "listed_on": row["listed_on"].isoformat(), "deal_date": row["deal_date"].isoformat()}.items() if k in fields})
     for filename, records in (("properties.csv", property_rows), ("property_photos.csv", photo_rows),
-                              ("requirements.csv", requirement_rows)):
+                              ("requirements.csv", requirement_rows), ("tenants.csv", tenant_rows),
+                              ("leases.csv", lease_rows), ("rent_charges.csv", charge_rows),
+                              ("payments.csv", payment_rows)):
         with (output / filename).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(records[0]))
             writer.writeheader()
@@ -217,7 +312,10 @@ def seed_database():
              "rent_multipliers": {"type": {k:v for k,v in zip(PROPERTY_TYPES, TYPE_MULT["rent"])}, "furnishing": {k:v for k,v in zip(FURNISHINGS,FURN_MULT["rent"])}, "age": "max(0.85, 1 - 0.004*age)", "monthly_growth": 1.003, "noise": "lognormal(0, 0.09)"},
              "outliers": {"share": .02, "multipliers": [1.35, .70]}, "missing_age_share": .03,
              "counts": {"sale": 400, "rent": 400, "Canal View sale": 10, "Canal View rent": 10},
-             "deal_date_range": ["2024-01-01", "2026-11-30"], "days_on_market": "clip(round(gamma(shape=3, scale=14)),7,150); multiply Canal View days by 1.5", "rounding_rupees": {"sale": 1000, "rent": 500}}
+             "deal_date_range": ["2024-01-01", "2026-11-30"], "days_on_market": "clip(round(gamma(shape=3, scale=14)),7,150); multiply Canal View days by 1.5", "rounding_rupees": {"sale": 1000, "rent": 500},
+             "rentals": {"tenants": 44, "active_leases": 36, "expired_leases": 8,
+                         "active_payment_profiles": {"reliable": 26, "late": 4, "partial": 2, "delinquent": 4},
+                         "charges": "one per lease month, due on lease due_day", "as_of_date": get_as_of().isoformat()}}
     (output / "ground_truth.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8")
     return rows
 

@@ -61,3 +61,13 @@ def test_property_and_requirement_generator_structure():
     assert all(photo["url"].startswith(f"/placeholder/{photo['property_code']}/") and photo["url"].endswith(".svg") for photo in photos)
     assert sum(r["transaction_type"] == "sale" for r in requirements) == 60
     assert sum(r["transaction_type"] == "rent" for r in requirements) == 40
+
+
+def test_seeded_requirements_have_expected_match_coverage():
+    from types import SimpleNamespace
+    from propdesk.matching import match_requirement
+    properties, _, requirements = _property_and_requirement_rows()
+    property_models = [SimpleNamespace(**row) for row in properties]
+    counts = [len(match_requirement(SimpleNamespace(**req), property_models)) for req in requirements]
+    assert sum(count > 0 for count in counts) >= 30
+    assert sum(count == 0 for count in counts) >= 5

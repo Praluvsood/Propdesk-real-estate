@@ -24,7 +24,7 @@ tests/   data/synthetic/   docs/
 ## 2. Tables
 **properties**: id PK; code UNIQUE; transaction_type; property_type; bedrooms INT>=1; bathrooms INT>=1; area_sqft INT>0; locality; furnishing; age_years INT NULL>=0; asking_price INT NULL (sale only); asking_rent INT NULL (rent only); market_value_estimate INT NULL>0; status; listed_on DATE; available_from DATE; description TEXT NULL; description_status ('none','draft','approved') default 'none'; description_approved_at DATETIME NULL. CHECK: a sale row has asking_price and no asking_rent; a rent row the reverse.
 **property_photos**: id; property_id FK; url; sort_order.
-**requirements**: id; code UNIQUE; transaction_type; property_type NULL; locality NULL; bedrooms_min/max NULL; area_min/max NULL; budget_min/max NULL; needed_by DATE NULL; created_on DATE.
+**requirements**: id; code UNIQUE; transaction_type; property_type NULL; locality NULL; bedrooms_min/max NULL; area_min/max NULL; budget_min/max NULL; needed_by DATE NULL; created_on DATE; status (`Active`, `Withdrawn`, default `Active`). Withdrawn requirements remain stored and visible, but are excluded from property matching.
 **enquiries**: id; code UNIQUE; property_id FK NULL; requirement_id FK NULL; source; budget INT NULL; stage; outcome; created_at DATETIME; closed_at DATETIME NULL; first_response_hours FLOAT NULL.
 **stage_events**: id; enquiry_id FK; from_stage NULL; to_stage; changed_at DATETIME.
 **tenants**: id; ref UNIQUE.
@@ -42,7 +42,7 @@ Indexes: properties(locality,status,transaction_type); enquiries(stage,outcome);
 
 ## 4. Business rules
 ### 4.1 Matching (`matching.py`)
-A requirement matches a property iff ALL hold: same transaction_type; property status = Available; property_type equal (if requirement has one); locality equal (if set); bedrooms within [min,max] (null = unbounded); area within [min,max]; price (asking_price for sale, asking_rent for rent) within [budget_min, budget_max] (null min = 0, null max = unbounded); available_from <= needed_by (if set). Return each match with a list of human-readable reasons. Pure database fields; no AI.
+A requirement matches a property iff it is Active and ALL hold: same transaction_type; property status = Available; property_type equal (if requirement has one); locality equal (if set); bedrooms within [min,max] (null = unbounded); area within [min,max]; price (asking_price for sale, asking_rent for rent) within [budget_min, budget_max] (null min = 0, null max = unbounded); available_from <= needed_by (if set). Return each match with a list of human-readable reasons. Pure database fields; no AI. Withdrawing a requirement sets status to Withdrawn and keeps the record.
 ### 4.2 Pipeline (`pipeline.py`)
 - Creating an enquiry sets stage=Enquiry, outcome=Open, created_at, and writes event (None -> Enquiry).
 - Advance exactly one step in order Enquiry->Visit->Offer->Agreement->Closed. No skipping, no going back, no advancing a Won/Lost enquiry. Every advance writes a stage_events row. Old events are never edited or deleted.

@@ -192,6 +192,8 @@ def _property_and_requirement_rows():
                 area_min=max(1, prop["area_sqft"] - 300), area_max=prop["area_sqft"] + 300,
                 budget_min=None, budget_max=None, needed_by=None,
                 created_on=date(2026, 1, 1) + timedelta(days=i)))
+    for row in requirements:
+        row["status"] = "Active"
     return properties, photos, requirements
 
 
@@ -441,7 +443,12 @@ def print_report():
             print(f"Overdue charges {bucket}: {count}")
         for outcome in ("Won", "Lost", "Open"):
             print(f"{outcome} enquiries: {Enquiry.query.filter_by(outcome=outcome).count()}")
-        print("Requirements with a matching property: not available yet")
+        from .matching import match_requirement
+        requirements = Requirement.query.order_by(Requirement.code).all()
+        properties = Property.query.order_by(Property.code).all()
+        counts = [len(match_requirement(req, properties)) for req in requirements]
+        print(f"Requirements with a matching property: {sum(count > 0 for count in counts)} / {len(counts)}")
+        print(f"Requirements with no matching property: {sum(count == 0 for count in counts)} / {len(counts)}")
 
 
 def main():

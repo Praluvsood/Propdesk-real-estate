@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>{{ prop.code }}</h1>
+<p><strong>Status:</strong> {{ prop.status }} · {{ prop.transaction_type|title }} {{ prop.property_type }} · {{ prop.locality }} · {{ prop.bedrooms }} bedrooms / {{ prop.bathrooms }} bathrooms · {{ prop.area_sqft }} sq ft</p>
+<p><strong>Asking amount:</strong> ₹{{ '{:,}'.format(prop.asking_price if prop.transaction_type=='sale' else prop.asking_rent) }}</p>
+{% if prop.photos %}<div class="d-flex gap-3 flex-wrap">{% for photo in prop.photos %}<img src="{{ photo.url }}" width="200" alt="{{ prop.code }} photo">{% endfor %}</div>{% endif %}
+<h2 class="mt-4">Active requirements this property matches</h2>{% if requirement_matches %}<ul>{% for req,reasons in requirement_matches %}<li><a href="{{ url_for('requirements.detail',code=req.code) }}">{{ req.code }}</a> — {{ reasons|join(', ') }}</li>{% endfor %}</ul>{% else %}<p>No active requirements match this property.</p>{% endif %}
+<a class="btn btn-outline-primary" href="{{ url_for('listings.edit',code=prop.code) }}">Edit property</a> <a class="btn btn-link" href="{{ url_for('listings.index') }}">Back to properties</a>{% endblock %}

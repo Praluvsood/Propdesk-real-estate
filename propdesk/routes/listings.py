@@ -7,7 +7,8 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from sqlalchemy import or_
 
 from ..extensions import db
-from ..models import Property, PropertyPhoto
+from ..matching import match_property
+from ..models import Property, PropertyPhoto, Requirement
 
 listings_bp = Blueprint("listings", __name__)
 SALE_STATUSES = ("Available", "Under Offer", "Sold", "Withdrawn")
@@ -106,6 +107,14 @@ def index():
                            pagination=pagination, properties=pagination.items, filters=filters)
 
 
+@listings_bp.get("/properties/<code>")
+def detail(code):
+    prop = Property.query.filter_by(code=code).first_or_404()
+    requirement_matches = match_property(prop, Requirement.query.filter_by(status="Active").order_by(Requirement.code).all())
+    return render_template("properties/detail.html", title=code, active="Properties", prop=prop,
+                           requirement_matches=requirement_matches)
+
+
 @listings_bp.route("/properties/new", methods=["GET", "POST"])
 def new():
     if request.method == "POST":
@@ -125,16 +134,17 @@ def new():
 @listings_bp.route("/properties/<code>/edit", methods=["GET", "POST"])
 def edit(code):
     prop = Property.query.filter_by(code=code).first_or_404()
+    requirement_matches = match_property(prop, Requirement.query.filter_by(status="Active").order_by(Requirement.code).all())
     if request.method == "POST":
         errors = []
         values = _form_values(errors)
         if errors:
-            return render_template("properties/form.html", title=f"Edit {code}", active="Properties", errors=errors, prop=prop), 400
+            return render_template("properties/form.html", title=f"Edit {code}", active="Properties", errors=errors, prop=prop, requirement_matches=requirement_matches), 400
         for key, value in values.items(): setattr(prop, key, value)
         db.session.commit()
         flash(f"{code} was updated.", "success")
         return redirect(url_for("listings.edit", code=code))
-    return render_template("properties/form.html", title=f"Edit {code}", active="Properties", errors=[], prop=prop)
+    return render_template("properties/form.html", title=f"Edit {code}", active="Properties", errors=[], prop=prop, requirement_matches=requirement_matches)
 
 
 @listings_bp.post("/properties/<code>/status")

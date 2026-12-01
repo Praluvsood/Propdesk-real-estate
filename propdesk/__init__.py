@@ -36,7 +36,6 @@ def create_app(config_object=None):
         return render_template("page.html", title="Dashboard", active="Dashboard")
 
     pages = {
-        "/requirements": "Requirements",
         "/enquiries": "Enquiries",
         "/rent": "Rent",
         "/pricing": "Pricing",
@@ -52,6 +51,8 @@ def create_app(config_object=None):
         app.add_url_rule(path, endpoint, coming_soon)
 
     from .routes.listings import listings_bp
+    from .routes.requirements import requirements_bp
     app.register_blueprint(listings_bp)
+    app.register_blueprint(requirements_bp)
 
     return app

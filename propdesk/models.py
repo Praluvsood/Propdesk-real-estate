@@ -66,13 +66,14 @@ class Requirement(db.Model):
     __tablename__ = "requirements"
     __table_args__ = (
         db.CheckConstraint("transaction_type IN ('sale', 'rent')", name="ck_requirements_transaction_type"),
+        db.CheckConstraint("status IN ('Active', 'Withdrawn')", name="ck_requirements_status"),
         db.CheckConstraint("property_type IS NULL OR property_type IN ('Apartment', 'Builder Floor', 'House')", name="ck_requirements_property_type"),
         db.CheckConstraint("bedrooms_min IS NULL OR bedrooms_min >= 1", name="ck_requirements_bedrooms_min"),
         db.CheckConstraint("bedrooms_max IS NULL OR bedrooms_max >= 1", name="ck_requirements_bedrooms_max"),
         db.CheckConstraint("area_min IS NULL OR area_min > 0", name="ck_requirements_area_min"),
         db.CheckConstraint("area_max IS NULL OR area_max > 0", name="ck_requirements_area_max"),
-        db.CheckConstraint("budget_min IS NULL OR budget_min >= 0", name="ck_requirements_budget_min"),
-        db.CheckConstraint("budget_max IS NULL OR budget_max >= 0", name="ck_requirements_budget_max"),
+        db.CheckConstraint("budget_min IS NULL OR budget_min > 0", name="ck_requirements_budget_min"),
+        db.CheckConstraint("budget_max IS NULL OR budget_max > 0", name="ck_requirements_budget_max"),
     )
     id = db.Column(db.Integer, primary_key=True)
     code = db.Column(db.String, nullable=False, unique=True)
@@ -87,6 +88,7 @@ class Requirement(db.Model):
     budget_max = db.Column(db.Integer)
     needed_by = db.Column(db.Date)
     created_on = db.Column(db.Date, nullable=False)
+    status = db.Column(db.String, nullable=False, default="Active", server_default="Active")
     enquiries = db.relationship("Enquiry", back_populates="requirement")
 
 

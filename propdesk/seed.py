@@ -5,7 +5,7 @@ import calendar
 import csv
 import json
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +14,8 @@ from sqlalchemy import delete
 from . import create_app
 from .config import get_as_of
 from .extensions import db
-from .models import Lease, Payment, Property, PropertyPhoto, RentCharge, Requirement, Tenant, Transaction
+from .models import (Enquiry, Lease, Payment, Property, PropertyPhoto, RentCharge,
+                     Requirement, StageEvent, Tenant, Transaction)
 
 LOCALITIES = {
     "Rose Enclave": (8200, 24), "Lotus Gardens": (7600, 22),
@@ -26,6 +27,76 @@ PROPERTY_TYPES = ("Apartment", "Builder Floor", "House")
 FURNISHINGS = ("Unfurnished", "Semi-furnished", "Furnished")
 TYPE_MULT = {"sale": (1.00, 1.06, 1.15), "rent": (1.00, 1.04, 1.10)}
 FURN_MULT = {"sale": (1.00, 1.03, 1.06), "rent": (1.00, 1.10, 1.22)}
+STAGES = ("Enquiry", "Visit", "Offer", "Agreement", "Closed")
+
+
+def _enquiry_rows(property_rows, requirement_rows):
+    """Generate enquiries and their immutable stage history using seed 42."""
+    rng = random.Random(42)
+    as_of = get_as_of()
+    requirements = [row for row in requirement_rows]
+    properties = [row for row in property_rows]
+    by_type = {
+        kind: [row for row in properties if row["transaction_type"] == kind]
+        for kind in ("sale", "rent")
+    }
+    rows, events = [], []
+    sources = ("Walk-in", "Referral", "Website", "Social Media", "Newspaper")
+    start = date(2025, 1, 1)
+    end = date(2026, 11, 30)
+    day_count = (end - start).days + 1
+    for index in range(1, 601):
+        created_day = start + timedelta(days=rng.randrange(day_count))
+        created_at = datetime.combine(created_day, time()) + timedelta(seconds=rng.randrange(86400))
+        linked_property = rng.random() < .70
+        kind = rng.choice(("sale", "rent"))
+        if linked_property:
+            prop = rng.choice(by_type[kind])
+            property_code, requirement_code = prop["code"], None
+            ask = prop["asking_price"] if kind == "sale" else prop["asking_rent"]
+        else:
+            req = rng.choice(requirements)
+            kind = req["transaction_type"]
+            property_code, requirement_code = None, req["code"]
+            # Requirements have no asking amount. Use an existing generated
+            # property's asking amount for that requirement's transaction type.
+            reference = rng.choice(by_type[kind])
+            ask = reference["asking_price"] if kind == "sale" else reference["asking_rent"]
+        budget = int(round(ask * rng.uniform(.6, 1.3)))
+        response_hours = rng.expovariate(1 / 8)
+        source = rng.choice(sources)
+        ratio = min(1.3, max(.6, budget / ask))
+        logit = (-2.4 + 3.0 * (ratio - .9)
+                 + .5 * (source == "Referral") + .3 * (source == "Walk-in")
+                 - .04 * min(response_hours, 48) + rng.gauss(0, .7))
+        probability = 1 / (1 + np.exp(-logit))
+        recent_cutoff = as_of - timedelta(days=30)
+        is_recent = recent_cutoff <= created_day < as_of
+        if is_recent:
+            outcome, reached = "Open", rng.randrange(4)
+        elif rng.random() < probability:
+            outcome, reached = "Won", 4
+        else:
+            outcome = "Lost"
+            reached = rng.choices(range(4), weights=(40, 30, 20, 10), k=1)[0]
+        code = f"LEAD-{index:03d}"
+        current_time = created_at
+        from_stage = None
+        for stage_index in range(reached + 1):
+            if stage_index:
+                current_time += timedelta(seconds=rng.expovariate(1 / 6) * 86400)
+            stage = STAGES[stage_index]
+            events.append(dict(enquiry_code=code, from_stage=from_stage,
+                               to_stage=stage, changed_at=current_time))
+            from_stage = stage
+        stage = STAGES[reached]
+        rows.append(dict(code=code, property_code=property_code,
+                         requirement_code=requirement_code, source=source,
+                         budget=budget, stage=stage, outcome=outcome,
+                         created_at=created_at,
+                         closed_at=current_time if outcome in ("Won", "Lost") else None,
+                         first_response_hours=response_hours))
+    return rows, events
 
 
 def _noise_free_value(kind, locality, area, prop_type, furnishing, age, month_index):
@@ -248,6 +319,7 @@ def seed_database():
     app = create_app()
     rows = _transaction_rows()
     property_rows, photo_rows, requirement_rows = _property_and_requirement_rows()
+    enquiry_rows, stage_event_rows = _enquiry_rows(property_rows, requirement_rows)
     tenant_rows, lease_rows, charge_rows, payment_rows = _rent_rows(property_rows)
     with app.app_context():
         db.drop_all()
@@ -262,6 +334,24 @@ def seed_database():
                                          url=row["url"], sort_order=row["sort_order"])
                            for row in photo_rows)
         db.session.add_all(Requirement(**row) for row in requirement_rows)
+        db.session.flush()
+        requirement_by_code = {row.code: row for row in Requirement.query.all()}
+        enquiry_models = [Enquiry(
+            code=row["code"],
+            property_id=by_code[row["property_code"]].id if row["property_code"] else None,
+            requirement_id=requirement_by_code[row["requirement_code"]].id if row["requirement_code"] else None,
+            source=row["source"], budget=row["budget"], stage=row["stage"],
+            outcome=row["outcome"], created_at=row["created_at"],
+            closed_at=row["closed_at"], first_response_hours=row["first_response_hours"],
+        ) for row in enquiry_rows]
+        db.session.add_all(enquiry_models)
+        db.session.flush()
+        enquiry_by_code = {row.code: row for row in enquiry_models}
+        db.session.add_all(StageEvent(
+            enquiry_id=enquiry_by_code[row["enquiry_code"]].id,
+            from_stage=row["from_stage"], to_stage=row["to_stage"],
+            changed_at=row["changed_at"],
+        ) for row in stage_event_rows)
         tenant_models = [Tenant(**row) for row in tenant_rows]
         db.session.add_all(tenant_models)
         db.session.flush()
@@ -298,7 +388,8 @@ def seed_database():
     for filename, records in (("properties.csv", property_rows), ("property_photos.csv", photo_rows),
                               ("requirements.csv", requirement_rows), ("tenants.csv", tenant_rows),
                               ("leases.csv", lease_rows), ("rent_charges.csv", charge_rows),
-                              ("payments.csv", payment_rows)):
+                              ("payments.csv", payment_rows), ("enquiries.csv", enquiry_rows),
+                              ("stage_events.csv", stage_event_rows)):
         with (output / filename).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(records[0]))
             writer.writeheader()
@@ -313,11 +404,44 @@ def seed_database():
              "outliers": {"share": .02, "multipliers": [1.35, .70]}, "missing_age_share": .03,
              "counts": {"sale": 400, "rent": 400, "Canal View sale": 10, "Canal View rent": 10},
              "deal_date_range": ["2024-01-01", "2026-11-30"], "days_on_market": "clip(round(gamma(shape=3, scale=14)),7,150); multiply Canal View days by 1.5", "rounding_rupees": {"sale": 1000, "rent": 500},
+             "enquiries": {"count": 600, "sources": ["Walk-in", "Referral", "Website", "Social Media", "Newspaper"],
+                           "budget_for_requirement_link": "reference asking amount selected from generated properties of the same transaction type, multiplied by Uniform(0.6,1.3)",
+                           "hidden_conversion_rule": "Section 6.3 logit and sigmoid; fixed seed 42"},
              "rentals": {"tenants": 44, "active_leases": 36, "expired_leases": 8,
                          "active_payment_profiles": {"reliable": 26, "late": 4, "partial": 2, "delinquent": 4},
                          "charges": "one per lease month, due on lease due_day", "as_of_date": get_as_of().isoformat()}}
     (output / "ground_truth.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8")
     return rows
+
+
+def print_report():
+    """Print table counts and the requested rental/enquiry summary metrics."""
+    from .models import Enquiry, Property, RentCharge
+
+    app = create_app()
+    with app.app_context():
+        for table in db.metadata.sorted_tables:
+            count = db.session.execute(db.select(db.func.count()).select_from(table)).scalar_one()
+            print(f"{table.name}: {count}")
+        rent_props = Property.query.filter_by(transaction_type="rent").all()
+        eligible = [p for p in rent_props if p.status in ("Available", "Under Offer", "Let")]
+        vacant = sum(p.status in ("Available", "Under Offer") for p in eligible)
+        vacancy = 100 * vacant / len(eligible) if eligible else None
+        print(f"Vacancy rate: {vacancy:.2f}%" if vacancy is not None else "Vacancy rate: not available")
+        buckets = {"1-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
+        as_of = get_as_of()
+        for charge in RentCharge.query.all():
+            outstanding = max(0, charge.amount_due - sum(p.amount for p in charge.payments))
+            if charge.due_date >= as_of or outstanding <= 0:
+                continue
+            days = (as_of - charge.due_date).days
+            bucket = "1-30" if days <= 30 else "31-60" if days <= 60 else "61-90" if days <= 90 else "90+"
+            buckets[bucket] += 1
+        for bucket, count in buckets.items():
+            print(f"Overdue charges {bucket}: {count}")
+        for outcome in ("Won", "Lost", "Open"):
+            print(f"{outcome} enquiries: {Enquiry.query.filter_by(outcome=outcome).count()}")
+        print("Requirements with a matching property: not available yet")
 
 
 def main():
@@ -330,9 +454,7 @@ def main():
         rows = seed_database()
         print(f"Rebuilt database with {len(rows)} transactions.")
     else:
-        app = create_app()
-        with app.app_context():
-            print(f"Transactions: {db.session.query(Transaction).count()}")
+        print_report()
 
 
 if __name__ == "__main__":

@@ -99,5 +99,30 @@
   "rounding_rupees": {
     "sale": 1000,
     "rent": 500
+  },
+  "enquiries": {
+    "count": 600,
+    "sources": [
+      "Walk-in",
+      "Referral",
+      "Website",
+      "Social Media",
+      "Newspaper"
+    ],
+    "budget_for_requirement_link": "reference asking amount selected from generated properties of the same transaction type, multiplied by Uniform(0.6,1.3)",
+    "hidden_conversion_rule": "Section 6.3 logit and sigmoid; fixed seed 42"
+  },
+  "rentals": {
+    "tenants": 44,
+    "active_leases": 36,
+    "expired_leases": 8,
+    "active_payment_profiles": {
+      "reliable": 26,
+      "late": 4,
+      "partial": 2,
+      "delinquent": 4
+    },
+    "charges": "one per lease month, due on lease due_day",
+    "as_of_date": "2026-12-01"
   }
 }

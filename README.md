@@ -160,11 +160,6 @@ The free service sleeps after a period of inactivity, so the first visit after i
 - A valuable next step is to validate the pricing and lead-scoring methods on appropriately consented, real, anonymised deals, with careful privacy review and a genuinely held-out time period. Until then, treat outputs as demonstrations only.
 
 ## Links
+- Live demo: https://propdesk-real-estate.onrender.com/
+- GitHub repository: https://github.com/Praluvsood/Propdesk-real-estate
 
-Demo URL: _[add demo URL]_
-
-Video URL: _[add video URL]_
-
-## User feedback
-
-Tester responses received: **0 of 3**.
